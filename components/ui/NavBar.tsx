@@ -1,0 +1,51 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { clsx } from "clsx";
+
+const LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/learn", label: "Learn" },
+  { href: "/challenge", label: "Challenges" },
+  { href: "/interview", label: "Interview" },
+  { href: "/library", label: "Library" },
+];
+
+export default function NavBar() {
+  const pathname = usePathname();
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <Link href="/" className="flex items-center gap-2 shrink-0">
+          <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 text-xs font-bold text-background">
+            LL
+          </span>
+          <span className="font-semibold tracking-tight">Learning Lab</span>
+        </Link>
+
+        <nav className="flex items-center gap-1 overflow-x-auto text-sm">
+          {LINKS.map((link) => {
+            const active =
+              link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={clsx(
+                  "shrink-0 rounded-full px-3 py-1.5 transition-colors",
+                  active
+                    ? "bg-surface-2 text-foreground"
+                    : "text-muted hover:text-foreground hover:bg-surface"
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+  );
+}
