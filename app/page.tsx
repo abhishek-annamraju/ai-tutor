@@ -4,11 +4,11 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { ProgressBar, MasteryRing } from "@/components/ui/ProgressBar";
+import { MasteryRing } from "@/components/ui/ProgressBar";
+import { JourneyPath } from "@/components/home/JourneyPath";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
-import { ACCENT_CLASSES } from "@/lib/theme";
-import { CLUSTERS, CONCEPT_ORDER, getClusterConcepts, getConcept } from "@/lib/concepts";
+import { CONCEPT_ORDER, getConcept } from "@/lib/concepts";
 import { CHALLENGES } from "@/lib/challenges";
 
 const fadeUp = {
@@ -94,48 +94,21 @@ export default function HomePage() {
       </motion.div>
 
       {/* Your path */}
-      <motion.section variants={stagger} initial="hidden" animate="show" className="mt-10">
-        <div className="mb-4 flex items-baseline justify-between">
+      <motion.section
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.15 }}
+        className="mt-10"
+      >
+        <div className="mb-2 flex items-baseline justify-between">
           <h2 className="text-lg font-semibold">Your path</h2>
           <Link href="/learn" className="text-sm text-accent hover:underline">
             View all concepts →
           </Link>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {CLUSTERS.map((cluster) => {
-            const clusterConcepts = getClusterConcepts(cluster.id);
-            const avg = mounted
-              ? Math.round(
-                  clusterConcepts.reduce((sum, c) => sum + (concepts[c.slug]?.overall ?? 0), 0) /
-                    clusterConcepts.length
-                )
-              : 0;
-            const isCurrent = clusterConcepts.some((c) => c.slug === nextUpSlug);
-            const colors = ACCENT_CLASSES[cluster.accent];
-            return (
-              <motion.div key={cluster.id} variants={fadeUp} whileHover={{ y: -4 }}>
-                <Link href={isCurrent ? `/learn/${nextUp.slug}` : "/learn"}>
-                  <Card accent={cluster.accent} className="h-full transition-shadow hover:shadow-lg">
-                    <div className="flex items-center justify-between">
-                      <span className={`grid size-10 place-items-center rounded-xl text-lg text-white ${colors.solid}`}>
-                        {cluster.icon}
-                      </span>
-                      {isCurrent && (
-                        <span className={`animate-pulse-ring rounded-full px-2.5 py-1 text-xs font-semibold text-white ${colors.solid}`}>
-                          Continue here
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-3 font-semibold">{cluster.label}</p>
-                    <p className="text-xs text-muted">{clusterConcepts.length} concepts</p>
-                    <ProgressBar value={avg} className="mt-3" tone={cluster.accent} />
-                    <p className="mt-1.5 text-right text-xs font-mono text-muted">{avg}%</p>
-                  </Card>
-                </Link>
-              </motion.div>
-            );
-          })}
-        </div>
+        <Card>
+          <JourneyPath nextUpSlug={nextUpSlug} />
+        </Card>
       </motion.section>
 
       {/* Practice */}

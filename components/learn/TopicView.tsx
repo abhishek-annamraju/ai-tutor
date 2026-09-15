@@ -7,7 +7,7 @@ import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { MasteryRing } from "@/components/ui/ProgressBar";
 import { ChatPanel } from "@/components/ui/ChatPanel";
-import { VisualizationFor } from "@/components/visualizations";
+import { UnderstandStepper } from "@/components/learn/UnderstandStepper";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { ACCENT_CLASSES } from "@/lib/theme";
@@ -22,9 +22,7 @@ const LEVEL_LABEL: Record<string, string> = {
 };
 
 const SECTIONS = [
-  { id: "why", label: "Why it matters" },
   { id: "understand", label: "Understand it" },
-  { id: "see", label: "See & try it" },
   { id: "ask", label: "Ask the tutor" },
   { id: "use", label: "Use it" },
 ];
@@ -50,8 +48,6 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
   const prev = orderIdx > 0 ? getConcept(CONCEPT_ORDER[orderIdx - 1]) : undefined;
   const next = orderIdx < CONCEPT_ORDER.length - 1 ? getConcept(CONCEPT_ORDER[orderIdx + 1]) : undefined;
 
-  const [leadLayer, ...restLayers] = concept.learnLayers;
-
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="flex items-center gap-2 text-sm text-muted">
@@ -69,68 +65,15 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_260px]">
         <div className="min-w-0 space-y-10">
-          {/* Context */}
+          {/* Understand (why it matters -> idea -> visualization -> deeper, one step at a time) */}
           <motion.section
-            id="why"
+            id="understand"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             className="scroll-mt-24"
           >
-            <Card accent={clusterMeta.accent}>
-              <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>Why this matters</p>
-              <p className="mt-2 text-lg leading-relaxed text-balance">{concept.context.hook}</p>
-              <p className={`mt-3 text-sm font-medium ${colors.text}`}>{concept.context.question}</p>
-            </Card>
+            <UnderstandStepper concept={concept} accent={clusterMeta.accent} />
           </motion.section>
-
-          {/* Learn */}
-          <section id="understand" className="scroll-mt-24">
-            <h2 className="mb-4 text-lg font-semibold">Understand it</h2>
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-              <Card className={`border-l-4 ${colors.borderSolid}`}>
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted">{leadLayer.label}</p>
-                <p className="mt-2 text-lg leading-relaxed text-balance">{leadLayer.body}</p>
-              </Card>
-            </motion.div>
-            <motion.div
-              className="mt-3 grid gap-3 sm:grid-cols-2"
-              initial="hidden"
-              animate="show"
-              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
-            >
-              {restLayers.map((layer, i) => (
-                <motion.div
-                  key={layer.label}
-                  variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}
-                >
-                  <Card className="flex h-full flex-col gap-1.5 transition-shadow hover:shadow-lg">
-                    <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
-                      <span className={`grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-bold text-white ${colors.solid}`}>
-                        {i + 2}
-                      </span>
-                      {layer.label}
-                    </span>
-                    <p className="text-sm leading-relaxed text-muted">{layer.body}</p>
-                  </Card>
-                </motion.div>
-              ))}
-            </motion.div>
-          </section>
-
-          {/* Visualize + Interact */}
-          <section id="see" className="scroll-mt-24">
-            <h2 className="mb-1 text-lg font-semibold">See it, then try it</h2>
-            <p className="mb-4 text-sm text-muted">{concept.visualizeIntro}</p>
-
-            <div className="mb-4 rounded-xl border border-dashed border-accent-2/40 bg-accent-2-soft p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-accent-2">Think first</p>
-              <p className="mt-1 text-sm">{concept.interactPrompt}</p>
-            </div>
-
-            <Card>
-              <VisualizationFor slug={concept.slug} />
-            </Card>
-          </section>
 
           {/* Ask */}
           <section id="ask" className="scroll-mt-24">
