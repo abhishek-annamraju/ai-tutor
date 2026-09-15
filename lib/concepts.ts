@@ -37,10 +37,12 @@ export type ConceptMeta = {
   applyScenarios: ApplyScenario[];
 };
 
-export const CLUSTERS: { id: ClusterId; label: string }[] = [
-  { id: "foundations-math", label: "Math Foundations" },
-  { id: "optimization-classical-ml", label: "Optimization & Classical ML" },
-  { id: "neural-networks", label: "Neural Networks" },
+export type AccentKey = "accent" | "accent-2" | "warning";
+
+export const CLUSTERS: { id: ClusterId; label: string; icon: string; accent: AccentKey }[] = [
+  { id: "foundations-math", label: "Math Foundations", icon: "∑", accent: "accent" },
+  { id: "optimization-classical-ml", label: "Optimization & Classical ML", icon: "∇", accent: "accent-2" },
+  { id: "neural-networks", label: "Neural Networks", icon: "⚙", accent: "warning" },
 ];
 
 /** Concepts, in learning order, grouped into the checkpoint clusters above. */

@@ -5,18 +5,21 @@ import { MasteryRing } from "@/components/ui/ProgressBar";
 import { Pill } from "@/components/ui/Card";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
-import type { ConceptMeta } from "@/lib/concepts";
+import { ACCENT_CLASSES } from "@/lib/theme";
+import { CLUSTERS, type ConceptMeta } from "@/lib/concepts";
 
 export function ConceptCard({ concept, index }: { concept: ConceptMeta; index: number }) {
   const overall = useMasteryStore((s) => s.concepts[concept.slug]?.overall ?? 0);
   const mounted = useHasMounted();
+  const clusterAccent = CLUSTERS.find((c) => c.id === concept.cluster)?.accent ?? "accent";
+  const colors = ACCENT_CLASSES[clusterAccent];
 
   return (
     <Link
       href={`/learn/${concept.slug}`}
-      className="card-shadow group flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-accent/50"
+      className="card-shadow group flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lg"
     >
-      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-2 font-mono text-xs text-muted">
+      <span className={`grid size-8 shrink-0 place-items-center rounded-full font-mono text-xs font-semibold text-white ${colors.solid}`}>
         {index + 1}
       </span>
       <div className="min-w-0 flex-1">

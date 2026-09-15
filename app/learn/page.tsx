@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CLUSTERS, CONCEPT_ORDER, getClusterConcepts } from "@/lib/concepts";
+import { ACCENT_CLASSES } from "@/lib/theme";
 import { ConceptCard } from "@/components/learn/ConceptCard";
 
 export const metadata = { title: "Learn — Learning Lab" };
@@ -18,15 +19,22 @@ export default function LearnIndexPage() {
       </p>
 
       <div className="mt-10 space-y-10">
-        {CLUSTERS.map((cluster, ci) => {
+        {CLUSTERS.map((cluster) => {
           const concepts = getClusterConcepts(cluster.id);
+          const colors = ACCENT_CLASSES[cluster.accent];
           return (
             <section key={cluster.id}>
-              <div className="mb-4 flex items-baseline justify-between">
-                <h2 className="text-lg font-semibold">
-                  <span className="text-muted">{ci + 1}.</span> {cluster.label}
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="flex items-center gap-3 text-lg font-semibold">
+                  <span className={`grid size-8 place-items-center rounded-lg text-sm text-white ${colors.solid}`}>
+                    {cluster.icon}
+                  </span>
+                  {cluster.label}
                 </h2>
-                <Link href={`/checkpoint/${cluster.id}`} className="text-sm text-accent hover:underline">
+                <Link
+                  href={`/checkpoint/${cluster.id}`}
+                  className={`rounded-full px-3 py-1.5 text-sm font-medium ${colors.soft} ${colors.text} hover:opacity-80`}
+                >
                   Checkpoint →
                 </Link>
               </div>

@@ -7,12 +7,13 @@ export function ProgressBar({
 }: {
   value: number;
   className?: string;
-  tone?: "accent" | "accent-2" | "success";
+  tone?: "accent" | "accent-2" | "success" | "warning";
 }) {
   const colors: Record<string, string> = {
     accent: "bg-accent",
     "accent-2": "bg-accent-2",
     success: "bg-success",
+    warning: "bg-warning",
   };
   return (
     <div className={clsx("h-2 w-full overflow-hidden rounded-full bg-surface-2", className)}>

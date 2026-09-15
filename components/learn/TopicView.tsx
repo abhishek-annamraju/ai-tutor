@@ -10,6 +10,7 @@ import { ChatPanel } from "@/components/ui/ChatPanel";
 import { VisualizationFor } from "@/components/visualizations";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
+import { ACCENT_CLASSES } from "@/lib/theme";
 import { CLUSTERS, CONCEPT_ORDER, getClusterConcepts, getConcept, type ConceptMeta } from "@/lib/concepts";
 import type { CurriculumRow } from "@/lib/curriculum";
 
@@ -39,7 +40,9 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
   }, [concept.slug, visit]);
 
   const clusterConcepts = getClusterConcepts(concept.cluster);
-  const clusterLabel = CLUSTERS.find((c) => c.id === concept.cluster)?.label;
+  const clusterMeta = CLUSTERS.find((c) => c.id === concept.cluster)!;
+  const clusterLabel = clusterMeta.label;
+  const colors = ACCENT_CLASSES[clusterMeta.accent];
   const isLastInCluster = clusterConcepts.at(-1)?.slug === concept.slug;
   const positionInCluster = clusterConcepts.findIndex((c) => c.slug === concept.slug) + 1;
 
@@ -71,33 +74,47 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
             id="why"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="scroll-mt-24 rounded-2xl border border-accent/20 bg-accent-soft p-6"
+            className="scroll-mt-24"
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent">Why this matters</p>
-            <p className="mt-2 text-lg leading-relaxed text-balance">{concept.context.hook}</p>
-            <p className="mt-3 text-sm font-medium text-accent">{concept.context.question}</p>
+            <Card accent={clusterMeta.accent}>
+              <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>Why this matters</p>
+              <p className="mt-2 text-lg leading-relaxed text-balance">{concept.context.hook}</p>
+              <p className={`mt-3 text-sm font-medium ${colors.text}`}>{concept.context.question}</p>
+            </Card>
           </motion.section>
 
           {/* Learn */}
           <section id="understand" className="scroll-mt-24">
             <h2 className="mb-4 text-lg font-semibold">Understand it</h2>
-            <Card className="border-l-4 border-l-accent">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">{leadLayer.label}</p>
-              <p className="mt-2 text-lg leading-relaxed text-balance">{leadLayer.body}</p>
-            </Card>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
+              <Card className={`border-l-4 ${colors.borderSolid}`}>
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted">{leadLayer.label}</p>
+                <p className="mt-2 text-lg leading-relaxed text-balance">{leadLayer.body}</p>
+              </Card>
+            </motion.div>
+            <motion.div
+              className="mt-3 grid gap-3 sm:grid-cols-2"
+              initial="hidden"
+              animate="show"
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
+            >
               {restLayers.map((layer, i) => (
-                <Card key={layer.label} className="flex flex-col gap-1.5">
-                  <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
-                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-accent-soft text-[10px] font-bold text-accent">
-                      {i + 2}
+                <motion.div
+                  key={layer.label}
+                  variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}
+                >
+                  <Card className="flex h-full flex-col gap-1.5 transition-shadow hover:shadow-lg">
+                    <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
+                      <span className={`grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-bold text-white ${colors.solid}`}>
+                        {i + 2}
+                      </span>
+                      {layer.label}
                     </span>
-                    {layer.label}
-                  </span>
-                  <p className="text-sm leading-relaxed text-muted">{layer.body}</p>
-                </Card>
+                    <p className="text-sm leading-relaxed text-muted">{layer.body}</p>
+                  </Card>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </section>
 
           {/* Visualize + Interact */}
@@ -128,8 +145,8 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
             <h2 className="mb-4 text-lg font-semibold">Use it</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {concept.applyScenarios.map((s) => (
-                <Card key={s.label} className="flex flex-col gap-1.5">
-                  <Pill tone="accent" className="w-fit">
+                <Card key={s.label} className="flex flex-col gap-1.5 transition-shadow hover:shadow-lg">
+                  <Pill tone={clusterMeta.accent} className="w-fit">
                     {LEVEL_LABEL[s.level]}
                   </Pill>
                   <p className="text-sm text-muted">{s.body}</p>
@@ -175,7 +192,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
           </div>
 
           {isLastInCluster && (
-            <Card className="border-accent/30 bg-accent-soft text-center">
+            <Card accent={clusterMeta.accent} className="text-center">
               <p className="text-sm">
                 You&apos;ve reached the end of <strong>{clusterLabel}</strong>.
               </p>
@@ -204,8 +221,13 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
               </nav>
             </Card>
 
-            <Card>
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">{clusterLabel}</p>
+            <Card accent={clusterMeta.accent}>
+              <div className="flex items-center gap-2.5">
+                <span className={`grid size-8 place-items-center rounded-lg text-sm text-white ${colors.solid}`}>
+                  {clusterMeta.icon}
+                </span>
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted">{clusterLabel}</p>
+              </div>
               <p className="mt-2 text-sm">
                 Concept {positionInCluster} of {clusterConcepts.length}
               </p>
