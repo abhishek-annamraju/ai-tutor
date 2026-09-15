@@ -1,19 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #060911;
-  --surface: #0d1220;
-  --surface-2: #151c2e;
-  --border: #232b42;
-  --foreground: #eef1fb;
-  --muted: #8a93ad;
-  --accent: #8b7bff;
-  --accent-soft: #8b7bff1a;
-  --accent-2: #2dd4c8;
-  --accent-2-soft: #2dd4c81a;
-  --success: #34d399;
-  --warning: #fbbf24;
-  --danger: #fb7185;
+  --background: #f5f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef0f9;
+  --border: #e2e5f2;
+  --foreground: #191c2c;
+  --muted: #62667e;
+  --accent: #4f46e5;
+  --accent-soft: #eeecfd;
+  --accent-2: #0d9488;
+  --accent-2-soft: #e3f7f4;
+  --success: #16a34a;
+  --success-soft: #eafaf0;
+  --warning: #d97706;
+  --warning-soft: #fef4e6;
+  --danger: #dc2626;
+  --danger-soft: #fdeeee;
+  --card-shadow: 0 1px 2px rgba(25, 28, 44, 0.04), 0 8px 24px -12px rgba(25, 28, 44, 0.08);
 }
 
 @theme inline {
@@ -39,7 +43,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -53,10 +57,14 @@ body {
   color: white;
 }
 
+.card-shadow {
+  box-shadow: var(--card-shadow);
+}
+
 .bg-grid {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--border) 80%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 80%, transparent) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 

@@ -11,7 +11,7 @@ export function Card({
   return (
     <div
       className={clsx(
-        "rounded-2xl border border-border bg-surface/60 p-5 sm:p-6",
+        "card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6",
         className
       )}
     >
@@ -32,9 +32,9 @@ export function Pill({
   const tones: Record<string, string> = {
     default: "bg-surface-2 text-muted",
     accent: "bg-accent-soft text-accent",
-    success: "bg-success/15 text-success",
-    warning: "bg-warning/15 text-warning",
-    danger: "bg-danger/15 text-danger",
+    success: "bg-[var(--success-soft)] text-success",
+    warning: "bg-[var(--warning-soft)] text-warning",
+    danger: "bg-[var(--danger-soft)] text-danger",
   };
   return (
     <span

@@ -66,7 +66,7 @@ export default function GradientDescentBall() {
 
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:gap-8">
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="w-full max-w-[320px] rounded-xl bg-background">
+      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="w-full max-w-[320px] rounded-xl border border-border bg-background">
         <path d={curvePath} fill="none" stroke="var(--muted)" strokeWidth={2} />
 
         {history.map((h, i) => (

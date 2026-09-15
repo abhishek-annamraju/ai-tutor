@@ -37,7 +37,7 @@ export function LibraryExplorer({ rows, tracks }: { rows: CurriculumRow[]; track
             setVisible(PAGE_SIZE);
           }}
           placeholder="Search all 1,760 topics…"
-          className="flex-1 rounded-full border border-border bg-surface/60 px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-accent"
+          className="card-shadow flex-1 rounded-full border border-border bg-surface px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-accent"
         />
         <select
           value={track}
@@ -45,7 +45,7 @@ export function LibraryExplorer({ rows, tracks }: { rows: CurriculumRow[]; track
             setTrack(e.target.value);
             setVisible(PAGE_SIZE);
           }}
-          className="rounded-full border border-border bg-surface/60 px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-accent"
+          className="card-shadow rounded-full border border-border bg-surface px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-accent"
         >
           <option value="all">All tracks</option>
           {tracks.map((t) => (
@@ -58,11 +58,11 @@ export function LibraryExplorer({ rows, tracks }: { rows: CurriculumRow[]; track
 
       <p className="mt-3 text-xs text-muted">{filtered.length.toLocaleString()} topics</p>
 
-      <div className="mt-4 space-y-2">
+      <div className="mt-4 grid gap-2.5 md:grid-cols-2">
         {shown.map((row) => {
           const isOpen = expanded === row.id;
           return (
-            <div key={row.id} className="rounded-xl border border-border bg-surface/40">
+            <div key={row.id} className="card-shadow h-fit rounded-xl border border-border bg-surface">
               <button
                 onClick={() => setExpanded(isOpen ? null : row.id)}
                 className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"

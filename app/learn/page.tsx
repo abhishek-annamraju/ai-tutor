@@ -6,7 +6,7 @@ export const metadata = { title: "Learn — Learning Lab" };
 
 export default function LearnIndexPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <p className="text-sm text-muted">The curriculum</p>
       <h1 className="mt-1 text-3xl font-semibold tracking-tight text-balance">
         12 concepts, taught the way they actually connect.
@@ -30,7 +30,7 @@ export default function LearnIndexPage() {
                   Checkpoint →
                 </Link>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {concepts.map((c) => (
                   <ConceptCard key={c.slug} concept={c} index={CONCEPT_ORDER.indexOf(c.slug)} />
                 ))}

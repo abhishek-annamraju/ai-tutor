@@ -9,7 +9,7 @@ export default function LibraryPage() {
   const tracks = Array.from(new Set(rows.map((r) => r.track)));
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <p className="text-sm text-muted">The full curriculum</p>
       <h1 className="mt-1 text-3xl font-semibold tracking-tight text-balance">
         {stats.totalTopics.toLocaleString()} topics, {stats.totalTracks} tracks.

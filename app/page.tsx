@@ -26,30 +26,45 @@ export default function HomePage() {
     : 0;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-        <Pill tone="accent">Learning Lab · V0</Pill>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-          Understand ML, DL, and AI —{" "}
-          <span className="bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent">
-            not just memorize it.
-          </span>
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted text-balance">
-          Every concept runs the same loop: why it matters, the intuition, a visualization you actually control, a
-          tutor you can question, and a real diagnosis to run when something breaks.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href={lastConcept ? `/learn/${lastConcept.slug}` : "/learn/vectors"}>
-            <Button>{lastConcept ? "Continue learning" : "Start with Vectors"}</Button>
-          </Link>
-          <Link href="/library">
-            <Button variant="secondary">Browse all 1,760 topics</Button>
-          </Link>
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="card-shadow flex flex-col gap-6 rounded-3xl border border-border bg-surface p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between"
+      >
+        <div className="max-w-2xl">
+          <Pill tone="accent">Learning Lab · V0</Pill>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+            Understand ML, DL, and AI —{" "}
+            <span className="bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent">
+              not just memorize it.
+            </span>
+          </h1>
+          <p className="mt-4 text-lg text-muted text-balance">
+            Every concept runs the same loop: why it matters, the intuition, a visualization you actually control, a
+            tutor you can question, and a real diagnosis to run when something breaks.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href={lastConcept ? `/learn/${lastConcept.slug}` : "/learn/vectors"}>
+              <Button>{lastConcept ? "Continue learning" : "Start with Vectors"}</Button>
+            </Link>
+            <Link href="/library">
+              <Button variant="secondary">Browse all 1,760 topics</Button>
+            </Link>
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-4 rounded-2xl border border-border bg-surface-2 px-8 py-6">
+          <MasteryRing value={overallMastery} size={72} />
+          <p className="text-sm text-muted">
+            overall
+            <br />
+            mastery
+          </p>
         </div>
       </motion.div>
 
-      <div className="mt-14 grid gap-4 sm:grid-cols-[1.3fr_1fr]">
+      <div className="mt-6 grid gap-4 lg:grid-cols-3">
         <Card>
           <p className="text-xs font-medium uppercase tracking-wide text-muted">Continue learning</p>
           {lastConcept ? (
@@ -72,18 +87,35 @@ export default function HomePage() {
           )}
         </Card>
 
-        <Card>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">Overall mastery</p>
-          <div className="mt-3 flex items-center gap-4">
-            <MasteryRing value={overallMastery} />
-            <p className="text-sm text-muted">across all 12 V0 concepts</p>
-          </div>
-        </Card>
+        {featuredChallenge && (
+          <Link href={`/challenge/${featuredChallenge.id}`}>
+            <Card className="h-full transition-colors hover:border-danger/50">
+              <Pill tone="danger">Today&apos;s challenge</Pill>
+              <p className="mt-2 font-medium">{featuredChallenge.title}</p>
+              <p className="mt-1 text-sm text-muted">{featuredChallenge.scenario}</p>
+            </Card>
+          </Link>
+        )}
+
+        <Link href="/interview">
+          <Card className="h-full transition-colors hover:border-accent/50">
+            <Pill tone="accent">Practice</Pill>
+            <p className="mt-2 font-medium">Interview mode</p>
+            <p className="mt-1 text-sm text-muted">
+              Explain a concept in your own words and get graded like a real interview.
+            </p>
+          </Card>
+        </Link>
       </div>
 
       <section className="mt-10">
-        <h2 className="mb-4 text-lg font-semibold">Your journey</h2>
-        <div className="space-y-4">
+        <div className="mb-4 flex items-baseline justify-between">
+          <h2 className="text-lg font-semibold">Your journey</h2>
+          <Link href="/learn" className="text-sm text-accent hover:underline">
+            View all concepts →
+          </Link>
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">
           {CLUSTERS.map((cluster) => {
             const clusterConcepts = getClusterConcepts(cluster.id);
             const avg = mounted
@@ -93,32 +125,20 @@ export default function HomePage() {
                 )
               : 0;
             return (
-              <Card key={cluster.id}>
-                <div className="flex items-center justify-between text-sm">
-                  <Link href="/learn" className="font-medium hover:text-accent">
-                    {cluster.label}
-                  </Link>
-                  <span className="font-mono text-muted">{avg}%</span>
-                </div>
-                <ProgressBar value={avg} className="mt-2" />
-              </Card>
+              <Link key={cluster.id} href="/learn">
+                <Card className="h-full transition-colors hover:border-accent/50">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="font-medium">{cluster.label}</span>
+                    <span className="font-mono text-muted">{avg}%</span>
+                  </div>
+                  <ProgressBar value={avg} className="mt-3" />
+                  <p className="mt-3 text-xs text-muted">{clusterConcepts.length} concepts</p>
+                </Card>
+              </Link>
             );
           })}
         </div>
       </section>
-
-      {featuredChallenge && (
-        <section className="mt-10">
-          <h2 className="mb-4 text-lg font-semibold">Today&apos;s challenge</h2>
-          <Link href={`/challenge/${featuredChallenge.id}`}>
-            <Card className="border-danger/30 transition-colors hover:border-danger/60">
-              <Pill tone="danger">Model failure</Pill>
-              <p className="mt-2 font-medium">{featuredChallenge.title}</p>
-              <p className="mt-1 text-sm text-muted">{featuredChallenge.scenario}</p>
-            </Card>
-          </Link>
-        </section>
-      )}
     </div>
   );
 }

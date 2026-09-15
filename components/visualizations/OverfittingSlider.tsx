@@ -44,7 +44,7 @@ export default function OverfittingSlider() {
 
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:gap-8">
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="w-full max-w-[320px] rounded-xl bg-background">
+      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="w-full max-w-[320px] rounded-xl border border-border bg-background">
         <path d={curvePath} fill="none" stroke="var(--accent-2)" strokeWidth={2.5} />
         {TRAIN_XS.map((x, i) => (
           <circle key={`t${i}`} cx={toPxX(x)} cy={toPxY(TRAIN_YS[i])} r={5} fill="var(--accent)" />

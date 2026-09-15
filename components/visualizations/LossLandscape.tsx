@@ -35,7 +35,7 @@ function Curve({
   }, [xMin, xMax, yMax]);
 
   return (
-    <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="w-full max-w-[260px] rounded-xl bg-background">
+    <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="w-full max-w-[260px] rounded-xl border border-border bg-background">
       <line x1={0} y1={toPxY(0)} x2={SIZE} y2={toPxY(0)} stroke="var(--border)" strokeWidth={1} />
       <path d={path} fill="none" stroke="var(--muted)" strokeWidth={2} />
       <circle cx={toPxX(x)} cy={toPxY(Math.min(fn(x), yMax))} r={7} fill={color} stroke="var(--background)" strokeWidth={2} />

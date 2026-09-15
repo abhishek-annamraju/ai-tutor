@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
-import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { MasteryRing } from "@/components/ui/ProgressBar";
 import { ChatPanel } from "@/components/ui/ChatPanel";
@@ -21,12 +20,19 @@ const LEVEL_LABEL: Record<string, string> = {
   job: "On the job",
 };
 
+const SECTIONS = [
+  { id: "why", label: "Why it matters" },
+  { id: "understand", label: "Understand it" },
+  { id: "see", label: "See & try it" },
+  { id: "ask", label: "Ask the tutor" },
+  { id: "use", label: "Use it" },
+];
+
 export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: CurriculumRow }) {
   const visit = useMasteryStore((s) => s.visit);
   const bump = useMasteryStore((s) => s.bump);
   const overall = useMasteryStore((s) => s.concepts[concept.slug]?.overall ?? 0);
   const mounted = useHasMounted();
-  const [predictionRevealed, setPredictionRevealed] = useState(false);
 
   useEffect(() => {
     visit(concept.slug);
@@ -35,13 +41,16 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
   const clusterConcepts = getClusterConcepts(concept.cluster);
   const clusterLabel = CLUSTERS.find((c) => c.id === concept.cluster)?.label;
   const isLastInCluster = clusterConcepts.at(-1)?.slug === concept.slug;
+  const positionInCluster = clusterConcepts.findIndex((c) => c.slug === concept.slug) + 1;
 
   const orderIdx = CONCEPT_ORDER.indexOf(concept.slug);
   const prev = orderIdx > 0 ? getConcept(CONCEPT_ORDER[orderIdx - 1]) : undefined;
   const next = orderIdx < CONCEPT_ORDER.length - 1 ? getConcept(CONCEPT_ORDER[orderIdx + 1]) : undefined;
 
+  const [leadLayer, ...restLayers] = concept.learnLayers;
+
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="flex items-center gap-2 text-sm text-muted">
         <Link href="/learn" className="hover:text-foreground">
           Learn
@@ -50,116 +59,177 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
         <span>{clusterLabel}</span>
       </div>
 
-      <div className="mt-3 flex items-start justify-between gap-4">
-        <h1 className="text-3xl font-semibold tracking-tight text-balance">{concept.title}</h1>
+      <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
+        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{concept.title}</h1>
         <MasteryRing value={mounted ? overall : 0} />
       </div>
 
-      {/* Context */}
-      <motion.section
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mt-8 rounded-2xl border border-accent/30 bg-accent-soft p-6"
-      >
-        <p className="text-xs font-semibold uppercase tracking-wide text-accent">Why this matters</p>
-        <p className="mt-2 text-lg leading-relaxed text-balance">{concept.context.hook}</p>
-        <p className="mt-3 text-sm font-medium text-accent">{concept.context.question}</p>
-      </motion.section>
-
-      {/* Learn */}
-      <section className="mt-10">
-        <h2 className="mb-4 text-lg font-semibold">Understand it</h2>
-        <Accordion items={concept.learnLayers} />
-      </section>
-
-      {/* Visualize + Interact */}
-      <section className="mt-10">
-        <h2 className="mb-1 text-lg font-semibold">See it, then try it</h2>
-        <p className="mb-4 text-sm text-muted">{concept.visualizeIntro}</p>
-        <Card>
-          <VisualizationFor slug={concept.slug} />
-        </Card>
-
-        <div className="mt-4 rounded-xl border border-border bg-surface/40 p-4">
-          <button
-            onClick={() => setPredictionRevealed((r) => !r)}
-            className="text-sm font-medium text-accent-2"
+      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_260px]">
+        <div className="min-w-0 space-y-10">
+          {/* Context */}
+          <motion.section
+            id="why"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="scroll-mt-24 rounded-2xl border border-accent/20 bg-accent-soft p-6"
           >
-            {predictionRevealed ? "Hide" : "Predict before you scroll on →"}
-          </button>
-          {predictionRevealed && <p className="mt-2 text-sm text-muted">{concept.interactPrompt}</p>}
-        </div>
-      </section>
+            <p className="text-xs font-semibold uppercase tracking-wide text-accent">Why this matters</p>
+            <p className="mt-2 text-lg leading-relaxed text-balance">{concept.context.hook}</p>
+            <p className="mt-3 text-sm font-medium text-accent">{concept.context.question}</p>
+          </motion.section>
 
-      {/* Ask */}
-      <section className="mt-10">
-        <h2 className="mb-4 text-lg font-semibold">Still confused? Ask the tutor</h2>
-        <Card>
-          <ChatPanel conceptSlug={concept.slug} suggestedQuestion={concept.interactPrompt} />
-        </Card>
-      </section>
-
-      {/* Apply */}
-      <section className="mt-10">
-        <h2 className="mb-4 text-lg font-semibold">Use it</h2>
-        <div className="space-y-3">
-          {concept.applyScenarios.map((s) => (
-            <Card key={s.label} className="flex flex-col gap-1.5">
-              <Pill tone="accent" className="w-fit">
-                {LEVEL_LABEL[s.level]}
-              </Pill>
-              <p className="text-sm text-muted">{s.body}</p>
+          {/* Learn */}
+          <section id="understand" className="scroll-mt-24">
+            <h2 className="mb-4 text-lg font-semibold">Understand it</h2>
+            <Card className="border-l-4 border-l-accent">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">{leadLayer.label}</p>
+              <p className="mt-2 text-lg leading-relaxed text-balance">{leadLayer.body}</p>
             </Card>
-          ))}
-        </div>
-      </section>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {restLayers.map((layer, i) => (
+                <Card key={layer.label} className="flex flex-col gap-1.5">
+                  <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
+                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-accent-soft text-[10px] font-bold text-accent">
+                      {i + 2}
+                    </span>
+                    {layer.label}
+                  </span>
+                  <p className="text-sm leading-relaxed text-muted">{layer.body}</p>
+                </Card>
+              ))}
+            </div>
+          </section>
 
-      {csvRow && (
-        <p className="mt-8 text-xs text-muted">
-          Sourced from the curriculum: {csvRow.track} → {csvRow.subdomain} → {csvRow.topic} (
-          <Link href="/library" className="underline hover:text-foreground">
-            browse the full library
-          </Link>
-          )
-        </p>
-      )}
+          {/* Visualize + Interact */}
+          <section id="see" className="scroll-mt-24">
+            <h2 className="mb-1 text-lg font-semibold">See it, then try it</h2>
+            <p className="mb-4 text-sm text-muted">{concept.visualizeIntro}</p>
 
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
-        <div className="flex gap-2">
-          {prev && (
-            <Link href={`/learn/${prev.slug}`}>
-              <Button variant="ghost">← {prev.shortLabel}</Button>
-            </Link>
+            <div className="mb-4 rounded-xl border border-dashed border-accent-2/40 bg-accent-2-soft p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-accent-2">Think first</p>
+              <p className="mt-1 text-sm">{concept.interactPrompt}</p>
+            </div>
+
+            <Card>
+              <VisualizationFor slug={concept.slug} />
+            </Card>
+          </section>
+
+          {/* Ask */}
+          <section id="ask" className="scroll-mt-24">
+            <h2 className="mb-4 text-lg font-semibold">Still confused? Ask the tutor</h2>
+            <Card>
+              <ChatPanel conceptSlug={concept.slug} suggestedQuestion={concept.interactPrompt} />
+            </Card>
+          </section>
+
+          {/* Apply */}
+          <section id="use" className="scroll-mt-24">
+            <h2 className="mb-4 text-lg font-semibold">Use it</h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {concept.applyScenarios.map((s) => (
+                <Card key={s.label} className="flex flex-col gap-1.5">
+                  <Pill tone="accent" className="w-fit">
+                    {LEVEL_LABEL[s.level]}
+                  </Pill>
+                  <p className="text-sm text-muted">{s.body}</p>
+                </Card>
+              ))}
+            </div>
+          </section>
+
+          {csvRow && (
+            <p className="text-xs text-muted">
+              Sourced from the curriculum: {csvRow.track} → {csvRow.subdomain} → {csvRow.topic} (
+              <Link href="/library" className="underline hover:text-foreground">
+                browse the full library
+              </Link>
+              )
+            </p>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
+            <div className="flex gap-2">
+              {prev && (
+                <Link href={`/learn/${prev.slug}`}>
+                  <Button variant="ghost">← {prev.shortLabel}</Button>
+                </Link>
+              )}
+            </div>
+            <Button
+              onClick={() => bump(concept.slug, { understanding: 70, visualIntuition: 60, application: 45 })}
+            >
+              Mark as understood
+            </Button>
+            <div className="flex gap-2">
+              {next ? (
+                <Link href={`/learn/${next.slug}`}>
+                  <Button variant="ghost">{next.shortLabel} →</Button>
+                </Link>
+              ) : (
+                <Link href={`/checkpoint/${concept.cluster}`}>
+                  <Button variant="secondary">Final checkpoint →</Button>
+                </Link>
+              )}
+            </div>
+          </div>
+
+          {isLastInCluster && (
+            <Card className="border-accent/30 bg-accent-soft text-center">
+              <p className="text-sm">
+                You&apos;ve reached the end of <strong>{clusterLabel}</strong>.
+              </p>
+              <Link href={`/checkpoint/${concept.cluster}`} className="mt-2 inline-block">
+                <Button>Take the checkpoint →</Button>
+              </Link>
+            </Card>
           )}
         </div>
-        <Button
-          onClick={() => bump(concept.slug, { understanding: 70, visualIntuition: 60, application: 45 })}
-        >
-          Mark as understood
-        </Button>
-        <div className="flex gap-2">
-          {next ? (
-            <Link href={`/learn/${next.slug}`}>
-              <Button variant="ghost">{next.shortLabel} →</Button>
-            </Link>
-          ) : (
-            <Link href={`/checkpoint/${concept.cluster}`}>
-              <Button variant="secondary">Final checkpoint →</Button>
-            </Link>
-          )}
-        </div>
+
+        {/* Sidebar */}
+        <aside className="hidden lg:block">
+          <div className="sticky top-20 space-y-4">
+            <Card>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">On this page</p>
+              <nav className="mt-3 space-y-1 text-sm">
+                {SECTIONS.map((s) => (
+                  <a
+                    key={s.id}
+                    href={`#${s.id}`}
+                    className="block rounded-lg px-2 py-1.5 text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
+                  >
+                    {s.label}
+                  </a>
+                ))}
+              </nav>
+            </Card>
+
+            <Card>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">{clusterLabel}</p>
+              <p className="mt-2 text-sm">
+                Concept {positionInCluster} of {clusterConcepts.length}
+              </p>
+              {concept.prereqs.length > 0 && (
+                <div className="mt-3">
+                  <p className="text-xs text-muted">Builds on</p>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {concept.prereqs.map((p) => {
+                      const pc = getConcept(p);
+                      return (
+                        pc && (
+                          <Link key={p} href={`/learn/${p}`}>
+                            <Pill className="hover:bg-accent-soft hover:text-accent">{pc.shortLabel}</Pill>
+                          </Link>
+                        )
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </Card>
+          </div>
+        </aside>
       </div>
-
-      {isLastInCluster && (
-        <Card className="mt-6 border-accent/40 bg-accent-soft text-center">
-          <p className="text-sm">
-            You&apos;ve reached the end of <strong>{clusterLabel}</strong>.
-          </p>
-          <Link href={`/checkpoint/${concept.cluster}`} className="mt-2 inline-block">
-            <Button>Take the checkpoint →</Button>
-          </Link>
-        </Card>
-      )}
     </div>
   );
 }
