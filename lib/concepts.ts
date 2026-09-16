@@ -16,11 +16,17 @@ export type ClusterId = "foundations-math" | "optimization-classical-ml" | "neur
 
 export type LearnLayer = { label: string; body: string };
 
+/** A think-before-reveal scenario: the setup poses a question, the payoff answers it. */
 export type ApplyScenario = {
-  level: "toy" | "ml" | "real-world" | "job";
+  level: "toy" | "ml" | "real-world";
   label: string;
-  body: string;
+  setup: string;
+  payoff: string;
 };
+
+/** The "On the job" culmination — a graded diagnosis, same shape as lib/challenges.ts's ChallengeOption. */
+export type MissionOption = { label: string; correct: boolean; explanation: string };
+export type MissionChallenge = { scenario: string; task: string; options: MissionOption[] };
 
 /** A commit-then-reveal prediction, answered before the learner sees the visualization run. */
 export type PredictionQuestion = {
@@ -44,6 +50,7 @@ export type ConceptMeta = {
   interactPrompt: string;
   predict: PredictionQuestion;
   applyScenarios: ApplyScenario[];
+  missionChallenge: MissionChallenge;
 };
 
 export type AccentKey = "accent" | "accent-2" | "warning";
@@ -132,11 +139,46 @@ export const CONCEPTS: ConceptMeta[] = [
         "Scaling a vector by a positive number stretches it without changing which way it points — only the magnitude doubles.",
     },
     applyScenarios: [
-      { level: "toy", label: "Everyday", body: "Netflix could describe 'The Office' as (comedy=9, drama=1) and 'Breaking Bad' as (comedy=1, drama=9) — two points in the same space. A new sitcom's point lands close to the first and far from the second, which is exactly how 'similar shows' gets computed." },
-      { level: "ml", label: "In ML", body: "A word embedding model represents 'king' and 'queen' as vectors. Their difference is nearly the same as the difference between 'man' and 'woman' — vector arithmetic captures meaning." },
-      { level: "real-world", label: "Real-world", body: "Spotify represents your listening habits as a vector, and every song as a vector. Recommendations are just: find songs whose vectors point in a similar direction to yours." },
-      { level: "job", label: "On the job", body: "You're asked to debug why a recommendation system suggests irrelevant items. First question to ask: what are the embedding vectors actually capturing, and are two 'similar' items really landing close together in that space?" },
+      {
+        level: "toy",
+        label: "Everyday",
+        setup: "Netflix could describe 'The Office' as (comedy=9, drama=1) and 'Breaking Bad' as (comedy=1, drama=9) — two points in the same space. Where do you think a new sitcom's point would land?",
+        payoff: "Close to whichever show it's actually similar to — a new sitcom lands near 'The Office' and far from 'Breaking Bad', which is exactly how 'similar shows' gets computed.",
+      },
+      {
+        level: "ml",
+        label: "In ML",
+        setup: "A word embedding model represents 'king' and 'queen' as vectors. What do you think 'king' minus 'queen' would be close to?",
+        payoff: "Nearly the same as 'man' minus 'woman' — vector arithmetic on embeddings captures actual meaning, not just position.",
+      },
+      {
+        level: "real-world",
+        label: "Real-world",
+        setup: "Spotify represents your listening habits as a vector, and every song as a vector. How do you think it decides what to recommend?",
+        payoff: "It finds songs whose vectors point in a similar direction to yours — recommendation is just nearest-neighbor search in vector space.",
+      },
     ],
+    missionChallenge: {
+      scenario: "You're asked to debug why a recommendation system keeps suggesting irrelevant items to users.",
+      task: "What's the first thing to check?",
+      options: [
+        {
+          label: "What the embedding vectors are actually capturing, and whether 'similar' items really land close together",
+          correct: true,
+          explanation: "Recommendations are only as good as the vector space itself — if the embeddings don't capture the right notion of similarity, no amount of tuning the recommendation logic will fix it.",
+        },
+        {
+          label: "Whether the servers are fast enough",
+          correct: false,
+          explanation: "Speed affects how quickly bad recommendations arrive, not whether they're relevant — this is a quality problem, not a performance one.",
+        },
+        {
+          label: "Whether there are enough items in the catalog",
+          correct: false,
+          explanation: "A small catalog limits variety, but doesn't explain irrelevant matches — that points to the vectors themselves, not the inventory size.",
+        },
+      ],
+    },
   },
   {
     slug: "matrices",
@@ -172,10 +214,46 @@ export const CONCEPTS: ConceptMeta[] = [
         "Rows (1,0) and (0,1) form the identity matrix — it asks 'how much of x' and 'how much of y' and hands back exactly what went in.",
     },
     applyScenarios: [
-      { level: "toy", label: "Everyday", body: "Rotating a photo 90° in your phone's gallery app, flipping it, or resizing it are each just one matrix multiplied against every pixel's coordinates — a different matrix for a different transformation." },
-      { level: "ml", label: "In ML", body: "A fully-connected layer's weight matrix W transforms a 784-dim flattened image into a 128-dim hidden representation." },
-      { level: "real-world", label: "Real-world", body: "Every forward pass through GPT is a sequence of matrix multiplications — that's most of the compute an LLM burns at inference time." },
+      {
+        level: "toy",
+        label: "Everyday",
+        setup: "Rotating a photo 90° in your phone's gallery app, flipping it, or resizing it — what do you think all three operations have in common under the hood?",
+        payoff: "Each one is just a matrix multiplied against every pixel's coordinates — a different matrix produces a different transformation, but it's the same operation every time.",
+      },
+      {
+        level: "ml",
+        label: "In ML",
+        setup: "A fully-connected layer takes a 784-dim flattened image and outputs a 128-dim hidden representation. What do you think actually performs that transformation?",
+        payoff: "A single weight matrix W — one matrix multiplication reshapes 784 numbers into 128, and that's the entire operation.",
+      },
+      {
+        level: "real-world",
+        label: "Real-world",
+        setup: "When you send a prompt to GPT, what do you think is actually happening computationally, underneath all the language?",
+        payoff: "A long sequence of matrix multiplications — that's most of the actual compute an LLM burns at inference time, layer after layer.",
+      },
     ],
+    missionChallenge: {
+      scenario: "A teammate's model runs 10x slower than expected on the GPU, even though the architecture looks completely standard.",
+      task: "What's a likely first thing to check?",
+      options: [
+        {
+          label: "Whether the matrix multiplications are using efficient shapes/batching for the GPU",
+          correct: true,
+          explanation: "GPUs are built specifically to accelerate matrix multiplication — oddly shaped or unbatched matrix ops are one of the most common reasons a 'standard' architecture runs far slower than expected.",
+        },
+        {
+          label: "Whether the loss function is differentiable",
+          correct: false,
+          explanation: "A non-differentiable loss would break training outright rather than cause an unexplained 10x slowdown.",
+        },
+        {
+          label: "Whether the dataset has enough examples",
+          correct: false,
+          explanation: "Dataset size affects how well a model learns, not the raw speed of each forward/backward pass on the hardware.",
+        },
+      ],
+    },
   },
   {
     slug: "dot-product",
@@ -206,10 +284,46 @@ export const CONCEPTS: ConceptMeta[] = [
         "cos(90°) = 0, so any two perpendicular vectors have a dot product of exactly zero — they share no direction in common.",
     },
     applyScenarios: [
-      { level: "toy", label: "Everyday", body: "Two songs you play on repeat pull your 'taste' in the same direction; a genre you never touch pulls in an unrelated direction. The dot product is the actual number a recommender uses to tell 'similar direction' from 'unrelated.'" },
-      { level: "ml", label: "In ML", body: "Cosine similarity between two sentence embeddings tells a semantic search system how related two pieces of text are." },
-      { level: "real-world", label: "Real-world", body: "Every attention score in every transformer — the mechanism behind ChatGPT, Claude, and every modern LLM — starts as a dot product between a Query and a Key vector." },
+      {
+        level: "toy",
+        label: "Everyday",
+        setup: "Two songs you play on repeat pull your 'taste' in the same direction; a genre you never touch pulls in an unrelated direction. How do you think a recommender turns 'direction' into an actual number?",
+        payoff: "With the dot product — it's the exact calculation that tells 'similar direction' from 'unrelated' as a single comparable number.",
+      },
+      {
+        level: "ml",
+        label: "In ML",
+        setup: "A semantic search system needs to know how related two pieces of text are. What calculation do you think it runs on their embeddings?",
+        payoff: "Cosine similarity — a normalized dot product between the two sentence embeddings.",
+      },
+      {
+        level: "real-world",
+        label: "Real-world",
+        setup: "'Attention' is the mechanism behind ChatGPT, Claude, and every modern LLM. What single operation do you think an attention score actually starts as?",
+        payoff: "A dot product between a Query vector and a Key vector — the same operation you just used above, at the core of the most important idea in modern AI.",
+      },
     ],
+    missionChallenge: {
+      scenario: "A semantic search feature returns results that are word-for-word similar to the query, but misses results that mean the same thing in different words.",
+      task: "What's the most likely issue?",
+      options: [
+        {
+          label: "The embeddings aren't capturing meaning well, so the similarity score matches surface text instead of concepts",
+          correct: true,
+          explanation: "Dot product (or cosine similarity) is only as good as what the vectors represent — if the embeddings encode word overlap more than meaning, the score will reward matching words over matching intent.",
+        },
+        {
+          label: "The dot product formula itself is wrong",
+          correct: false,
+          explanation: "Dot product is a fixed, correct operation — the issue lives in what's being compared (the embeddings), not the arithmetic.",
+        },
+        {
+          label: "The search index is too small",
+          correct: false,
+          explanation: "Index size affects how much you can search, not whether the ranking favors surface-level matches over meaning.",
+        },
+      ],
+    },
   },
   {
     slug: "derivatives",
@@ -245,10 +359,46 @@ export const CONCEPTS: ConceptMeta[] = [
         "At a peak or a valley, the curve momentarily flattens — the tangent line is horizontal, so the slope is zero right there.",
     },
     applyScenarios: [
-      { level: "toy", label: "Everyday", body: "Your car's speedometer is a derivative — it reports how fast your position is changing right now, not your average speed over the whole trip." },
-      { level: "ml", label: "In ML", body: "Backpropagation is repeated application of the chain rule — multiplying derivatives layer by layer to find how the loss changes with respect to every weight." },
-      { level: "real-world", label: "Real-world", body: "Every training step of every neural network ever trained computes derivatives (via autograd) to know which direction to adjust millions of parameters." },
+      {
+        level: "toy",
+        label: "Everyday",
+        setup: "Your car's speedometer needle moves constantly. What do you think it's actually measuring?",
+        payoff: "A derivative — how fast your position is changing right now, at this exact instant, not your average speed over the whole trip.",
+      },
+      {
+        level: "ml",
+        label: "In ML",
+        setup: "A network has millions of weights. What do you think backpropagation is actually computing for each one?",
+        payoff: "A derivative — how the loss changes with respect to that exact weight, found by multiplying derivatives layer by layer via the chain rule.",
+      },
+      {
+        level: "real-world",
+        label: "Real-world",
+        setup: "Every time a neural network trains for one step, what calculation do you think tells it which direction to nudge each of its millions of parameters?",
+        payoff: "A derivative, computed automatically via autograd — for every single parameter, on every single step, for every model ever trained.",
+      },
     ],
+    missionChallenge: {
+      scenario: "A teammate says: 'The loss is going down, but so slowly it'll take a week to finish training.'",
+      task: "Given that gradient descent uses the derivative to decide step size, what's a likely fix?",
+      options: [
+        {
+          label: "Increase the learning rate that scales the derivative-based step",
+          correct: true,
+          explanation: "The derivative tells you the direction to move; the learning rate decides how far. If the direction is right but steps are tiny, scaling them up carefully is the direct lever — the same one you controlled in the gradient descent visualization.",
+        },
+        {
+          label: "Recompute the derivatives with a different formula",
+          correct: false,
+          explanation: "The derivative itself isn't 'wrong' — the issue is how far each step moves, not how the slope was calculated.",
+        },
+        {
+          label: "Add more layers to the model",
+          correct: false,
+          explanation: "More layers don't address slow convergence directly, and can make an already-slow training run even slower.",
+        },
+      ],
+    },
   },
   {
     slug: "probability-distributions",
@@ -284,10 +434,46 @@ export const CONCEPTS: ConceptMeta[] = [
         "A larger standard deviation spreads probability mass across a wider range of outcomes — that's what 'less confident' looks like as a shape.",
     },
     applyScenarios: [
-      { level: "toy", label: "Everyday", body: "A weather app saying '70% chance of rain' isn't guessing — it's reporting a distribution over possible outcomes, the same way a model reports how confident it is instead of a flat yes/no." },
-      { level: "ml", label: "In ML", body: "A classifier's final softmax layer outputs a probability distribution over every possible class." },
-      { level: "real-world", label: "Real-world", body: "An LLM generating text samples the next token from a probability distribution over its entire vocabulary at every single step." },
+      {
+        level: "toy",
+        label: "Everyday",
+        setup: "A weather app says '70% chance of rain.' What do you think it's actually reporting, under the hood?",
+        payoff: "A distribution over possible outcomes — the same way a model reports how confident it is, instead of a flat yes/no.",
+      },
+      {
+        level: "ml",
+        label: "In ML",
+        setup: "A classifier needs to say 'cat' or 'dog' or one of a thousand other things. What shape do you think its final output actually takes?",
+        payoff: "A full probability distribution over every possible class, produced by the softmax layer — not just a single label.",
+      },
+      {
+        level: "real-world",
+        label: "Real-world",
+        setup: "When an LLM writes one more word of its response, what do you think it's actually doing to pick that word?",
+        payoff: "Sampling from a probability distribution over its entire vocabulary — at every single step, for every single word.",
+      },
     ],
+    missionChallenge: {
+      scenario: "A model outputs '51% cat, 49% dog' on nearly every image, no matter how obvious the picture is.",
+      task: "What does this distribution shape tell you?",
+      options: [
+        {
+          label: "The model is very uncertain — its output distribution stays flat instead of narrowing on the right answer",
+          correct: true,
+          explanation: "A near-50/50 split, even on obvious images, means the model's probability distribution isn't concentrating — a well-trained model should output something like '97% cat' on an unambiguous photo.",
+        },
+        {
+          label: "The model is very confident, since it always picks the higher number",
+          correct: false,
+          explanation: "Picking the higher of two nearly-equal numbers isn't confidence — a genuinely confident model's distribution would be sharply peaked, not sitting near 50/50.",
+        },
+        {
+          label: "The images themselves must be corrupted",
+          correct: false,
+          explanation: "A flat probability distribution across almost every image points to the model's calibration or training, not corrupted inputs.",
+        },
+      ],
+    },
   },
   {
     slug: "loss-functions",
@@ -318,10 +504,46 @@ export const CONCEPTS: ConceptMeta[] = [
         "Cross-entropy grows toward infinity as a confident prediction approaches the wrong answer — MSE only grows quadratically, so it's comparatively forgiving.",
     },
     applyScenarios: [
-      { level: "toy", label: "Everyday", body: "Your GPS app comparing its predicted arrival time to when you actually arrived, trip after trip, is running the same idea as a loss function: measure the gap between predicted and actual so the next prediction improves." },
-      { level: "ml", label: "In ML", body: "Swapping a model's loss function from MSE to MAE (mean absolute error) changes how much it's penalized for outliers." },
-      { level: "job", label: "On the job", body: "Your fraud model's loss is low overall, but it's missing nearly every actual fraud case. Diagnosis: the loss function (and metric) don't match the business problem — you likely need class weighting or a different loss." },
+      {
+        level: "toy",
+        label: "Everyday",
+        setup: "Your GPS app predicts an arrival time, then you actually arrive. What do you think it does with the difference between the two?",
+        payoff: "It's running the same idea as a loss function — measuring the gap between predicted and actual so future predictions improve.",
+      },
+      {
+        level: "ml",
+        label: "In ML",
+        setup: "If you swap a model's loss function from MSE to MAE (mean absolute error), what do you think changes about how it treats outliers?",
+        payoff: "It gets penalized far less for them — MAE grows linearly with error instead of squaring it, so one wild outlier no longer dominates the loss.",
+      },
+      {
+        level: "real-world",
+        label: "Real-world",
+        setup: "Every recommendation system, voice assistant, and image classifier you use daily was trained the same way. What single choice do you think shapes what each of them considers a 'good' answer?",
+        payoff: "The loss function they were trained to minimize — the same handful of ideas (MSE, cross-entropy, and their variants) sit underneath almost everything.",
+      },
     ],
+    missionChallenge: {
+      scenario: "Your fraud model's loss looks low overall, but it's missing nearly every actual fraud case.",
+      task: "What's the most likely diagnosis?",
+      options: [
+        {
+          label: "The loss function (and metric) don't match the business problem — fraud is rare, so it needs class weighting or a different loss",
+          correct: true,
+          explanation: "When one outcome is rare, an unweighted loss can look small overall while barely penalizing missed fraud cases at all. Class weighting or a loss designed for imbalance directly targets the actual problem.",
+        },
+        {
+          label: "The model needs to train for more epochs",
+          correct: false,
+          explanation: "More training won't fix a loss that's already 'satisfied' by ignoring the rare class — the objective itself needs to change.",
+        },
+        {
+          label: "The learning rate is too high",
+          correct: false,
+          explanation: "A too-high learning rate usually shows up as unstable or diverging loss, not a low loss that quietly ignores the minority class.",
+        },
+      ],
+    },
   },
   {
     slug: "gradient-descent",
@@ -357,11 +579,46 @@ export const CONCEPTS: ConceptMeta[] = [
         "Past a critical size, each step overshoots the minimum by more than the last — the ball bounces further away each time instead of settling. That's what 'training loss explodes' looks like.",
     },
     applyScenarios: [
-      { level: "toy", label: "Everyday", body: "Adjusting a shower to the right temperature — a little too cold, turn the knob, still cold, turn more, now slightly too hot, back off a touch — is gradient descent: small repeated steps in whichever direction reduces the 'error.'" },
-      { level: "ml", label: "In ML", body: "Train a linear regression model: gradient descent adjusts the slope and intercept until the line fits the data as closely as possible." },
-      { level: "real-world", label: "Real-world", body: "You're predicting house prices and the loss barely moves after 50 epochs." },
-      { level: "job", label: "On the job", body: "Your model's training loss isn't decreasing. Before touching architecture, check the learning rate first — it's the single most common cause." },
+      {
+        level: "toy",
+        label: "Everyday",
+        setup: "You're adjusting a shower to the right temperature — a little too cold, turn the knob, still cold, turn more, now slightly too hot, back off a touch. What algorithm do you think you're unconsciously running?",
+        payoff: "Gradient descent — small repeated steps in whichever direction reduces the 'error,' exactly like the visualization above.",
+      },
+      {
+        level: "ml",
+        label: "In ML",
+        setup: "To fit a line to data, something has to adjust the slope and intercept step by step. What do you think does that adjusting?",
+        payoff: "Gradient descent — the exact same algorithm, just adjusting two numbers instead of millions.",
+      },
+      {
+        level: "real-world",
+        label: "Real-world",
+        setup: "You're predicting house prices and the loss barely moves after 50 epochs. Based on what you just saw in the visualization, what's your first guess at the cause?",
+        payoff: "The learning rate is probably too small — the ball is technically moving, just so slowly it looks stuck. (If it were too large instead, you'd see the loss explode, not stall.)",
+      },
     ],
+    missionChallenge: {
+      scenario: "A teammate says: 'My model's training loss isn't decreasing at all — it's just flat.' They're about to redesign the whole architecture.",
+      task: "What should they check first?",
+      options: [
+        {
+          label: "Check the learning rate",
+          correct: true,
+          explanation: "A flat loss is the classic symptom of a learning rate that's far too small — steps are happening, they're just too tiny to notice. It's the single most common cause and the fastest thing to rule out.",
+        },
+        {
+          label: "Add more layers",
+          correct: false,
+          explanation: "More capacity won't help if the model isn't taking meaningful steps at all — you'd just have a bigger model that's equally stuck.",
+        },
+        {
+          label: "Collect more training data",
+          correct: false,
+          explanation: "More data helps generalization, not a stalled optimizer — if gradient descent isn't moving the parameters, more examples won't change that.",
+        },
+      ],
+    },
   },
   {
     slug: "linear-regression",
@@ -397,11 +654,46 @@ export const CONCEPTS: ConceptMeta[] = [
         "The best line isn't the one that touches the most points — it's the one that minimizes the total squared vertical distance across every point at once.",
     },
     applyScenarios: [
-      { level: "toy", label: "Everyday", body: "A real-estate site estimating a home's price plots price against square footage for homes already sold, fits a line through them, and reads the price straight off that line for a new listing." },
-      { level: "ml", label: "In ML", body: "Multiple linear regression extends this to many input features: y = a1x1 + a2x2 + ... + b." },
-      { level: "real-world", label: "Real-world", body: "You're predicting house prices from square footage, bedrooms, and location — linear regression is often the first baseline model any ML engineer tries." },
-      { level: "job", label: "On the job", body: "A stakeholder asks 'why did the model predict this price?' — with linear regression, you can point directly at the coefficients. That interpretability is often worth more than a small accuracy gain from a black-box model." },
+      {
+        level: "toy",
+        label: "Everyday",
+        setup: "A real-estate site needs to estimate a new listing's price. What do you think it does with data from homes already sold?",
+        payoff: "It plots price against square footage for those homes, fits a line through them, and reads the new listing's price straight off that line.",
+      },
+      {
+        level: "ml",
+        label: "In ML",
+        setup: "Real predictions usually depend on more than one variable. How do you think linear regression handles that?",
+        payoff: "It just adds more terms — y = a₁x₁ + a₂x₂ + ... + b — the same idea, one weighted sum per feature instead of one line.",
+      },
+      {
+        level: "real-world",
+        label: "Real-world",
+        setup: "You're predicting house prices from square footage, bedrooms, and location. What model do you think most ML engineers would try first, before anything fancier?",
+        payoff: "Linear regression — it's almost always the first baseline, precisely because it's simple, fast, and tells you immediately if a fancier model is even worth it.",
+      },
     ],
+    missionChallenge: {
+      scenario: "A stakeholder looks at your model's price prediction and asks: 'Why did it predict exactly this number?' You have two models ready: a linear regression at 91% accuracy, and a complex black-box model at 93%.",
+      task: "Which do you ship, and why?",
+      options: [
+        {
+          label: "The linear regression, since the stakeholder needs to trust and explain the number",
+          correct: true,
+          explanation: "With linear regression you can point directly at the coefficients — 'each extra bedroom adds $12k.' That interpretability is often worth more than a 2-point accuracy gain, especially when a human has to justify the decision.",
+        },
+        {
+          label: "The black-box model, since it's more accurate",
+          correct: false,
+          explanation: "2% more accuracy rarely outweighs being unable to answer 'why' — especially in regulated or customer-facing decisions where explainability matters.",
+        },
+        {
+          label: "Whichever one trains faster",
+          correct: false,
+          explanation: "Training speed isn't the deciding factor here — the stakeholder's actual question is about trust and explainability, not speed.",
+        },
+      ],
+    },
   },
   {
     slug: "classification",
@@ -437,10 +729,46 @@ export const CONCEPTS: ConceptMeta[] = [
         "The decision boundary is fit to every point it's given — a handful of outliers can pull it noticeably, even if most points didn't need it to move.",
     },
     applyScenarios: [
-      { level: "toy", label: "Everyday", body: "Your inbox drawing a line between 'spam' and 'not spam' for every new email is classification — literally deciding which side of a boundary a new message falls on." },
-      { level: "ml", label: "In ML", body: "A spam classifier draws a boundary in a high-dimensional space of word-frequency features." },
-      { level: "job", label: "On the job", body: "Your fraud classifier has 99% accuracy but misses almost all real fraud — because fraud is rare, and 99% accuracy is trivial to achieve by predicting 'not fraud' every time. Accuracy alone hid the real problem." },
+      {
+        level: "toy",
+        label: "Everyday",
+        setup: "Your inbox decides 'spam' or 'not spam' for every new email. What do you think it's actually doing, geometrically?",
+        payoff: "Deciding which side of a boundary a new message falls on — that boundary is exactly what classification learns.",
+      },
+      {
+        level: "ml",
+        label: "In ML",
+        setup: "A spam classifier doesn't see 'words' the way you do. What space do you think its decision boundary is actually drawn in?",
+        payoff: "A high-dimensional space of word-frequency features — one axis per word, and the boundary separates spam from not-spam across all of them at once.",
+      },
+      {
+        level: "real-world",
+        label: "Real-world",
+        setup: "A photo app blurring your background, a factory camera flagging a defective part, and a social app filtering content — what do you think all three have in common underneath?",
+        payoff: "All three are classification — deciding which of several categories something belongs to, just with different categories and different stakes.",
+      },
     ],
+    missionChallenge: {
+      scenario: "Your fraud classifier reports 99% accuracy. Leadership is thrilled. You look closer and find it's missing almost every actual fraud case.",
+      task: "What's the most likely explanation?",
+      options: [
+        {
+          label: "Fraud is rare, so predicting 'not fraud' every time already scores about 99% accuracy",
+          correct: true,
+          explanation: "When one class is rare, accuracy is trivially high for a model that just ignores it. The real metrics here — recall or precision on the fraud class — would expose the problem immediately.",
+        },
+        {
+          label: "The model needs more training epochs",
+          correct: false,
+          explanation: "More training won't fix a metric that's misleading by construction — the model may already look 'optimal' by accuracy while being useless at the actual task.",
+        },
+        {
+          label: "The dataset must be corrupted",
+          correct: false,
+          explanation: "Nothing here suggests corrupted data — this is the textbook signature of class imbalance hiding behind a misleading metric.",
+        },
+      ],
+    },
   },
   {
     slug: "overfitting",
@@ -476,10 +804,46 @@ export const CONCEPTS: ConceptMeta[] = [
         "As the model keeps flexing to match training-set quirks, training error keeps dropping — but validation error creeps back up because those quirks don't generalize. That gap is overfitting, live.",
     },
     applyScenarios: [
-      { level: "toy", label: "Everyday", body: "A student who memorizes the exact questions from last year's exam aces that specific test, then struggles when this year's exam asks the same ideas in different words — that's overfitting." },
-      { level: "ml", label: "In ML", body: "A model with dropout=0 memorizes the training set; add dropout=0.3 and validation performance improves even though training accuracy drops." },
-      { level: "job", label: "On the job", body: "Diagnose a model with 98% training accuracy and 65% validation accuracy — walk through data size, regularization, and model capacity as candidate fixes." },
+      {
+        level: "toy",
+        label: "Everyday",
+        setup: "A student memorizes the exact questions from last year's exam and aces that specific test. What do you predict happens on this year's exam, which asks the same ideas in different words?",
+        payoff: "They struggle — memorizing specific questions isn't the same as understanding the material. That gap between 'memorized' and 'generalizes' is exactly what overfitting looks like.",
+      },
+      {
+        level: "ml",
+        label: "In ML",
+        setup: "A model with dropout=0 memorizes its training set perfectly. If you add dropout=0.3, what do you predict happens to training accuracy vs. validation accuracy?",
+        payoff: "Training accuracy actually drops — but validation performance improves. Making the model slightly worse at memorizing makes it better at generalizing.",
+      },
+      {
+        level: "real-world",
+        label: "Real-world",
+        setup: "A stock-picking model perfectly explains every historical price swing in its training data. What do you predict about how it performs on new, unseen data?",
+        payoff: "Usually worse than a simpler model — a model that explains every past wiggle has learned the noise, not a pattern that actually repeats.",
+      },
     ],
+    missionChallenge: {
+      scenario: "Your model hits 98% training accuracy and only 65% validation accuracy.",
+      task: "What's the most direct fix to try first?",
+      options: [
+        {
+          label: "Add regularization (or more training data) to reduce overfitting",
+          correct: true,
+          explanation: "A 33-point train/validation gap is the signature of overfitting — the model is fitting training-set noise. Regularization, dropout, or more data all directly attack that gap.",
+        },
+        {
+          label: "Train for more epochs to push training accuracy even higher",
+          correct: false,
+          explanation: "That would widen the gap further — more epochs at this point means memorizing the training set even harder, not generalizing better.",
+        },
+        {
+          label: "Switch to a completely different model architecture",
+          correct: false,
+          explanation: "The architecture isn't necessarily the problem — this exact symptom shows up across architectures whenever a model is too flexible for the amount of data it has.",
+        },
+      ],
+    },
   },
   {
     slug: "neural-networks",
@@ -515,10 +879,46 @@ export const CONCEPTS: ConceptMeta[] = [
         "Stacking linear layers with no nonlinearity between them is mathematically still just one linear transformation — depth adds no extra power without the nonlinear 'bend.'",
     },
     applyScenarios: [
-      { level: "toy", label: "Everyday", body: "Recognizing a stop sign means combining several simple cues at once — red color, octagon shape, the word 'STOP' — no single cue is enough alone. Stacking simple detectors together is exactly what a neural network's layers do." },
-      { level: "ml", label: "In ML", body: "A deep network for image classification stacks dozens of layers, each learning increasingly abstract features." },
-      { level: "real-world", label: "Real-world", body: "Every layer of every modern AI system — vision, language, speech — is built from this same block, just specialized (convolutions, attention) and scaled up massively." },
+      {
+        level: "toy",
+        label: "Everyday",
+        setup: "Recognizing a stop sign means combining several simple cues at once — red color, octagon shape, the word 'STOP.' What do you think happens if you only check for one cue at a time?",
+        payoff: "It's not enough alone — you need all of them combined. Stacking simple detectors together like this is exactly what a neural network's layers do.",
+      },
+      {
+        level: "ml",
+        label: "In ML",
+        setup: "A deep image classifier stacks dozens of layers. What do you think each successive layer actually learns to detect?",
+        payoff: "Increasingly abstract features — early layers catch edges and colors, later layers catch shapes, then whole objects.",
+      },
+      {
+        level: "real-world",
+        label: "Real-world",
+        setup: "Vision models, language models, and speech models all look completely different from the outside. What do you think they share underneath?",
+        payoff: "The exact same basic block you just saw — weighted sum plus nonlinearity — just specialized (convolutions, attention) and scaled up massively.",
+      },
     ],
+    missionChallenge: {
+      scenario: "A teammate builds a 5-layer network to predict house prices, but removes every activation function to 'simplify' the math and speed up training.",
+      task: "What do you predict happens to the model's power?",
+      options: [
+        {
+          label: "It collapses to the same power as a single linear layer, no matter how many layers remain",
+          correct: true,
+          explanation: "Without a nonlinearity between them, stacked linear layers mathematically collapse into one linear transformation — all 5 layers combined can't do more than a single line.",
+        },
+        {
+          label: "It trains faster with no real downside",
+          correct: false,
+          explanation: "It does compute faster, but at the cost of nearly all the model's representational power — it can no longer learn any curved or complex pattern.",
+        },
+        {
+          label: "It becomes more accurate since there's less to compute",
+          correct: false,
+          explanation: "Removing nonlinearity doesn't improve accuracy — it removes the network's ability to represent anything beyond a straight line.",
+        },
+      ],
+    },
   },
   {
     slug: "backpropagation",
@@ -554,9 +954,45 @@ export const CONCEPTS: ConceptMeta[] = [
         "Each layer's gradient is a product of every gradient after it — multiply enough numbers smaller than 1 together and the signal shrinks fast, so early layers often get the smallest updates (the vanishing gradient problem).",
     },
     applyScenarios: [
-      { level: "toy", label: "Everyday", body: "A coach reviewing game footage backward from the final score — tracing which late plays mattered most, then which earlier decisions set those plays up — is the same backward flow behind backpropagation." },
-      { level: "ml", label: "In ML", body: "Vanishing gradients — where early layers get almost no gradient signal in very deep networks — is a direct consequence of how backprop multiplies gradients together." },
-      { level: "job", label: "On the job", body: "Your very deep network trains fine for the last few layers but the earliest layers barely update at all — diagnose this as a vanishing gradient problem and consider residual connections or different activations." },
+      {
+        level: "toy",
+        label: "Everyday",
+        setup: "A coach reviews game footage backward from the final score, tracing which late plays mattered most, then which earlier decisions set those plays up. What algorithm do you think this resembles?",
+        payoff: "Backpropagation — the same backward flow, tracing credit (or blame) from the final result back through every earlier step.",
+      },
+      {
+        level: "ml",
+        label: "In ML",
+        setup: "In a very deep network, what do you predict happens to the gradient signal reaching the very first layer?",
+        payoff: "It often nearly vanishes — a direct consequence of backprop multiplying many gradients together on the way back, and numbers smaller than 1 shrink fast when multiplied repeatedly.",
+      },
+      {
+        level: "real-world",
+        label: "Real-world",
+        setup: "PyTorch, TensorFlow, and JAX are built by different companies for different purposes. What core piece of machinery do you think all three still share?",
+        payoff: "An autograd engine — whose entire job is running backpropagation automatically, for every model anyone trains, on any of the three frameworks.",
+      },
     ],
+    missionChallenge: {
+      scenario: "Your 50-layer network trains fine — the last few layers' weights update visibly every epoch. But the first few layers barely move at all, epoch after epoch.",
+      task: "What's the most likely diagnosis?",
+      options: [
+        {
+          label: "Vanishing gradients — the signal shrinks too much by the time it reaches early layers",
+          correct: true,
+          explanation: "Backprop multiplies gradients together on the way back through 50 layers — if those factors are consistently smaller than 1, the product shrinks toward zero long before it reaches layer one. Residual connections or different activations (like ReLU) are the standard fixes.",
+        },
+        {
+          label: "The early layers are already fully trained",
+          correct: false,
+          explanation: "There's no reason early layers would coincidentally start 'done' — the symptom here is a training dynamics problem, not early convergence.",
+        },
+        {
+          label: "The learning rate is too high",
+          correct: false,
+          explanation: "Too high a learning rate produces instability or divergence across all layers, not a clean split where only the earliest layers stall.",
+        },
+      ],
+    },
   },
 ];

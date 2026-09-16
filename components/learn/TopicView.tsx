@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
@@ -8,26 +8,13 @@ import { Button } from "@/components/ui/Button";
 import { MasteryRing } from "@/components/ui/ProgressBar";
 import { ChatPanel } from "@/components/ui/ChatPanel";
 import { UnderstandStepper } from "@/components/learn/UnderstandStepper";
+import { UseItMission } from "@/components/learn/UseItMission";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useCelebration } from "@/lib/celebration";
 import { ACCENT_CLASSES } from "@/lib/theme";
 import { CLUSTERS, CONCEPT_ORDER, getClusterConcepts, getConcept, type ConceptMeta } from "@/lib/concepts";
 import type { CurriculumRow } from "@/lib/curriculum";
-
-const LEVEL_LABEL: Record<string, string> = {
-  toy: "Everyday example",
-  ml: "In ML",
-  "real-world": "Real-world",
-  job: "On the job",
-};
-
-const LEVEL_ICON: Record<string, string> = {
-  toy: "💡",
-  ml: "🤖",
-  "real-world": "🌍",
-  job: "💼",
-};
 
 const SECTIONS = [
   { id: "understand", label: "Understand it" },
@@ -41,24 +28,20 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
   const overall = useMasteryStore((s) => s.concepts[concept.slug]?.overall ?? 0);
   const mounted = useHasMounted();
   const celebrate = useCelebration((s) => s.trigger);
-  const [gotIt, setGotIt] = useState<Set<string>>(new Set());
-
-  function toggleGotIt(level: string) {
-    setGotIt((prev) => {
-      const next = new Set(prev);
-      if (next.has(level)) next.delete(level);
-      else next.add(level);
-      bump(concept.slug, { application: Math.round((next.size / concept.applyScenarios.length) * 80) });
-      if (next.size === concept.applyScenarios.length && prev.size < next.size) {
-        celebrate(`All 4 ways applied! Lock it in with "Mark as understood" ↓`, "concept");
-      }
-      return next;
-    });
-  }
 
   function markUnderstood() {
     bump(concept.slug, { understanding: 70, visualIntuition: 60, application: 45 });
     celebrate(`Nice! You've got ${concept.shortLabel}.`, "concept");
+  }
+
+  function handleMissionComplete(correct: boolean) {
+    bump(concept.slug, { application: correct ? 90 : 65 });
+    celebrate(
+      correct
+        ? `Mission complete — you nailed the diagnosis for ${concept.shortLabel}!`
+        : `Mission complete for ${concept.shortLabel} — now you know the real answer.`,
+      "concept"
+    );
   }
 
   useEffect(() => {
@@ -115,66 +98,9 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
           <section id="use" className="scroll-mt-24">
             <h2 className="mb-1 text-lg font-semibold">Use it</h2>
             <p className="mb-4 text-sm text-muted">
-              The same idea, in four increasingly real settings — check off each one once it clicks.
+              Three quick scenarios, then a real diagnosis to run — using the same tool you just interacted with.
             </p>
-            <div className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-muted">
-              {concept.applyScenarios.map((s, i) => (
-                <span key={s.level} className="flex items-center gap-1.5">
-                  <span className="flex items-center gap-1">
-                    <span aria-hidden="true">{LEVEL_ICON[s.level]}</span>
-                    {LEVEL_LABEL[s.level]}
-                  </span>
-                  {i < concept.applyScenarios.length - 1 && <span aria-hidden="true">→</span>}
-                </span>
-              ))}
-            </div>
-            <motion.div
-              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
-              initial="hidden"
-              animate="show"
-              className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-            >
-              {concept.applyScenarios.map((s) => {
-                const isChecked = gotIt.has(s.level);
-                return (
-                  <motion.div
-                    key={s.level}
-                    variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
-                  >
-                    <Card accent={isChecked ? clusterMeta.accent : undefined} className="flex h-full flex-col gap-2">
-                      <Pill tone={clusterMeta.accent} className="w-fit">
-                        <span aria-hidden="true">{LEVEL_ICON[s.level]}</span>
-                        {LEVEL_LABEL[s.level]}
-                      </Pill>
-                      <p className="text-sm text-muted">{s.body}</p>
-                      <button
-                        type="button"
-                        aria-pressed={isChecked}
-                        onClick={() => toggleGotIt(s.level)}
-                        className={`mt-auto inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
-                          isChecked ? `${colors.solid} text-white` : "bg-surface-2 text-muted hover:text-foreground"
-                        }`}
-                      >
-                        {isChecked ? "✓ Got it" : "Mark as got it"}
-                      </button>
-                    </Card>
-                  </motion.div>
-                );
-              })}
-            </motion.div>
-
-            {gotIt.size === concept.applyScenarios.length && (
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-2 px-4 py-3"
-              >
-                <p className="text-sm">
-                  All four settings checked off — you can apply <strong>{concept.shortLabel}</strong> in practice.
-                </p>
-                <Button onClick={markUnderstood}>Lock it in →</Button>
-              </motion.div>
-            )}
+            <UseItMission concept={concept} accent={clusterMeta.accent} onComplete={handleMissionComplete} />
           </section>
 
           {csvRow && (

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import NavBar from "@/components/ui/NavBar";
 import { PageTransition } from "@/components/ui/PageTransition";
-import { Mascot } from "@/components/ui/Mascot";
+import { CelebrationToast } from "@/components/ui/CelebrationToast";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">
           <PageTransition>{children}</PageTransition>
         </main>
-        <Mascot />
+        <CelebrationToast />
       </body>
     </html>
   );
