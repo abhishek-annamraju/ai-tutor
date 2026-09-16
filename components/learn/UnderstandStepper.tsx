@@ -50,48 +50,51 @@ export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; a
           >
             {step === 0 && (
               <div className={`rounded-2xl p-8 text-white ${colors.solid}`}>
-                <motion.span
-                  initial={{ scale: 0.4, opacity: 0, rotate: -20 }}
-                  animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                  transition={{ type: "spring", stiffness: 200, damping: 14 }}
-                  className="grid size-14 place-items-center rounded-full bg-white/20 text-2xl"
-                >
-                  {clusterIcon}
-                </motion.span>
-                <motion.div
-                  initial="hidden"
-                  animate="show"
-                  variants={{ show: { transition: { staggerChildren: 0.15, delayChildren: 0.15 } } }}
-                >
-                  <motion.p
-                    variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
-                    className="mt-4 text-xs font-semibold uppercase tracking-wide text-white/80"
+                <div className="mx-auto max-w-2xl">
+                  <motion.span
+                    initial={{ scale: 0.4, opacity: 0, rotate: -20 }}
+                    animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                    transition={{ type: "spring", stiffness: 200, damping: 14 }}
+                    className="grid size-14 place-items-center rounded-full bg-white/20 text-2xl"
                   >
-                    Why this matters
-                  </motion.p>
-                  <motion.p
-                    variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
-                    className="mt-3 text-xl leading-relaxed text-balance"
+                    {clusterIcon}
+                  </motion.span>
+                  <motion.div
+                    initial="hidden"
+                    animate="show"
+                    variants={{ show: { transition: { staggerChildren: 0.15, delayChildren: 0.15 } } }}
                   >
-                    {concept.context.hook}
-                  </motion.p>
-                  <motion.p
-                    variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
-                    className="mt-4 text-sm font-medium text-white/90"
-                  >
-                    {concept.context.question}
-                  </motion.p>
-                </motion.div>
+                    <motion.p
+                      variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
+                      className="mt-4 text-xs font-semibold uppercase tracking-wide text-white/80"
+                    >
+                      Why this matters
+                    </motion.p>
+                    <motion.p
+                      variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
+                      className="mt-3 text-xl leading-relaxed text-balance"
+                    >
+                      {concept.context.hook}
+                    </motion.p>
+                    <motion.p
+                      variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
+                      className="mt-4 text-sm font-medium text-white/90"
+                    >
+                      {concept.context.question}
+                    </motion.p>
+                  </motion.div>
+                </div>
               </div>
             )}
 
             {step === 1 && (
-              <div>
+              <div className="mx-auto max-w-2xl">
                 <p className="mb-2 text-center text-xs text-muted">Tap the card to flip it</p>
                 <FlipCard
-                  minHeight={240}
+                  frontLabel="Tap to see the intuition"
+                  backLabel="Tap to see the one-sentence version"
                   front={
-                    <Card accent={accent} className="flex h-full flex-col justify-center">
+                    <Card accent={accent} className="flex flex-col justify-center">
                       <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>
                         In one sentence
                       </p>
@@ -102,7 +105,7 @@ export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; a
                     </Card>
                   }
                   back={
-                    <Card className="flex h-full flex-col justify-center">
+                    <Card className="flex flex-col justify-center">
                       <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>The intuition</p>
                       <p className="mt-2 leading-relaxed text-muted">{intuition.body}</p>
                       <span className="mt-5 inline-flex w-fit items-center gap-1 text-xs font-medium text-muted">
@@ -128,43 +131,47 @@ export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; a
             )}
 
             {step === 3 && technical && (
-              <Card accent={accent}>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Pill>For the curious</Pill>
-                  {whereShowsUp && (
-                    <div className="flex gap-1.5 rounded-full bg-surface-2 p-1">
-                      <button
-                        onClick={() => setDeepTab("technical")}
-                        className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                          deepTab === "technical" ? `${colors.solid} text-white` : "text-muted"
-                        }`}
-                      >
-                        Technical
-                      </button>
-                      <button
-                        onClick={() => setDeepTab("where")}
-                        className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                          deepTab === "where" ? `${colors.solid} text-white` : "text-muted"
-                        }`}
-                      >
-                        Where it shows up
-                      </button>
-                    </div>
-                  )}
-                </div>
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={deepTab}
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.15 }}
-                    className="mt-4 leading-relaxed text-muted"
-                  >
-                    {deepTab === "where" && whereShowsUp ? whereShowsUp.body : technical.body}
-                  </motion.p>
-                </AnimatePresence>
-              </Card>
+              <div className="mx-auto max-w-2xl">
+                <Card accent={accent}>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Pill>For the curious</Pill>
+                    {whereShowsUp && (
+                      <div className="flex gap-1.5 rounded-full bg-surface-2 p-1">
+                        <button
+                          onClick={() => setDeepTab("technical")}
+                          aria-pressed={deepTab === "technical"}
+                          className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                            deepTab === "technical" ? `${colors.solid} text-white` : "text-muted"
+                          }`}
+                        >
+                          Technical
+                        </button>
+                        <button
+                          onClick={() => setDeepTab("where")}
+                          aria-pressed={deepTab === "where"}
+                          className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                            deepTab === "where" ? `${colors.solid} text-white` : "text-muted"
+                          }`}
+                        >
+                          Where it shows up
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                  <AnimatePresence mode="wait">
+                    <motion.p
+                      key={deepTab}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.15 }}
+                      className="mt-4 leading-relaxed text-muted"
+                    >
+                      {deepTab === "where" && whereShowsUp ? whereShowsUp.body : technical.body}
+                    </motion.p>
+                  </AnimatePresence>
+                </Card>
+              </div>
             )}
           </motion.div>
         </AnimatePresence>

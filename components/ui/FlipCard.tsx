@@ -1,61 +1,57 @@
 "use client";
 
-import { useState, type ReactNode, type KeyboardEvent } from "react";
+import { useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 
 /**
  * A card that flips on click/tap/Enter to reveal a back face.
- * `front` and `back` should each fill the given min-height (they're stacked absolutely).
+ *
+ * Front and back occupy the same CSS grid cell (rather than being absolutely
+ * positioned) so the container's height is the natural height of whichever
+ * face is taller — a plain `min-height` on a container whose only children
+ * are absolutely positioned never resolves against real content, since
+ * percentage/`inset` heights can't be computed from an auto-height parent.
  */
 export function FlipCard({
   front,
   back,
-  minHeight = 220,
+  frontLabel = "Tap to reveal the answer",
+  backLabel = "Tap to go back",
   className,
 }: {
   front: ReactNode;
   back: ReactNode;
-  minHeight?: number;
+  frontLabel?: string;
+  backLabel?: string;
   className?: string;
 }) {
   const [flipped, setFlipped] = useState(false);
 
-  function toggle() {
-    setFlipped((f) => !f);
-  }
-  function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      toggle();
-    }
-  }
-
   return (
-    <div
-      role="button"
-      tabIndex={0}
+    <button
+      type="button"
       aria-pressed={flipped}
-      onClick={toggle}
-      onKeyDown={onKeyDown}
-      className={`relative cursor-pointer select-none ${className ?? ""}`}
-      style={{ minHeight, perspective: 1200 }}
+      aria-label={flipped ? backLabel : frontLabel}
+      onClick={() => setFlipped((f) => !f)}
+      className={`block w-full text-left ${className ?? ""}`}
+      style={{ perspective: 1200 }}
     >
       <motion.div
-        className="relative h-full w-full"
+        className="grid"
         style={{ transformStyle: "preserve-3d" }}
         animate={{ rotateY: flipped ? 180 : 0 }}
-        transition={{ duration: 0.5, ease: "easeInOut" }}
+        transition={{ duration: 0.28, ease: "easeInOut" }}
       >
-        <div className="absolute inset-0" style={{ backfaceVisibility: "hidden" }}>
+        <div className="[grid-area:1/1]" style={{ backfaceVisibility: "hidden" }}>
           {front}
         </div>
         <div
-          className="absolute inset-0"
+          className="[grid-area:1/1]"
           style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
         >
           {back}
         </div>
       </motion.div>
-    </div>
+    </button>
   );
 }

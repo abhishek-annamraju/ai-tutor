@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/Button";
 import { MasteryRing } from "@/components/ui/ProgressBar";
 import { ChatPanel } from "@/components/ui/ChatPanel";
 import { UnderstandStepper } from "@/components/learn/UnderstandStepper";
-import { FlipCard } from "@/components/ui/FlipCard";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { ACCENT_CLASSES } from "@/lib/theme";
@@ -22,11 +21,12 @@ const LEVEL_LABEL: Record<string, string> = {
   job: "On the job",
 };
 
-/** The first sentence/question of a scenario body, used as the un-revealed teaser on its card. */
-function firstSentence(text: string): string {
-  const match = text.match(/^.*?[.?!](?=\s|$)/);
-  return match ? match[0] : text;
-}
+const LEVEL_ICON: Record<string, string> = {
+  toy: "🧪",
+  ml: "🤖",
+  "real-world": "🌍",
+  job: "💼",
+};
 
 const SECTIONS = [
   { id: "understand", label: "Understand it" },
@@ -39,6 +39,17 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
   const bump = useMasteryStore((s) => s.bump);
   const overall = useMasteryStore((s) => s.concepts[concept.slug]?.overall ?? 0);
   const mounted = useHasMounted();
+  const [gotIt, setGotIt] = useState<Set<string>>(new Set());
+
+  function toggleGotIt(level: string) {
+    setGotIt((prev) => {
+      const next = new Set(prev);
+      if (next.has(level)) next.delete(level);
+      else next.add(level);
+      bump(concept.slug, { application: Math.round((next.size / concept.applyScenarios.length) * 80) });
+      return next;
+    });
+  }
 
   useEffect(() => {
     visit(concept.slug);
@@ -56,7 +67,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
   const next = orderIdx < CONCEPT_ORDER.length - 1 ? getConcept(CONCEPT_ORDER[orderIdx + 1]) : undefined;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="flex items-center gap-2 text-sm text-muted">
         <Link href="/learn" className="hover:text-foreground">
           Learn
@@ -93,36 +104,47 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
           {/* Apply */}
           <section id="use" className="scroll-mt-24">
             <h2 className="mb-1 text-lg font-semibold">Use it</h2>
-            <p className="mb-4 text-sm text-muted">Think it through first, then tap a card to check yourself.</p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {concept.applyScenarios.map((s) => (
-                <FlipCard
-                  key={s.label + s.level}
-                  minHeight={168}
-                  front={
-                    <Card className="flex h-full flex-col gap-1.5 transition-shadow hover:shadow-lg">
-                      <Pill tone={clusterMeta.accent} className="w-fit">
-                        {LEVEL_LABEL[s.level]}
-                      </Pill>
-                      <p className="text-sm font-medium">{firstSentence(s.body)}</p>
-                      <span className={`mt-auto inline-flex w-fit items-center gap-1 text-xs font-medium ${colors.text}`}>
-                        Tap to reveal →
-                      </span>
-                    </Card>
-                  }
-                  back={
-                    <Card accent={clusterMeta.accent} className="flex h-full flex-col gap-1.5">
-                      <Pill tone={clusterMeta.accent} className="w-fit">
-                        {LEVEL_LABEL[s.level]}
-                      </Pill>
-                      <p className="text-sm text-muted">{s.body}</p>
-                      <span className="mt-auto inline-flex w-fit items-center gap-1 text-xs font-medium text-muted">
-                        ← Tap to flip back
-                      </span>
-                    </Card>
-                  }
-                />
+            <p className="mb-4 text-sm text-muted">
+              The same idea, in four increasingly real settings — check off each one once it clicks.
+            </p>
+            <div className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-muted">
+              {concept.applyScenarios.map((s, i) => (
+                <span key={s.level} className="flex items-center gap-1.5">
+                  <span className="flex items-center gap-1">
+                    <span aria-hidden="true">{LEVEL_ICON[s.level]}</span>
+                    {LEVEL_LABEL[s.level]}
+                  </span>
+                  {i < concept.applyScenarios.length - 1 && <span aria-hidden="true">→</span>}
+                </span>
               ))}
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {concept.applyScenarios.map((s) => {
+                const isChecked = gotIt.has(s.level);
+                return (
+                  <Card
+                    key={s.level}
+                    accent={isChecked ? clusterMeta.accent : undefined}
+                    className="flex flex-col gap-2"
+                  >
+                    <Pill tone={clusterMeta.accent} className="w-fit">
+                      <span aria-hidden="true">{LEVEL_ICON[s.level]}</span>
+                      {LEVEL_LABEL[s.level]}
+                    </Pill>
+                    <p className="text-sm text-muted">{s.body}</p>
+                    <button
+                      type="button"
+                      aria-pressed={isChecked}
+                      onClick={() => toggleGotIt(s.level)}
+                      className={`mt-auto inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
+                        isChecked ? `${colors.solid} text-white` : "bg-surface-2 text-muted hover:text-foreground"
+                      }`}
+                    >
+                      {isChecked ? "✓ Got it" : "Mark as got it"}
+                    </button>
+                  </Card>
+                );
+              })}
             </div>
           </section>
 

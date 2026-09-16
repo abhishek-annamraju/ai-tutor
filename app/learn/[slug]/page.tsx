@@ -20,5 +20,8 @@ export default async function TopicPage({ params }: PageProps<"/learn/[slug]">) 
 
   const csvRow = getCurriculumRow(concept.csvId);
 
-  return <TopicView concept={concept} csvRow={csvRow} />;
+  // Keyed on slug so navigating prev/next fully remounts the view — otherwise the App Router
+  // reuses this component across param changes and local UI state (stepper step, "Got it"
+  // checkboxes) would incorrectly carry over from the previous concept.
+  return <TopicView key={slug} concept={concept} csvRow={csvRow} />;
 }
