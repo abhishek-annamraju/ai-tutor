@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { MasteryRing } from "@/components/ui/ProgressBar";
 import { ChatPanel } from "@/components/ui/ChatPanel";
 import { UnderstandStepper } from "@/components/learn/UnderstandStepper";
+import { FlipCard } from "@/components/ui/FlipCard";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { ACCENT_CLASSES } from "@/lib/theme";
@@ -20,6 +21,12 @@ const LEVEL_LABEL: Record<string, string> = {
   "real-world": "Real-world",
   job: "On the job",
 };
+
+/** The first sentence/question of a scenario body, used as the un-revealed teaser on its card. */
+function firstSentence(text: string): string {
+  const match = text.match(/^.*?[.?!](?=\s|$)/);
+  return match ? match[0] : text;
+}
 
 const SECTIONS = [
   { id: "understand", label: "Understand it" },
@@ -85,15 +92,36 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
 
           {/* Apply */}
           <section id="use" className="scroll-mt-24">
-            <h2 className="mb-4 text-lg font-semibold">Use it</h2>
+            <h2 className="mb-1 text-lg font-semibold">Use it</h2>
+            <p className="mb-4 text-sm text-muted">Think it through first, then tap a card to check yourself.</p>
             <div className="grid gap-3 sm:grid-cols-2">
               {concept.applyScenarios.map((s) => (
-                <Card key={s.label} className="flex flex-col gap-1.5 transition-shadow hover:shadow-lg">
-                  <Pill tone={clusterMeta.accent} className="w-fit">
-                    {LEVEL_LABEL[s.level]}
-                  </Pill>
-                  <p className="text-sm text-muted">{s.body}</p>
-                </Card>
+                <FlipCard
+                  key={s.label + s.level}
+                  minHeight={168}
+                  front={
+                    <Card className="flex h-full flex-col gap-1.5 transition-shadow hover:shadow-lg">
+                      <Pill tone={clusterMeta.accent} className="w-fit">
+                        {LEVEL_LABEL[s.level]}
+                      </Pill>
+                      <p className="text-sm font-medium">{firstSentence(s.body)}</p>
+                      <span className={`mt-auto inline-flex w-fit items-center gap-1 text-xs font-medium ${colors.text}`}>
+                        Tap to reveal →
+                      </span>
+                    </Card>
+                  }
+                  back={
+                    <Card accent={clusterMeta.accent} className="flex h-full flex-col gap-1.5">
+                      <Pill tone={clusterMeta.accent} className="w-fit">
+                        {LEVEL_LABEL[s.level]}
+                      </Pill>
+                      <p className="text-sm text-muted">{s.body}</p>
+                      <span className="mt-auto inline-flex w-fit items-center gap-1 text-xs font-medium text-muted">
+                        ← Tap to flip back
+                      </span>
+                    </Card>
+                  }
+                />
               ))}
             </div>
           </section>

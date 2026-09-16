@@ -99,3 +99,25 @@ body {
 .animate-pulse-ring {
   animation: pulse-ring 2.2s ease-out infinite;
 }
+
+@keyframes tree-sway {
+  0% { transform: rotate(-2.5deg); }
+  100% { transform: rotate(2.5deg); }
+}
+.tree-sway {
+  animation: tree-sway 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes road-dash-move {
+  to { stroke-dashoffset: -56px; }
+}
+.road-dash {
+  animation: road-dash-move 1.6s linear infinite;
+}
+
+@keyframes river-flow-move {
+  to { stroke-dashoffset: -64px; }
+}
+.river-flow {
+  animation: river-flow-move 2.4s linear infinite;
+}
