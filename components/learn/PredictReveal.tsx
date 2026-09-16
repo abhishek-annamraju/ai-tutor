@@ -32,7 +32,7 @@ export function PredictReveal({
 
   return (
     <div>
-      <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>Before you see it — predict</p>
+      <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>🔮 Before you see it — take a guess</p>
       <p className="mt-2 text-lg font-medium leading-relaxed text-balance">{predict.question}</p>
 
       <div className="mt-4 space-y-2">
@@ -40,12 +40,14 @@ export function PredictReveal({
           const isCorrectOpt = i === predict.correctIndex;
           const isChosen = i === selected;
           return (
-            <button
+            <motion.button
               key={opt}
               type="button"
               onClick={() => choose(i)}
               disabled={revealed}
               aria-pressed={isChosen}
+              animate={revealed && isCorrectOpt ? { scale: [1, 1.03, 1] } : { scale: 1 }}
+              transition={{ duration: 0.35 }}
               className={`w-full rounded-xl border px-4 py-3 text-left text-sm transition-colors disabled:cursor-default ${
                 revealed && isCorrectOpt
                   ? "border-success bg-success/10"
@@ -55,7 +57,7 @@ export function PredictReveal({
               }`}
             >
               {opt}
-            </button>
+            </motion.button>
           );
         })}
       </div>
@@ -63,7 +65,7 @@ export function PredictReveal({
       {revealed && (
         <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-4">
           <p className={`text-sm font-semibold ${correct ? "text-success" : "text-foreground"}`}>
-            {correct ? "Your prediction was right." : "Not quite — here's what actually happens."}
+            {correct ? "🎯 Called it! Your prediction was right." : "😅 Plot twist — here's what actually happens."}
           </p>
           <p className="mt-1 text-sm text-muted">{predict.reveal}</p>
         </motion.div>

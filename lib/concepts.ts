@@ -40,6 +40,8 @@ export type ConceptMeta = {
   slug: ConceptSlug;
   title: string;
   shortLabel: string;
+  /** A single emoji giving the concept its own identity across the UI (Hook step, concept cards). */
+  emoji: string;
   cluster: ClusterId;
   csvId: number;
   prereqs: ConceptSlug[];
@@ -90,6 +92,7 @@ export const CONCEPTS: ConceptMeta[] = [
     slug: "vectors",
     title: "Vectors & Vector Spaces",
     shortLabel: "Vectors",
+    emoji: "🧭",
     cluster: "foundations-math",
     csvId: 1,
     prereqs: [],
@@ -184,6 +187,7 @@ export const CONCEPTS: ConceptMeta[] = [
     slug: "matrices",
     title: "Matrices & Matrix Multiplication",
     shortLabel: "Matrices",
+    emoji: "🔳",
     cluster: "foundations-math",
     csvId: 3,
     prereqs: ["vectors"],
@@ -259,6 +263,7 @@ export const CONCEPTS: ConceptMeta[] = [
     slug: "dot-product",
     title: "Dot Product",
     shortLabel: "Dot Product",
+    emoji: "📐",
     cluster: "foundations-math",
     csvId: 2,
     prereqs: ["vectors"],
@@ -329,6 +334,7 @@ export const CONCEPTS: ConceptMeta[] = [
     slug: "derivatives",
     title: "Derivatives & Rates of Change",
     shortLabel: "Derivatives",
+    emoji: "📈",
     cluster: "foundations-math",
     csvId: 37,
     prereqs: [],
@@ -404,6 +410,7 @@ export const CONCEPTS: ConceptMeta[] = [
     slug: "probability-distributions",
     title: "Probability Distributions",
     shortLabel: "Probability",
+    emoji: "🎲",
     cluster: "foundations-math",
     csvId: 16,
     prereqs: [],
@@ -479,6 +486,7 @@ export const CONCEPTS: ConceptMeta[] = [
     slug: "loss-functions",
     title: "Loss Functions",
     shortLabel: "Loss Functions",
+    emoji: "📉",
     cluster: "optimization-classical-ml",
     csvId: 170,
     prereqs: ["derivatives"],
@@ -549,6 +557,7 @@ export const CONCEPTS: ConceptMeta[] = [
     slug: "gradient-descent",
     title: "Gradient Descent",
     shortLabel: "Gradient Descent",
+    emoji: "🎿",
     cluster: "optimization-classical-ml",
     csvId: 46,
     prereqs: ["derivatives", "loss-functions"],
@@ -624,6 +633,7 @@ export const CONCEPTS: ConceptMeta[] = [
     slug: "linear-regression",
     title: "Linear Regression",
     shortLabel: "Linear Regression",
+    emoji: "📊",
     cluster: "optimization-classical-ml",
     csvId: 96,
     prereqs: ["gradient-descent"],
@@ -699,6 +709,7 @@ export const CONCEPTS: ConceptMeta[] = [
     slug: "classification",
     title: "Classification",
     shortLabel: "Classification",
+    emoji: "🏷️",
     cluster: "optimization-classical-ml",
     csvId: 101,
     prereqs: ["linear-regression", "probability-distributions"],
@@ -774,6 +785,7 @@ export const CONCEPTS: ConceptMeta[] = [
     slug: "overfitting",
     title: "Overfitting",
     shortLabel: "Overfitting",
+    emoji: "🪤",
     cluster: "optimization-classical-ml",
     csvId: 86,
     prereqs: ["classification"],
@@ -849,6 +861,7 @@ export const CONCEPTS: ConceptMeta[] = [
     slug: "neural-networks",
     title: "Neural Networks",
     shortLabel: "Neural Networks",
+    emoji: "🧠",
     cluster: "neural-networks",
     csvId: 161,
     prereqs: ["classification", "gradient-descent"],
@@ -924,6 +937,7 @@ export const CONCEPTS: ConceptMeta[] = [
     slug: "backpropagation",
     title: "Backpropagation",
     shortLabel: "Backpropagation",
+    emoji: "⏪",
     cluster: "neural-networks",
     csvId: 166,
     prereqs: ["neural-networks", "derivatives"],

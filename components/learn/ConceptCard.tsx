@@ -23,7 +23,9 @@ export function ConceptCard({ concept, index }: { concept: ConceptMeta; index: n
         {index + 1}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="font-medium leading-snug group-hover:text-accent">{concept.title}</p>
+        <p className="font-medium leading-snug group-hover:text-accent">
+          <span aria-hidden="true">{concept.emoji}</span> {concept.title}
+        </p>
         <div className="mt-1 flex flex-wrap gap-1.5">
           {concept.isFlagship && <Pill tone="accent">Flagship</Pill>}
           <Pill>{concept.prereqs.length ? `needs ${concept.prereqs.length} prereq` : "no prereqs"}</Pill>

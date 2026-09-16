@@ -84,7 +84,7 @@ export function UseItMission({
                   <p className="mt-3 text-base leading-relaxed text-balance">{scenario.setup}</p>
                   {!revealed ? (
                     <Button variant="secondary" className="mt-4" onClick={() => setRevealed(true)}>
-                      Reveal the connection →
+                      🤔 Take a guess, then reveal →
                     </Button>
                   ) : (
                     <motion.p
@@ -102,7 +102,7 @@ export function UseItMission({
             {stage === MISSION_STAGE && (
               <div>
                 <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>
-                  🎯 Mission: On the job
+                  🕵️ Final mission: On the job
                 </p>
                 <div className="mt-3">
                   <VisualizationFor slug={concept.slug} />
@@ -115,12 +115,14 @@ export function UseItMission({
                       const isResolved = chosenOption !== null;
                       const isChosen = i === chosenOption;
                       return (
-                        <button
+                        <motion.button
                           key={opt.label}
                           type="button"
                           onClick={() => chooseMissionOption(i)}
                           disabled={isResolved}
                           aria-pressed={isChosen}
+                          animate={isResolved && opt.correct ? { scale: [1, 1.03, 1] } : { scale: 1 }}
+                          transition={{ duration: 0.35 }}
                           className={`w-full rounded-xl border px-4 py-3 text-left text-sm transition-colors disabled:cursor-default ${
                             isResolved && opt.correct
                               ? "border-success bg-success/10"
@@ -130,7 +132,7 @@ export function UseItMission({
                           }`}
                         >
                           {opt.label}
-                        </button>
+                        </motion.button>
                       );
                     })}
                   </div>
@@ -146,8 +148,8 @@ export function UseItMission({
                         }`}
                       >
                         {concept.missionChallenge.options[chosenOption].correct
-                          ? "Correct diagnosis."
-                          : "Not quite."}
+                          ? "🕵️ Case closed — correct diagnosis."
+                          : "🔍 Not quite — here's the real culprit."}
                       </p>
                       <p className="mt-1 text-sm text-muted">
                         {concept.missionChallenge.options[chosenOption].explanation}

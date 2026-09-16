@@ -31,15 +31,15 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
 
   function markUnderstood() {
     bump(concept.slug, { understanding: 70, visualIntuition: 60, application: 45 });
-    celebrate(`Nice! You've got ${concept.shortLabel}.`, "concept");
+    celebrate(`${concept.emoji} ${concept.shortLabel} — officially yours now.`, "concept");
   }
 
   function handleMissionComplete(correct: boolean) {
     bump(concept.slug, { application: correct ? 90 : 65 });
     celebrate(
       correct
-        ? `Mission complete — you nailed the diagnosis for ${concept.shortLabel}!`
-        : `Mission complete for ${concept.shortLabel} — now you know the real answer.`,
+        ? `${concept.emoji} Nailed the diagnosis — ${concept.shortLabel} mission complete!`
+        : `${concept.emoji} Mission complete for ${concept.shortLabel} — now you know the real answer.`,
       "concept"
     );
   }
@@ -70,7 +70,9 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
       </div>
 
       <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
-        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{concept.title}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          <span aria-hidden="true">{concept.emoji}</span> {concept.title}
+        </h1>
         <MasteryRing value={mounted ? overall : 0} />
       </div>
 
@@ -88,7 +90,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
 
           {/* Ask */}
           <section id="ask" className="scroll-mt-24">
-            <h2 className="mb-4 text-lg font-semibold">Still confused? Ask the tutor</h2>
+            <h2 className="mb-4 text-lg font-semibold">🙋 Stuck? Get a hint</h2>
             <Card>
               <ChatPanel conceptSlug={concept.slug} suggestedQuestion={concept.interactPrompt} />
             </Card>
@@ -96,9 +98,9 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
 
           {/* Apply */}
           <section id="use" className="scroll-mt-24">
-            <h2 className="mb-1 text-lg font-semibold">Use it</h2>
+            <h2 className="mb-1 text-lg font-semibold">🕵️ Use it</h2>
             <p className="mb-4 text-sm text-muted">
-              Three quick scenarios, then a real diagnosis to run — using the same tool you just interacted with.
+              Three quick scenarios, then a real diagnosis to run — using the same tool you just played with.
             </p>
             <UseItMission concept={concept} accent={clusterMeta.accent} onComplete={handleMissionComplete} />
           </section>

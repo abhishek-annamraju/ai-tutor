@@ -64,6 +64,7 @@ export default function HomePage() {
         <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <Pill tone="light">
+              <span aria-hidden="true">{nextUp.emoji}</span>{" "}
               {lastConcept ? `Next up · ${nextUpCluster.label}` : `Start here · ${nextUpCluster.label}`}
             </Pill>
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">

@@ -9,7 +9,7 @@ import { PredictReveal } from "@/components/learn/PredictReveal";
 import { VisualizationFor } from "@/components/visualizations";
 import { useCelebration } from "@/lib/celebration";
 import { ACCENT_CLASSES, type CardAccentKey } from "@/lib/theme";
-import { CLUSTERS, type ConceptMeta } from "@/lib/concepts";
+import type { ConceptMeta } from "@/lib/concepts";
 
 const STEP_LABELS = ["Why it matters", "Predict", "See it in action", "The idea", "Going deeper"];
 const LAST_STEP = STEP_LABELS.length - 1;
@@ -23,7 +23,6 @@ export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; a
   const celebrate = useCelebration((s) => s.trigger);
   const hasCelebratedRef = useRef(false);
   const colors = ACCENT_CLASSES[accent];
-  const clusterIcon = CLUSTERS.find((c) => c.accent === accent)?.icon ?? "★";
   const [oneSentence, intuition, , technical, whereShowsUp] = concept.learnLayers;
 
   function go(next: number) {
@@ -32,7 +31,7 @@ export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; a
     setStep(next);
     if (next === LAST_STEP && !hasCelebratedRef.current) {
       hasCelebratedRef.current = true;
-      celebrate("You've been through the whole idea — see it applied below ↓", "concept");
+      celebrate(`${concept.emoji} You've been through the whole idea — see it applied below ↓`, "concept");
     }
   }
 
@@ -72,7 +71,7 @@ export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; a
                     transition={{ type: "spring", stiffness: 200, damping: 14 }}
                     className="grid size-14 place-items-center rounded-full bg-white/20 text-2xl"
                   >
-                    {clusterIcon}
+                    {concept.emoji}
                   </motion.span>
                   <motion.div
                     initial="hidden"
@@ -112,7 +111,7 @@ export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; a
 
             {step === 2 && (
               <div>
-                <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>Now try it</p>
+                <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>🔍 Your turn — play with it</p>
                 <p className="mb-4 mt-1 text-sm text-muted">{concept.visualizeIntro}</p>
                 <VisualizationFor slug={concept.slug} />
               </div>
@@ -205,7 +204,7 @@ export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; a
           {step + 1} / {STEP_LABELS.length}
         </span>
         {step === LAST_STEP ? (
-          <Button onClick={continueReading}>Continue reading ↓</Button>
+          <Button onClick={continueReading}>Keep going ↓</Button>
         ) : step === PREDICT_STEP && !predicted ? (
           <Button variant="ghost" onClick={() => go(step + 1)}>
             Skip prediction →

@@ -46,9 +46,10 @@ export function CheckpointView({ checkpoint }: { checkpoint: Checkpoint }) {
 
   if (done) {
     const pct = Math.round((score / checkpoint.questions.length) * 100);
+    const headline = pct >= 90 ? "🏆 Flawless run!" : pct >= 70 ? "🎉 Checkpoint cleared!" : "💪 Good attempt";
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center sm:px-6">
-        <p className="text-sm text-muted">Checkpoint complete</p>
+        <p className="text-lg font-semibold">{headline}</p>
         <p className="mt-2 text-5xl font-semibold">{pct}%</p>
         <p className="mt-2 text-muted">
           {score} / {checkpoint.questions.length} correct
@@ -107,13 +108,12 @@ export function CheckpointView({ checkpoint }: { checkpoint: Checkpoint }) {
             </div>
 
             {selected !== null && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="mt-4 text-sm text-muted"
-              >
-                {question.explanation}
-              </motion.p>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4">
+                <p className={`text-sm font-semibold ${selected === question.correctIndex ? "text-success" : "text-foreground"}`}>
+                  {selected === question.correctIndex ? "✅ Yes! Exactly right." : "❌ Not quite."}
+                </p>
+                <p className="mt-1 text-sm text-muted">{question.explanation}</p>
+              </motion.div>
             )}
           </Card>
 
