@@ -22,6 +22,14 @@ export type ApplyScenario = {
   body: string;
 };
 
+/** A commit-then-reveal prediction, answered before the learner sees the visualization run. */
+export type PredictionQuestion = {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  reveal: string;
+};
+
 export type ConceptMeta = {
   slug: ConceptSlug;
   title: string;
@@ -34,6 +42,7 @@ export type ConceptMeta = {
   learnLayers: LearnLayer[];
   visualizeIntro: string;
   interactPrompt: string;
+  predict: PredictionQuestion;
   applyScenarios: ApplyScenario[];
 };
 
@@ -110,6 +119,18 @@ export const CONCEPTS: ConceptMeta[] = [
     ],
     visualizeIntro: "Drag the tip of the arrow. This is a vector in 2D — everything below generalizes to hundreds or thousands of dimensions.",
     interactPrompt: "If you double both coordinates, what happens to the arrow's direction? What happens to its length?",
+    predict: {
+      question: "If you double both coordinates of a vector, what happens to it?",
+      options: [
+        "Direction changes, length stays the same",
+        "Direction stays the same, length doubles",
+        "Both direction and length double",
+        "Nothing changes",
+      ],
+      correctIndex: 1,
+      reveal:
+        "Scaling a vector by a positive number stretches it without changing which way it points — only the magnitude doubles.",
+    },
     applyScenarios: [
       { level: "toy", label: "Everyday", body: "Netflix could describe 'The Office' as (comedy=9, drama=1) and 'Breaking Bad' as (comedy=1, drama=9) — two points in the same space. A new sitcom's point lands close to the first and far from the second, which is exactly how 'similar shows' gets computed." },
       { level: "ml", label: "In ML", body: "A word embedding model represents 'king' and 'queen' as vectors. Their difference is nearly the same as the difference between 'man' and 'woman' — vector arithmetic captures meaning." },
@@ -138,6 +159,18 @@ export const CONCEPTS: ConceptMeta[] = [
     ],
     visualizeIntro: "Step through a matrix-vector multiplication row by row and see each dot product become one output coordinate.",
     interactPrompt: "If a matrix's rows are the standard basis vectors (1,0) and (0,1), what happens to any vector you multiply by it?",
+    predict: {
+      question: "A matrix's rows are the standard basis vectors (1,0) and (0,1). What happens to any vector you multiply by it?",
+      options: [
+        "It gets rotated 90°",
+        "It comes back unchanged",
+        "It gets scaled to zero",
+        "Its coordinates get swapped",
+      ],
+      correctIndex: 1,
+      reveal:
+        "Rows (1,0) and (0,1) form the identity matrix — it asks 'how much of x' and 'how much of y' and hands back exactly what went in.",
+    },
     applyScenarios: [
       { level: "toy", label: "Everyday", body: "Rotating a photo 90° in your phone's gallery app, flipping it, or resizing it are each just one matrix multiplied against every pixel's coordinates — a different matrix for a different transformation." },
       { level: "ml", label: "In ML", body: "A fully-connected layer's weight matrix W transforms a 784-dim flattened image into a 128-dim hidden representation." },
@@ -165,6 +198,13 @@ export const CONCEPTS: ConceptMeta[] = [
     ],
     visualizeIntro: "Rotate the second vector and watch the dot product — and the projection of one vector onto the other — update live.",
     interactPrompt: "At what angle between the two vectors do you expect the dot product to hit exactly zero?",
+    predict: {
+      question: "At what angle between two vectors does the dot product hit exactly zero?",
+      options: ["0°", "45°", "90°", "180°"],
+      correctIndex: 2,
+      reveal:
+        "cos(90°) = 0, so any two perpendicular vectors have a dot product of exactly zero — they share no direction in common.",
+    },
     applyScenarios: [
       { level: "toy", label: "Everyday", body: "Two songs you play on repeat pull your 'taste' in the same direction; a genre you never touch pulls in an unrelated direction. The dot product is the actual number a recommender uses to tell 'similar direction' from 'unrelated.'" },
       { level: "ml", label: "In ML", body: "Cosine similarity between two sentence embeddings tells a semantic search system how related two pieces of text are." },
@@ -192,6 +232,18 @@ export const CONCEPTS: ConceptMeta[] = [
     ],
     visualizeIntro: "Drag the point along the curve. The tangent line's slope is the derivative at that point.",
     interactPrompt: "Where on this curve do you expect the derivative (slope) to be exactly zero?",
+    predict: {
+      question: "Where on a smooth curve is the derivative (slope) exactly zero?",
+      options: [
+        "At the very top or bottom of a curve",
+        "Wherever the curve crosses zero",
+        "At the start of the curve",
+        "It's never exactly zero",
+      ],
+      correctIndex: 0,
+      reveal:
+        "At a peak or a valley, the curve momentarily flattens — the tangent line is horizontal, so the slope is zero right there.",
+    },
     applyScenarios: [
       { level: "toy", label: "Everyday", body: "Your car's speedometer is a derivative — it reports how fast your position is changing right now, not your average speed over the whole trip." },
       { level: "ml", label: "In ML", body: "Backpropagation is repeated application of the chain rule — multiplying derivatives layer by layer to find how the loss changes with respect to every weight." },
@@ -219,6 +271,18 @@ export const CONCEPTS: ConceptMeta[] = [
     ],
     visualizeIntro: "Adjust the mean and standard deviation and watch the distribution reshape.",
     interactPrompt: "If you increase the standard deviation, does the model become more confident or less confident in a narrow range of outcomes?",
+    predict: {
+      question: "If you increase a distribution's standard deviation, what happens to its confidence in a narrow range of outcomes?",
+      options: [
+        "More confident — the distribution narrows",
+        "Less confident — the distribution spreads out",
+        "No change to confidence",
+        "It becomes bimodal",
+      ],
+      correctIndex: 1,
+      reveal:
+        "A larger standard deviation spreads probability mass across a wider range of outcomes — that's what 'less confident' looks like as a shape.",
+    },
     applyScenarios: [
       { level: "toy", label: "Everyday", body: "A weather app saying '70% chance of rain' isn't guessing — it's reporting a distribution over possible outcomes, the same way a model reports how confident it is instead of a flat yes/no." },
       { level: "ml", label: "In ML", body: "A classifier's final softmax layer outputs a probability distribution over every possible class." },
@@ -246,6 +310,13 @@ export const CONCEPTS: ConceptMeta[] = [
     ],
     visualizeIntro: "Move the prediction closer to or further from the true value and watch MSE and cross-entropy respond differently.",
     interactPrompt: "Which loss do you expect to punish a wildly wrong but confident prediction harder — MSE or cross-entropy?",
+    predict: {
+      question: "Which loss punishes a wildly wrong but confident prediction harder?",
+      options: ["MSE", "Cross-entropy", "They punish it equally", "Neither penalizes confidence"],
+      correctIndex: 1,
+      reveal:
+        "Cross-entropy grows toward infinity as a confident prediction approaches the wrong answer — MSE only grows quadratically, so it's comparatively forgiving.",
+    },
     applyScenarios: [
       { level: "toy", label: "Everyday", body: "Your GPS app comparing its predicted arrival time to when you actually arrived, trip after trip, is running the same idea as a loss function: measure the gap between predicted and actual so the next prediction improves." },
       { level: "ml", label: "In ML", body: "Swapping a model's loss function from MSE to MAE (mean absolute error) changes how much it's penalized for outliers." },
@@ -273,6 +344,18 @@ export const CONCEPTS: ConceptMeta[] = [
     ],
     visualizeIntro: "This ball is sitting on an actual computed loss curve. Press start and watch real gradient steps move it toward the minimum.",
     interactPrompt: "What do you predict happens if you crank the learning rate up 10x — does it reach the bottom faster, or does something break?",
+    predict: {
+      question: "What happens if you crank the learning rate up 10x?",
+      options: [
+        "It reaches the minimum faster, no downside",
+        "It overshoots and can diverge instead of converging",
+        "It has no effect on the outcome",
+        "It converges to a different minimum",
+      ],
+      correctIndex: 1,
+      reveal:
+        "Past a critical size, each step overshoots the minimum by more than the last — the ball bounces further away each time instead of settling. That's what 'training loss explodes' looks like.",
+    },
     applyScenarios: [
       { level: "toy", label: "Everyday", body: "Adjusting a shower to the right temperature — a little too cold, turn the knob, still cold, turn more, now slightly too hot, back off a touch — is gradient descent: small repeated steps in whichever direction reduces the 'error.'" },
       { level: "ml", label: "In ML", body: "Train a linear regression model: gradient descent adjusts the slope and intercept until the line fits the data as closely as possible." },
@@ -301,6 +384,18 @@ export const CONCEPTS: ConceptMeta[] = [
     ],
     visualizeIntro: "Drag the line yourself, then hit 'fit with gradient descent' and watch it converge to the same place.",
     interactPrompt: "Before you drag anything — where do you think the best-fit line should sit relative to this scatter of points?",
+    predict: {
+      question: "Where should the 'best-fit' line sit relative to a scatter of points?",
+      options: [
+        "Through as many points exactly as possible",
+        "Balanced so the total squared distance to all points is smallest",
+        "Through the leftmost and rightmost point",
+        "Along the x-axis",
+      ],
+      correctIndex: 1,
+      reveal:
+        "The best line isn't the one that touches the most points — it's the one that minimizes the total squared vertical distance across every point at once.",
+    },
     applyScenarios: [
       { level: "toy", label: "Everyday", body: "A real-estate site estimating a home's price plots price against square footage for homes already sold, fits a line through them, and reads the price straight off that line for a new listing." },
       { level: "ml", label: "In ML", body: "Multiple linear regression extends this to many input features: y = a1x1 + a2x2 + ... + b." },
@@ -329,6 +424,18 @@ export const CONCEPTS: ConceptMeta[] = [
     ],
     visualizeIntro: "Add points to either class and watch the decision boundary reposition itself.",
     interactPrompt: "If you add several outlier points far from the rest of their class, what do you expect happens to the boundary?",
+    predict: {
+      question: "If you add several outlier points far from the rest of their class, what happens to the decision boundary?",
+      options: [
+        "Nothing — the boundary ignores outliers",
+        "The boundary shifts to try to accommodate them",
+        "The boundary disappears",
+        "Only the outliers move",
+      ],
+      correctIndex: 1,
+      reveal:
+        "The decision boundary is fit to every point it's given — a handful of outliers can pull it noticeably, even if most points didn't need it to move.",
+    },
     applyScenarios: [
       { level: "toy", label: "Everyday", body: "Your inbox drawing a line between 'spam' and 'not spam' for every new email is classification — literally deciding which side of a boundary a new message falls on." },
       { level: "ml", label: "In ML", body: "A spam classifier draws a boundary in a high-dimensional space of word-frequency features." },
@@ -356,6 +463,18 @@ export const CONCEPTS: ConceptMeta[] = [
     ],
     visualizeIntro: "Increase the polynomial degree and watch the fitted curve wiggle to chase every point — while validation error creeps back up.",
     interactPrompt: "At what point do you expect training error and validation error to start moving in opposite directions?",
+    predict: {
+      question: "At what point do training error and validation error start moving in opposite directions?",
+      options: [
+        "They never diverge if the model is good",
+        "Once the model starts fitting noise instead of signal",
+        "Only at the very first epoch",
+        "Only when the model is too simple",
+      ],
+      correctIndex: 1,
+      reveal:
+        "As the model keeps flexing to match training-set quirks, training error keeps dropping — but validation error creeps back up because those quirks don't generalize. That gap is overfitting, live.",
+    },
     applyScenarios: [
       { level: "toy", label: "Everyday", body: "A student who memorizes the exact questions from last year's exam aces that specific test, then struggles when this year's exam asks the same ideas in different words — that's overfitting." },
       { level: "ml", label: "In ML", body: "A model with dropout=0 memorizes the training set; add dropout=0.3 and validation performance improves even though training accuracy drops." },
@@ -383,6 +502,18 @@ export const CONCEPTS: ConceptMeta[] = [
     ],
     visualizeIntro: "Press run and watch values flow forward, layer by layer, lighting up each neuron in proportion to its activation.",
     interactPrompt: "If you removed every nonlinear activation function, what do you expect the whole multi-layer network would collapse into?",
+    predict: {
+      question: "If you removed every nonlinear activation function, what would a multi-layer network collapse into?",
+      options: [
+        "A single linear transformation, no matter how many layers",
+        "The same network, just slower",
+        "A random function",
+        "It would stop working entirely",
+      ],
+      correctIndex: 0,
+      reveal:
+        "Stacking linear layers with no nonlinearity between them is mathematically still just one linear transformation — depth adds no extra power without the nonlinear 'bend.'",
+    },
     applyScenarios: [
       { level: "toy", label: "Everyday", body: "Recognizing a stop sign means combining several simple cues at once — red color, octagon shape, the word 'STOP' — no single cue is enough alone. Stacking simple detectors together is exactly what a neural network's layers do." },
       { level: "ml", label: "In ML", body: "A deep network for image classification stacks dozens of layers, each learning increasingly abstract features." },
@@ -410,6 +541,18 @@ export const CONCEPTS: ConceptMeta[] = [
     ],
     visualizeIntro: "Press run to send a forward pass through, then watch the error flow backward, layer by layer, adjusting each connection.",
     interactPrompt: "Which layer's weights do you expect to receive the smallest gradient updates — the ones nearest the output, or the ones nearest the input?",
+    predict: {
+      question: "Which layer's weights get the smallest gradient updates — the ones nearest the output, or nearest the input?",
+      options: [
+        "Layers nearest the output",
+        "Layers nearest the input",
+        "All layers update equally",
+        "It depends only on the loss function",
+      ],
+      correctIndex: 1,
+      reveal:
+        "Each layer's gradient is a product of every gradient after it — multiply enough numbers smaller than 1 together and the signal shrinks fast, so early layers often get the smallest updates (the vanishing gradient problem).",
+    },
     applyScenarios: [
       { level: "toy", label: "Everyday", body: "A coach reviewing game footage backward from the final score — tracing which late plays mattered most, then which earlier decisions set those plays up — is the same backward flow behind backpropagation." },
       { level: "ml", label: "In ML", body: "Vanishing gradients — where early layers get almost no gradient signal in very deep networks — is a direct consequence of how backprop multiplies gradients together." },

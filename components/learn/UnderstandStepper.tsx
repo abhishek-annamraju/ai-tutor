@@ -5,18 +5,21 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { FlipCard } from "@/components/ui/FlipCard";
+import { PredictReveal } from "@/components/learn/PredictReveal";
 import { VisualizationFor } from "@/components/visualizations";
 import { useCelebration } from "@/lib/celebration";
 import { ACCENT_CLASSES, type CardAccentKey } from "@/lib/theme";
 import { CLUSTERS, type ConceptMeta } from "@/lib/concepts";
 
-const STEP_LABELS = ["Why it matters", "The idea", "See it in action", "Going deeper"];
+const STEP_LABELS = ["Why it matters", "Predict", "See it in action", "The idea", "Going deeper"];
 const LAST_STEP = STEP_LABELS.length - 1;
+const PREDICT_STEP = 1;
 
 export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; accent: CardAccentKey }) {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
   const [deepTab, setDeepTab] = useState<"technical" | "where">("technical");
+  const [predicted, setPredicted] = useState(false);
   const celebrate = useCelebration((s) => s.trigger);
   const hasCelebratedRef = useRef(false);
   const colors = ACCENT_CLASSES[accent];
@@ -99,9 +102,27 @@ export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; a
               </div>
             )}
 
-            {step === 1 && (
+            {step === PREDICT_STEP && (
               <div className="mx-auto max-w-2xl">
-                <p className="mb-2 text-center text-xs text-muted">Tap the card to flip it</p>
+                <Card accent={accent}>
+                  <PredictReveal predict={concept.predict} accent={accent} onPredicted={() => setPredicted(true)} />
+                </Card>
+              </div>
+            )}
+
+            {step === 2 && (
+              <div>
+                <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>Now try it</p>
+                <p className="mb-4 mt-1 text-sm text-muted">{concept.visualizeIntro}</p>
+                <VisualizationFor slug={concept.slug} />
+              </div>
+            )}
+
+            {step === 3 && (
+              <div className="mx-auto max-w-2xl">
+                <p className="mb-2 text-center text-xs text-muted">
+                  Now that you&apos;ve seen it — here&apos;s the idea in words. Tap to flip.
+                </p>
                 <FlipCard
                   frontLabel="Tap to see the intuition"
                   backLabel="Tap to see the one-sentence version"
@@ -129,20 +150,7 @@ export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; a
               </div>
             )}
 
-            {step === 2 && (
-              <div>
-                <p className="mb-3 text-sm text-muted">{concept.visualizeIntro}</p>
-                <div className={`mb-4 rounded-xl border border-dashed p-4 ${colors.border} ${colors.soft}`}>
-                  <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>Think first</p>
-                  <p className="mt-1 text-sm">{concept.interactPrompt}</p>
-                </div>
-                <Card>
-                  <VisualizationFor slug={concept.slug} />
-                </Card>
-              </div>
-            )}
-
-            {step === 3 && technical && (
+            {step === 4 && technical && (
               <div className="mx-auto max-w-2xl">
                 <Card accent={accent}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -198,8 +206,14 @@ export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; a
         </span>
         {step === LAST_STEP ? (
           <Button onClick={continueReading}>Continue reading ↓</Button>
+        ) : step === PREDICT_STEP && !predicted ? (
+          <Button variant="ghost" onClick={() => go(step + 1)}>
+            Skip prediction →
+          </Button>
         ) : (
-          <Button onClick={() => go(step + 1)}>Next →</Button>
+          <Button onClick={() => go(step + 1)}>
+            {step === PREDICT_STEP ? "See it in action →" : "Next →"}
+          </Button>
         )}
       </div>
     </div>
