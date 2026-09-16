@@ -15,14 +15,14 @@ import { CLUSTERS, CONCEPT_ORDER, getClusterConcepts, getConcept, type ConceptMe
 import type { CurriculumRow } from "@/lib/curriculum";
 
 const LEVEL_LABEL: Record<string, string> = {
-  toy: "Toy example",
+  toy: "Everyday example",
   ml: "In ML",
   "real-world": "Real-world",
   job: "On the job",
 };
 
 const LEVEL_ICON: Record<string, string> = {
-  toy: "🧪",
+  toy: "💡",
   ml: "🤖",
   "real-world": "🌍",
   job: "💼",

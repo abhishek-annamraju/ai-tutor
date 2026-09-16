@@ -111,7 +111,7 @@ export const CONCEPTS: ConceptMeta[] = [
     visualizeIntro: "Drag the tip of the arrow. This is a vector in 2D — everything below generalizes to hundreds or thousands of dimensions.",
     interactPrompt: "If you double both coordinates, what happens to the arrow's direction? What happens to its length?",
     applyScenarios: [
-      { level: "toy", label: "Toy", body: "Represent 'apple' as (sweetness, crunchiness) = (8, 6). Represent 'lemon' as (2, 3). Which pair of fruits would you expect to be closer together?" },
+      { level: "toy", label: "Everyday", body: "Netflix could describe 'The Office' as (comedy=9, drama=1) and 'Breaking Bad' as (comedy=1, drama=9) — two points in the same space. A new sitcom's point lands close to the first and far from the second, which is exactly how 'similar shows' gets computed." },
       { level: "ml", label: "In ML", body: "A word embedding model represents 'king' and 'queen' as vectors. Their difference is nearly the same as the difference between 'man' and 'woman' — vector arithmetic captures meaning." },
       { level: "real-world", label: "Real-world", body: "Spotify represents your listening habits as a vector, and every song as a vector. Recommendations are just: find songs whose vectors point in a similar direction to yours." },
       { level: "job", label: "On the job", body: "You're asked to debug why a recommendation system suggests irrelevant items. First question to ask: what are the embedding vectors actually capturing, and are two 'similar' items really landing close together in that space?" },
@@ -139,7 +139,7 @@ export const CONCEPTS: ConceptMeta[] = [
     visualizeIntro: "Step through a matrix-vector multiplication row by row and see each dot product become one output coordinate.",
     interactPrompt: "If a matrix's rows are the standard basis vectors (1,0) and (0,1), what happens to any vector you multiply by it?",
     applyScenarios: [
-      { level: "toy", label: "Toy", body: "Multiply a 2x2 rotation matrix by a vector and watch it rotate 90°." },
+      { level: "toy", label: "Everyday", body: "Rotating a photo 90° in your phone's gallery app, flipping it, or resizing it are each just one matrix multiplied against every pixel's coordinates — a different matrix for a different transformation." },
       { level: "ml", label: "In ML", body: "A fully-connected layer's weight matrix W transforms a 784-dim flattened image into a 128-dim hidden representation." },
       { level: "real-world", label: "Real-world", body: "Every forward pass through GPT is a sequence of matrix multiplications — that's most of the compute an LLM burns at inference time." },
     ],
@@ -166,7 +166,7 @@ export const CONCEPTS: ConceptMeta[] = [
     visualizeIntro: "Rotate the second vector and watch the dot product — and the projection of one vector onto the other — update live.",
     interactPrompt: "At what angle between the two vectors do you expect the dot product to hit exactly zero?",
     applyScenarios: [
-      { level: "toy", label: "Toy", body: "Two vectors pointing the same direction: high dot product. Perpendicular vectors: zero. Opposite directions: negative." },
+      { level: "toy", label: "Everyday", body: "Two songs you play on repeat pull your 'taste' in the same direction; a genre you never touch pulls in an unrelated direction. The dot product is the actual number a recommender uses to tell 'similar direction' from 'unrelated.'" },
       { level: "ml", label: "In ML", body: "Cosine similarity between two sentence embeddings tells a semantic search system how related two pieces of text are." },
       { level: "real-world", label: "Real-world", body: "Every attention score in every transformer — the mechanism behind ChatGPT, Claude, and every modern LLM — starts as a dot product between a Query and a Key vector." },
     ],
@@ -193,7 +193,7 @@ export const CONCEPTS: ConceptMeta[] = [
     visualizeIntro: "Drag the point along the curve. The tangent line's slope is the derivative at that point.",
     interactPrompt: "Where on this curve do you expect the derivative (slope) to be exactly zero?",
     applyScenarios: [
-      { level: "toy", label: "Toy", body: "The derivative of x² is 2x — at x=3, the curve is rising with slope 6." },
+      { level: "toy", label: "Everyday", body: "Your car's speedometer is a derivative — it reports how fast your position is changing right now, not your average speed over the whole trip." },
       { level: "ml", label: "In ML", body: "Backpropagation is repeated application of the chain rule — multiplying derivatives layer by layer to find how the loss changes with respect to every weight." },
       { level: "real-world", label: "Real-world", body: "Every training step of every neural network ever trained computes derivatives (via autograd) to know which direction to adjust millions of parameters." },
     ],
@@ -220,7 +220,7 @@ export const CONCEPTS: ConceptMeta[] = [
     visualizeIntro: "Adjust the mean and standard deviation and watch the distribution reshape.",
     interactPrompt: "If you increase the standard deviation, does the model become more confident or less confident in a narrow range of outcomes?",
     applyScenarios: [
-      { level: "toy", label: "Toy", body: "A fair six-sided die is a uniform distribution — every outcome equally likely." },
+      { level: "toy", label: "Everyday", body: "A weather app saying '70% chance of rain' isn't guessing — it's reporting a distribution over possible outcomes, the same way a model reports how confident it is instead of a flat yes/no." },
       { level: "ml", label: "In ML", body: "A classifier's final softmax layer outputs a probability distribution over every possible class." },
       { level: "real-world", label: "Real-world", body: "An LLM generating text samples the next token from a probability distribution over its entire vocabulary at every single step." },
     ],
@@ -247,7 +247,7 @@ export const CONCEPTS: ConceptMeta[] = [
     visualizeIntro: "Move the prediction closer to or further from the true value and watch MSE and cross-entropy respond differently.",
     interactPrompt: "Which loss do you expect to punish a wildly wrong but confident prediction harder — MSE or cross-entropy?",
     applyScenarios: [
-      { level: "toy", label: "Toy", body: "True value 10, prediction 8 → squared error is 4. Prediction 4 → squared error is 36 — nine times worse for a miss only 1.5x as large." },
+      { level: "toy", label: "Everyday", body: "Your GPS app comparing its predicted arrival time to when you actually arrived, trip after trip, is running the same idea as a loss function: measure the gap between predicted and actual so the next prediction improves." },
       { level: "ml", label: "In ML", body: "Swapping a model's loss function from MSE to MAE (mean absolute error) changes how much it's penalized for outliers." },
       { level: "job", label: "On the job", body: "Your fraud model's loss is low overall, but it's missing nearly every actual fraud case. Diagnosis: the loss function (and metric) don't match the business problem — you likely need class weighting or a different loss." },
     ],
@@ -274,7 +274,7 @@ export const CONCEPTS: ConceptMeta[] = [
     visualizeIntro: "This ball is sitting on an actual computed loss curve. Press start and watch real gradient steps move it toward the minimum.",
     interactPrompt: "What do you predict happens if you crank the learning rate up 10x — does it reach the bottom faster, or does something break?",
     applyScenarios: [
-      { level: "toy", label: "Toy", body: "Find the minimum of a simple bowl-shaped function by hand-tuning the learning rate." },
+      { level: "toy", label: "Everyday", body: "Adjusting a shower to the right temperature — a little too cold, turn the knob, still cold, turn more, now slightly too hot, back off a touch — is gradient descent: small repeated steps in whichever direction reduces the 'error.'" },
       { level: "ml", label: "In ML", body: "Train a linear regression model: gradient descent adjusts the slope and intercept until the line fits the data as closely as possible." },
       { level: "real-world", label: "Real-world", body: "You're predicting house prices and the loss barely moves after 50 epochs." },
       { level: "job", label: "On the job", body: "Your model's training loss isn't decreasing. Before touching architecture, check the learning rate first — it's the single most common cause." },
@@ -302,7 +302,7 @@ export const CONCEPTS: ConceptMeta[] = [
     visualizeIntro: "Drag the line yourself, then hit 'fit with gradient descent' and watch it converge to the same place.",
     interactPrompt: "Before you drag anything — where do you think the best-fit line should sit relative to this scatter of points?",
     applyScenarios: [
-      { level: "toy", label: "Toy", body: "Fit a line to 8 points and read off the slope as 'price increase per square foot.'" },
+      { level: "toy", label: "Everyday", body: "A real-estate site estimating a home's price plots price against square footage for homes already sold, fits a line through them, and reads the price straight off that line for a new listing." },
       { level: "ml", label: "In ML", body: "Multiple linear regression extends this to many input features: y = a1x1 + a2x2 + ... + b." },
       { level: "real-world", label: "Real-world", body: "You're predicting house prices from square footage, bedrooms, and location — linear regression is often the first baseline model any ML engineer tries." },
       { level: "job", label: "On the job", body: "A stakeholder asks 'why did the model predict this price?' — with linear regression, you can point directly at the coefficients. That interpretability is often worth more than a small accuracy gain from a black-box model." },
@@ -330,7 +330,7 @@ export const CONCEPTS: ConceptMeta[] = [
     visualizeIntro: "Add points to either class and watch the decision boundary reposition itself.",
     interactPrompt: "If you add several outlier points far from the rest of their class, what do you expect happens to the boundary?",
     applyScenarios: [
-      { level: "toy", label: "Toy", body: "Separate red and blue dots on a 2D plane with a single straight line." },
+      { level: "toy", label: "Everyday", body: "Your inbox drawing a line between 'spam' and 'not spam' for every new email is classification — literally deciding which side of a boundary a new message falls on." },
       { level: "ml", label: "In ML", body: "A spam classifier draws a boundary in a high-dimensional space of word-frequency features." },
       { level: "job", label: "On the job", body: "Your fraud classifier has 99% accuracy but misses almost all real fraud — because fraud is rare, and 99% accuracy is trivial to achieve by predicting 'not fraud' every time. Accuracy alone hid the real problem." },
     ],
@@ -357,7 +357,7 @@ export const CONCEPTS: ConceptMeta[] = [
     visualizeIntro: "Increase the polynomial degree and watch the fitted curve wiggle to chase every point — while validation error creeps back up.",
     interactPrompt: "At what point do you expect training error and validation error to start moving in opposite directions?",
     applyScenarios: [
-      { level: "toy", label: "Toy", body: "Fit a degree-15 polynomial to 10 noisy points — it passes through every one, and predicts nonsense in between." },
+      { level: "toy", label: "Everyday", body: "A student who memorizes the exact questions from last year's exam aces that specific test, then struggles when this year's exam asks the same ideas in different words — that's overfitting." },
       { level: "ml", label: "In ML", body: "A model with dropout=0 memorizes the training set; add dropout=0.3 and validation performance improves even though training accuracy drops." },
       { level: "job", label: "On the job", body: "Diagnose a model with 98% training accuracy and 65% validation accuracy — walk through data size, regularization, and model capacity as candidate fixes." },
     ],
@@ -384,7 +384,7 @@ export const CONCEPTS: ConceptMeta[] = [
     visualizeIntro: "Press run and watch values flow forward, layer by layer, lighting up each neuron in proportion to its activation.",
     interactPrompt: "If you removed every nonlinear activation function, what do you expect the whole multi-layer network would collapse into?",
     applyScenarios: [
-      { level: "toy", label: "Toy", body: "A 2-layer network learns the XOR function — something a single-layer perceptron provably cannot do." },
+      { level: "toy", label: "Everyday", body: "Recognizing a stop sign means combining several simple cues at once — red color, octagon shape, the word 'STOP' — no single cue is enough alone. Stacking simple detectors together is exactly what a neural network's layers do." },
       { level: "ml", label: "In ML", body: "A deep network for image classification stacks dozens of layers, each learning increasingly abstract features." },
       { level: "real-world", label: "Real-world", body: "Every layer of every modern AI system — vision, language, speech — is built from this same block, just specialized (convolutions, attention) and scaled up massively." },
     ],
@@ -411,7 +411,7 @@ export const CONCEPTS: ConceptMeta[] = [
     visualizeIntro: "Press run to send a forward pass through, then watch the error flow backward, layer by layer, adjusting each connection.",
     interactPrompt: "Which layer's weights do you expect to receive the smallest gradient updates — the ones nearest the output, or the ones nearest the input?",
     applyScenarios: [
-      { level: "toy", label: "Toy", body: "Manually trace the chain rule through a 2-layer network to see how a single weight's gradient is computed." },
+      { level: "toy", label: "Everyday", body: "A coach reviewing game footage backward from the final score — tracing which late plays mattered most, then which earlier decisions set those plays up — is the same backward flow behind backpropagation." },
       { level: "ml", label: "In ML", body: "Vanishing gradients — where early layers get almost no gradient signal in very deep networks — is a direct consequence of how backprop multiplies gradients together." },
       { level: "job", label: "On the job", body: "Your very deep network trains fine for the last few layers but the earliest layers barely update at all — diagnose this as a vanishing gradient problem and consider residual connections or different activations." },
     ],
