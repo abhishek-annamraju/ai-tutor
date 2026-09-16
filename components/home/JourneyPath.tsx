@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { CONCEPT_ORDER, CLUSTERS, getConcept, type ConceptSlug } from "@/lib/concepts";
+import { CONCEPT_ORDER, CLUSTERS, getClusterConcepts, getConcept, type ClusterId, type ConceptSlug } from "@/lib/concepts";
 import { ACCENT_CLASSES } from "@/lib/theme";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
@@ -47,6 +47,17 @@ type Coords = { start?: Point; current: Point; finish?: Point; gap1: Point; gap2
 
 const lastIdx = CONCEPT_ORDER.length - 1;
 
+/** The concept index each non-final cluster ends on — a checkpoint sits on the road right after it. */
+const CLUSTER_BOUNDARIES: { afterIndex: number; clusterId: ClusterId }[] = (() => {
+  const boundaries: { afterIndex: number; clusterId: ClusterId }[] = [];
+  let idx = -1;
+  for (let i = 0; i < CLUSTERS.length - 1; i++) {
+    idx += getClusterConcepts(CLUSTERS[i].id).length;
+    boundaries.push({ afterIndex: idx, clusterId: CLUSTERS[i].id });
+  }
+  return boundaries;
+})();
+
 function buildCoords(pointAt: (t: number) => Point, currentIdx: number): Coords {
   if (currentIdx <= 0) {
     return { current: pointAt(0), gap1: pointAt((0 + lastIdx) / (2 * lastIdx)), finish: pointAt(1) };
@@ -71,6 +82,9 @@ export function JourneyPath({ nextUpSlug }: { nextUpSlug: ConceptSlug }) {
 
   const fallback = (t: number): Point => ({ x: t * VIEW_W, y: VIEW_H / 2 });
   const [coords, setCoords] = useState<Coords>(() => buildCoords(fallback, currentIdx));
+  const [checkpointPoints, setCheckpointPoints] = useState<Point[]>(() =>
+    CLUSTER_BOUNDARIES.map((b) => fallback(b.afterIndex / lastIdx))
+  );
 
   useEffect(() => {
     const path = pathRef.current;
@@ -81,7 +95,10 @@ export function JourneyPath({ nextUpSlug }: { nextUpSlug: ConceptSlug }) {
       return { x: p.x, y: p.y };
     };
     setCoords(buildCoords(pointAt, currentIdx));
+    setCheckpointPoints(CLUSTER_BOUNDARIES.map((b) => pointAt(b.afterIndex / lastIdx)));
   }, [currentIdx]);
+
+  const currentOverall = mounted ? concepts[nextUpSlug]?.overall ?? 0 : 0;
 
   function waypoint(idx: number, kind: WaypointKind, point: Point): ReactNode {
     const slug = CONCEPT_ORDER[idx];
@@ -119,7 +136,7 @@ export function JourneyPath({ nextUpSlug }: { nextUpSlug: ConceptSlug }) {
             kind === "current" ? "text-foreground" : "text-muted"
           }`}
         >
-          {kind === "current" ? "You are here" : concept.shortLabel}
+          {kind === "current" ? `You are here · ${currentOverall}%` : concept.shortLabel}
         </span>
       </Link>
     );
@@ -135,6 +152,37 @@ export function JourneyPath({ nextUpSlug }: { nextUpSlug: ConceptSlug }) {
       >
         ⋯
       </span>
+    );
+  }
+
+  function checkpointMarker(point: Point, clusterId: ClusterId, key: string): ReactNode {
+    const clusterConcepts = getClusterConcepts(clusterId);
+    const cleared = mounted && clusterConcepts.some((c) => (concepts[c.slug]?.checkpoint ?? 0) > 0);
+    const cluster = CLUSTERS.find((c) => c.id === clusterId)!;
+    const colors = ACCENT_CLASSES[cluster.accent];
+    const { x, y } = point;
+    const topPct = (y / VIEW_H) * 100;
+    const labelBelow = topPct < 60;
+    return (
+      <Link
+        key={key}
+        href={`/checkpoint/${clusterId}`}
+        className="group absolute z-10 flex flex-col items-center"
+        style={{ left: `${(x / VIEW_W) * 100}%`, top: `${topPct}%`, transform: "translate(-50%, -50%)" }}
+      >
+        <span
+          className={`grid size-8 place-items-center rounded-full border-2 border-white text-sm shadow-md transition-transform group-hover:scale-110 ${
+            cleared ? `${colors.solid} text-white` : "bg-white text-muted"
+          }`}
+        >
+          {cleared ? "✓" : "📍"}
+        </span>
+        <span
+          className={`absolute ${labelBelow ? "top-full mt-2" : "bottom-full mb-2"} w-max rounded-md bg-white/95 px-1.5 py-0.5 text-center text-[11px] font-medium leading-tight text-muted shadow-sm`}
+        >
+          {cleared ? "Checkpoint cleared" : "Checkpoint"}
+        </span>
+      </Link>
     );
   }
 
@@ -154,6 +202,11 @@ export function JourneyPath({ nextUpSlug }: { nextUpSlug: ConceptSlug }) {
     if (coords.gap2) waypoints.push(gapDot(coords.gap2, "gap2"));
     if (coords.finish) waypoints.push(waypoint(lastIdx, "finish", coords.finish));
   }
+
+  CLUSTER_BOUNDARIES.forEach((b, i) => {
+    const point = checkpointPoints[i];
+    if (point) waypoints.push(checkpointMarker(point, b.clusterId, `checkpoint-${i}`));
+  });
 
   return (
     <div>
@@ -218,6 +271,10 @@ export function JourneyPath({ nextUpSlug }: { nextUpSlug: ConceptSlug }) {
             {c.label}
           </span>
         ))}
+        <span className="flex items-center gap-1.5">
+          <span aria-hidden="true">📍</span>
+          Checkpoint
+        </span>
       </div>
     </div>
   );

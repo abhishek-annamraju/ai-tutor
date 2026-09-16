@@ -43,7 +43,7 @@ export default function DotProductVisualizer() {
       <svg
         ref={svgRef}
         viewBox={`0 0 ${SIZE} ${SIZE}`}
-        className="w-full max-w-[320px] touch-none select-none rounded-xl border border-border bg-background"
+        className="w-full max-w-[440px] touch-none select-none rounded-xl border border-border bg-background"
         onPointerDown={(e) => {
           dragging.current = true;
           (e.target as Element).setPointerCapture(e.pointerId);

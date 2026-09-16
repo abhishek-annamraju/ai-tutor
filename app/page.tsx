@@ -8,7 +8,7 @@ import { MasteryRing } from "@/components/ui/ProgressBar";
 import { JourneyPath } from "@/components/home/JourneyPath";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
-import { CONCEPT_ORDER, getConcept } from "@/lib/concepts";
+import { CLUSTERS, CONCEPT_ORDER, getConcept } from "@/lib/concepts";
 import { CHALLENGES } from "@/lib/challenges";
 
 const fadeUp = {
@@ -34,6 +34,7 @@ export default function HomePage() {
     ? CONCEPT_ORDER.find((slug) => (concepts[slug]?.overall ?? 0) < 60) ?? CONCEPT_ORDER[0]
     : CONCEPT_ORDER[0];
   const nextUp = getConcept(nextUpSlug)!;
+  const nextUpCluster = CLUSTERS.find((c) => c.id === nextUp.cluster)!;
 
   const overallMastery = mounted
     ? Math.round(
@@ -62,14 +63,13 @@ export default function HomePage() {
 
         <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <Pill tone="light">Learning Lab · V0</Pill>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-              Understand ML, DL, and AI — not just memorize it.
+            <Pill tone="light">
+              {lastConcept ? `Next up · ${nextUpCluster.label}` : `Start here · ${nextUpCluster.label}`}
+            </Pill>
+            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+              {nextUp.context.hook}
             </h1>
-            <p className="mt-4 text-lg text-white/85 text-balance">
-              Every concept runs the same loop: why it matters, the intuition, a visualization you actually control,
-              a tutor you can question, and a real diagnosis to run when something breaks.
-            </p>
+            <p className="mt-4 text-lg text-white/85 text-balance">{nextUp.context.question}</p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <Link href={`/learn/${nextUp.slug}`}>
                 <Button variant="light">

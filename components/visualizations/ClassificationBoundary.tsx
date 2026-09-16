@@ -69,7 +69,7 @@ export default function ClassificationBoundary() {
 
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:gap-8">
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="w-full max-w-[320px] rounded-xl border border-border bg-background">
+      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="w-full max-w-[440px] rounded-xl border border-border bg-background">
         <line x1={toPx(-DOMAIN)} y1={toPx(lineY(-DOMAIN))} x2={toPx(DOMAIN)} y2={toPx(lineY(DOMAIN))} stroke="var(--accent-2)" strokeWidth={2.5} />
         {POINTS.map((p, i) => {
           const correct = (sigmoid(w1 * p.x + w2 * p.y + bias) >= 0.5 ? 1 : 0) === p.label;

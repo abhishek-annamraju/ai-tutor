@@ -52,7 +52,7 @@ export default function NeuralNetActivations() {
 
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:gap-8">
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="w-full max-w-[360px] rounded-xl border border-border bg-background">
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="w-full max-w-[480px] rounded-xl border border-border bg-background">
         {positions.slice(0, -1).map((layer, li) =>
           layer.map((from, fi) =>
             positions[li + 1].map((to, ti) => {
