@@ -7,6 +7,7 @@ import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useMasteryStore } from "@/lib/mastery";
+import { useCelebration } from "@/lib/celebration";
 import { getClusterConcepts, type ClusterId } from "@/lib/concepts";
 import type { Checkpoint } from "@/lib/checkpoints";
 
@@ -16,6 +17,7 @@ export function CheckpointView({ checkpoint }: { checkpoint: Checkpoint }) {
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
   const bump = useMasteryStore((s) => s.bump);
+  const celebrate = useCelebration((s) => s.trigger);
 
   const question = checkpoint.questions[index];
   const isLast = index === checkpoint.questions.length - 1;
@@ -31,6 +33,10 @@ export function CheckpointView({ checkpoint }: { checkpoint: Checkpoint }) {
       const pct = Math.round((score / checkpoint.questions.length) * 100);
       const concepts = getClusterConcepts(checkpoint.id as ClusterId);
       concepts.forEach((c) => bump(c.slug, { checkpoint: pct }));
+      celebrate(
+        pct >= 70 ? `Checkpoint cleared — ${pct}%! On to the next cluster.` : `Checkpoint done — ${pct}%. Review and retry anytime.`,
+        "cluster"
+      );
       setDone(true);
       return;
     }

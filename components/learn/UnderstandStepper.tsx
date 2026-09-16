@@ -1,28 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { FlipCard } from "@/components/ui/FlipCard";
 import { VisualizationFor } from "@/components/visualizations";
+import { useCelebration } from "@/lib/celebration";
 import { ACCENT_CLASSES, type CardAccentKey } from "@/lib/theme";
 import { CLUSTERS, type ConceptMeta } from "@/lib/concepts";
 
 const STEP_LABELS = ["Why it matters", "The idea", "See it in action", "Going deeper"];
+const LAST_STEP = STEP_LABELS.length - 1;
 
 export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; accent: CardAccentKey }) {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
   const [deepTab, setDeepTab] = useState<"technical" | "where">("technical");
+  const celebrate = useCelebration((s) => s.trigger);
+  const hasCelebratedRef = useRef(false);
   const colors = ACCENT_CLASSES[accent];
   const clusterIcon = CLUSTERS.find((c) => c.accent === accent)?.icon ?? "★";
   const [oneSentence, intuition, , technical, whereShowsUp] = concept.learnLayers;
 
   function go(next: number) {
-    if (next < 0 || next > STEP_LABELS.length - 1) return;
+    if (next < 0 || next > LAST_STEP) return;
     setDirection(next > step ? 1 : -1);
     setStep(next);
+    if (next === LAST_STEP && !hasCelebratedRef.current) {
+      hasCelebratedRef.current = true;
+      celebrate("You've been through the whole idea — see it applied below ↓", "concept");
+    }
+  }
+
+  function continueReading() {
+    document.getElementById("ask")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   return (
@@ -184,9 +196,11 @@ export function UnderstandStepper({ concept, accent }: { concept: ConceptMeta; a
         <span className="text-xs text-muted">
           {step + 1} / {STEP_LABELS.length}
         </span>
-        <Button onClick={() => go(step + 1)} disabled={step === STEP_LABELS.length - 1}>
-          Next →
-        </Button>
+        {step === LAST_STEP ? (
+          <Button onClick={continueReading}>Continue reading ↓</Button>
+        ) : (
+          <Button onClick={() => go(step + 1)}>Next →</Button>
+        )}
       </div>
     </div>
   );

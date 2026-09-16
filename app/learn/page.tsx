@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { CLUSTERS, CONCEPT_ORDER, getClusterConcepts } from "@/lib/concepts";
+import { CLUSTERS, getClusterConcepts } from "@/lib/concepts";
 import { ACCENT_CLASSES } from "@/lib/theme";
-import { ConceptCard } from "@/components/learn/ConceptCard";
+import { ConceptGrid } from "@/components/learn/ConceptGrid";
 
 export const metadata = { title: "Learn — Learning Lab" };
 
@@ -38,11 +38,7 @@ export default function LearnIndexPage() {
                   Checkpoint →
                 </Link>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {concepts.map((c) => (
-                  <ConceptCard key={c.slug} concept={c} index={CONCEPT_ORDER.indexOf(c.slug)} />
-                ))}
-              </div>
+              <ConceptGrid concepts={concepts} />
             </section>
           );
         })}

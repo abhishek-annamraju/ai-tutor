@@ -121,3 +121,40 @@ body {
 .river-flow {
   animation: river-flow-move 2.4s linear infinite;
 }
+
+@keyframes mascot-walk {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(calc(100vw - 10rem)); }
+}
+.mascot-walk {
+  animation: mascot-walk 26s ease-in-out infinite;
+}
+
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.mascot-bob {
+  animation: mascot-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes mascot-celebrate {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.15) rotate(-8deg); }
+  50% { transform: scale(1.05) rotate(6deg); }
+  75% { transform: scale(1.15) rotate(-4deg); }
+}
+.mascot-celebrate {
+  animation: mascot-celebrate 0.6s ease-in-out infinite;
+}
+
+/* Scoped to the mascot only — not a blanket rule — since its drift/bob are the one truly
+   continuous, decorative motion in the app; celebration feedback stays but drops the bounce. */
+@media (prefers-reduced-motion: reduce) {
+  .mascot-walk, .mascot-bob {
+    animation: none;
+  }
+  .mascot-celebrate {
+    animation: none;
+  }
+}

@@ -10,6 +10,7 @@ import { ChatPanel } from "@/components/ui/ChatPanel";
 import { UnderstandStepper } from "@/components/learn/UnderstandStepper";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
+import { useCelebration } from "@/lib/celebration";
 import { ACCENT_CLASSES } from "@/lib/theme";
 import { CLUSTERS, CONCEPT_ORDER, getClusterConcepts, getConcept, type ConceptMeta } from "@/lib/concepts";
 import type { CurriculumRow } from "@/lib/curriculum";
@@ -39,6 +40,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
   const bump = useMasteryStore((s) => s.bump);
   const overall = useMasteryStore((s) => s.concepts[concept.slug]?.overall ?? 0);
   const mounted = useHasMounted();
+  const celebrate = useCelebration((s) => s.trigger);
   const [gotIt, setGotIt] = useState<Set<string>>(new Set());
 
   function toggleGotIt(level: string) {
@@ -47,8 +49,16 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
       if (next.has(level)) next.delete(level);
       else next.add(level);
       bump(concept.slug, { application: Math.round((next.size / concept.applyScenarios.length) * 80) });
+      if (next.size === concept.applyScenarios.length && prev.size < next.size) {
+        celebrate(`All 4 ways applied! Lock it in with "Mark as understood" ↓`, "concept");
+      }
       return next;
     });
+  }
+
+  function markUnderstood() {
+    bump(concept.slug, { understanding: 70, visualIntuition: 60, application: 45 });
+    celebrate(`Nice! You've got ${concept.shortLabel}.`, "concept");
   }
 
   useEffect(() => {
@@ -118,34 +128,53 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
                 </span>
               ))}
             </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <motion.div
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
+              initial="hidden"
+              animate="show"
+              className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+            >
               {concept.applyScenarios.map((s) => {
                 const isChecked = gotIt.has(s.level);
                 return (
-                  <Card
+                  <motion.div
                     key={s.level}
-                    accent={isChecked ? clusterMeta.accent : undefined}
-                    className="flex flex-col gap-2"
+                    variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
                   >
-                    <Pill tone={clusterMeta.accent} className="w-fit">
-                      <span aria-hidden="true">{LEVEL_ICON[s.level]}</span>
-                      {LEVEL_LABEL[s.level]}
-                    </Pill>
-                    <p className="text-sm text-muted">{s.body}</p>
-                    <button
-                      type="button"
-                      aria-pressed={isChecked}
-                      onClick={() => toggleGotIt(s.level)}
-                      className={`mt-auto inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
-                        isChecked ? `${colors.solid} text-white` : "bg-surface-2 text-muted hover:text-foreground"
-                      }`}
-                    >
-                      {isChecked ? "✓ Got it" : "Mark as got it"}
-                    </button>
-                  </Card>
+                    <Card accent={isChecked ? clusterMeta.accent : undefined} className="flex h-full flex-col gap-2">
+                      <Pill tone={clusterMeta.accent} className="w-fit">
+                        <span aria-hidden="true">{LEVEL_ICON[s.level]}</span>
+                        {LEVEL_LABEL[s.level]}
+                      </Pill>
+                      <p className="text-sm text-muted">{s.body}</p>
+                      <button
+                        type="button"
+                        aria-pressed={isChecked}
+                        onClick={() => toggleGotIt(s.level)}
+                        className={`mt-auto inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
+                          isChecked ? `${colors.solid} text-white` : "bg-surface-2 text-muted hover:text-foreground"
+                        }`}
+                      >
+                        {isChecked ? "✓ Got it" : "Mark as got it"}
+                      </button>
+                    </Card>
+                  </motion.div>
                 );
               })}
-            </div>
+            </motion.div>
+
+            {gotIt.size === concept.applyScenarios.length && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-2 px-4 py-3"
+              >
+                <p className="text-sm">
+                  All four settings checked off — you can apply <strong>{concept.shortLabel}</strong> in practice.
+                </p>
+                <Button onClick={markUnderstood}>Lock it in →</Button>
+              </motion.div>
+            )}
           </section>
 
           {csvRow && (
@@ -166,11 +195,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
                 </Link>
               )}
             </div>
-            <Button
-              onClick={() => bump(concept.slug, { understanding: 70, visualIntuition: 60, application: 45 })}
-            >
-              Mark as understood
-            </Button>
+            <Button onClick={markUnderstood}>Mark as understood</Button>
             <div className="flex gap-2">
               {next ? (
                 <Link href={`/learn/${next.slug}`}>
