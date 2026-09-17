@@ -70,7 +70,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
         <MasteryRing value={mounted ? overall : 0} />
       </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_260px]">
+      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
         <div className="min-w-0 space-y-10">
           {/* Understand (why it matters -> idea -> visualization -> deeper, one step at a time) */}
           <motion.section
@@ -81,14 +81,6 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
           >
             <ConceptExperience concept={concept} accent={clusterMeta.accent} />
           </motion.section>
-
-          {/* Ask */}
-          <section id="ask" className="scroll-mt-24">
-            <h2 className="mb-4 text-lg font-semibold">🙋 Stuck? Get a hint</h2>
-            <Card>
-              <ChatPanel conceptSlug={concept.slug} suggestedQuestion={concept.interactPrompt} />
-            </Card>
-          </section>
 
           {/* Apply */}
           <section id="use" className="scroll-mt-24">
@@ -143,9 +135,16 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
           )}
         </div>
 
-        {/* Sidebar */}
-        <aside className="hidden lg:block">
-          <div className="sticky top-20 space-y-4">
+        {/* Sidebar (falls to the bottom of the flow on mobile, sticks to the right on desktop) */}
+        <aside className="mt-4 lg:mt-0">
+          <div className="space-y-4 lg:sticky lg:top-20">
+            <section id="ask" className="scroll-mt-24">
+              <h2 className="mb-3 text-sm font-semibold">🙋 Stuck? Get a hint</h2>
+              <Card>
+                <ChatPanel conceptSlug={concept.slug} suggestedQuestion={concept.interactPrompt} />
+              </Card>
+            </section>
+
             <Card accent={clusterMeta.accent}>
               <div className="flex items-center gap-2.5">
                 <span className={`grid size-8 place-items-center rounded-lg text-sm text-white ${colors.solid}`}>

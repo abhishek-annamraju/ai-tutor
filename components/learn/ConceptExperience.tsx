@@ -8,21 +8,20 @@ import { useCelebration } from "@/lib/celebration";
 import { ACCENT_CLASSES, type CardAccentKey } from "@/lib/theme";
 import type { ConceptMeta } from "@/lib/concepts";
 
-type Phase = "hook" | "discover" | "aha";
-const PHASES: Phase[] = ["hook", "discover", "aha"];
+type Phase = "hook" | "predict" | "interact" | "aha" | "math";
+const PHASES: Phase[] = ["hook", "predict", "interact", "aha", "math"];
 
 /**
  * Replaces the old card-based "Why it matters / Predict / See it in action / The idea / Going
- * deeper" stepper. Instead of flipping through slide-like cards, the learner moves through three
- * open, full-bleed beats: a concrete curiosity hook, a predict-then-interact-then-reveal moment
- * built around the real visualization, and the aha/explain moment that names what they just found.
- * Nothing here is boxed in a Card — the visualization and the type ARE the page.
+ * deeper" stepper. Five open, full-bleed beats, no card chrome: a concrete curiosity hook, a
+ * predict-and-reveal moment, a dedicated hands-on moment with the real visualization, the plain-
+ * language aha/idea, and the underlying math explained simply. Each is its own part of the main
+ * flow rather than a hidden accordion or a card you flip through.
  */
 export function ConceptExperience({ concept, accent }: { concept: ConceptMeta; accent: CardAccentKey }) {
   const [phase, setPhase] = useState<Phase>("hook");
   const [selected, setSelected] = useState<number | null>(null);
   const [skipped, setSkipped] = useState(false);
-  const [deeper, setDeeper] = useState(false);
   const celebrate = useCelebration((s) => s.trigger);
   const colors = ACCENT_CLASSES[accent];
   const [oneSentence, intuition, , technical, whereShowsUp] = concept.learnLayers;
@@ -34,13 +33,15 @@ export function ConceptExperience({ concept, accent }: { concept: ConceptMeta; a
     setSelected(i);
   }
 
-  function goAha() {
-    setPhase("aha");
-    celebrate(`${concept.emoji} Aha — that's ${concept.shortLabel.toLowerCase()}.`, "concept");
+  function go(next: Phase) {
+    setPhase(next);
+    if (next === "aha") {
+      celebrate(`${concept.emoji} Aha — that's ${concept.shortLabel.toLowerCase()}.`, "concept");
+    }
   }
 
-  function scrollToAsk() {
-    document.getElementById("ask")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  function scrollToUse() {
+    document.getElementById("use")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   return (
@@ -92,16 +93,16 @@ export function ConceptExperience({ concept, accent }: { concept: ConceptMeta; a
               {concept.context.question}
             </motion.p>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="mt-8">
-              <Button variant="light" onClick={() => setPhase("discover")}>
+              <Button variant="light" onClick={() => go("predict")}>
                 Let&apos;s find out →
               </Button>
             </motion.div>
           </motion.div>
         )}
 
-        {phase === "discover" && (
+        {phase === "predict" && (
           <motion.div
-            key="discover"
+            key="predict"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
@@ -161,19 +162,33 @@ export function ConceptExperience({ concept, accent }: { concept: ConceptMeta; a
               </motion.div>
             )}
 
-            <div className="mt-8">
-              <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>
-                {revealed ? "👉 Now see it for yourself" : "The visualization"}
-              </p>
-              <p className="mb-4 mt-1 text-sm text-muted">{concept.visualizeIntro}</p>
-              <VisualizationFor slug={concept.slug} />
+            <div className="mt-8 flex items-center justify-between">
+              <Button variant="ghost" onClick={() => go("hook")}>
+                ← Back
+              </Button>
+              {revealed && <Button onClick={() => go("interact")}>Now try it yourself →</Button>}
             </div>
+          </motion.div>
+        )}
 
-            {revealed && (
-              <div className="mt-6 flex justify-end">
-                <Button onClick={goAha}>I see it — what&apos;s this called? →</Button>
-              </div>
-            )}
+        {phase === "interact" && (
+          <motion.div
+            key="interact"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.3 }}
+          >
+            <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>👉 Now see it for yourself</p>
+            <p className="mb-4 mt-1 text-sm text-muted">{concept.visualizeIntro}</p>
+            <VisualizationFor slug={concept.slug} />
+
+            <div className="mt-8 flex items-center justify-between">
+              <Button variant="ghost" onClick={() => go("predict")}>
+                ← Back
+              </Button>
+              <Button onClick={() => go("aha")}>I see it — what&apos;s this called? →</Button>
+            </div>
           </motion.div>
         )}
 
@@ -182,44 +197,44 @@ export function ConceptExperience({ concept, accent }: { concept: ConceptMeta; a
             key="aha"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
+            exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.3 }}
           >
             <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>✨ The idea</p>
             <h3 className="mt-2 text-2xl font-semibold leading-snug text-balance sm:text-3xl">{oneSentence.body}</h3>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">{intuition.body}</p>
 
-            {technical && (
-              <div className="mt-6">
-                <button
-                  onClick={() => setDeeper((d) => !d)}
-                  className={`text-sm font-medium ${colors.text} hover:underline`}
-                >
-                  {deeper ? "Hide the technical detail ↑" : "For the curious: go deeper →"}
-                </button>
-                <AnimatePresence>
-                  {deeper && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{technical.body}</p>
-                      {whereShowsUp && (
-                        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{whereShowsUp.body}</p>
-                      )}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+            <div className="mt-8 flex items-center justify-between">
+              <Button variant="ghost" onClick={() => go("interact")}>
+                ← Back
+              </Button>
+              <Button onClick={() => go("math")}>See the math →</Button>
+            </div>
+          </motion.div>
+        )}
+
+        {phase === "math" && technical && (
+          <motion.div
+            key="math"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>🧮 The math, plain and simple</p>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-balance">{technical.body}</p>
+            {whereShowsUp && (
+              <>
+                <p className={`mt-6 text-xs font-semibold uppercase tracking-wide ${colors.text}`}>Where this shows up</p>
+                <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">{whereShowsUp.body}</p>
+              </>
             )}
 
             <div className="mt-8 flex items-center justify-between">
-              <Button variant="ghost" onClick={() => setPhase("discover")}>
+              <Button variant="ghost" onClick={() => go("aha")}>
                 ← Back
               </Button>
-              <Button onClick={scrollToAsk}>Keep going ↓</Button>
+              <Button onClick={scrollToUse}>Keep going ↓</Button>
             </div>
           </motion.div>
         )}
