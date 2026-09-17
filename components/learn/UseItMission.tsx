@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { CorrectBurst } from "@/components/ui/CorrectBurst";
 import { VisualizationFor } from "@/components/visualizations";
 import { ACCENT_CLASSES, type CardAccentKey } from "@/lib/theme";
 import type { ConceptMeta } from "@/lib/concepts";
@@ -34,6 +35,7 @@ export function UseItMission({
   const [direction, setDirection] = useState(1);
   const [revealed, setRevealed] = useState(false);
   const [chosenOption, setChosenOption] = useState<number | null>(null);
+  const [burstKey, setBurstKey] = useState(0);
   const colors = ACCENT_CLASSES[accent];
 
   function goTo(next: number) {
@@ -46,6 +48,7 @@ export function UseItMission({
   function chooseMissionOption(i: number) {
     if (chosenOption !== null) return;
     setChosenOption(i);
+    if (concept.missionChallenge.options[i].correct) setBurstKey((k) => k + 1);
     onComplete(concept.missionChallenge.options[i].correct);
   }
 
@@ -110,7 +113,8 @@ export function UseItMission({
                 <Card accent={accent} className="mt-4">
                   <p className="text-base leading-relaxed text-balance">{concept.missionChallenge.scenario}</p>
                   <p className={`mt-2 text-sm font-semibold ${colors.text}`}>{concept.missionChallenge.task}</p>
-                  <div className="mt-4 space-y-2">
+                  <div className="relative mt-4 space-y-2">
+                    <CorrectBurst burstKey={burstKey} />
                     {concept.missionChallenge.options.map((opt, i) => {
                       const isResolved = chosenOption !== null;
                       const isChosen = i === chosenOption;
@@ -148,8 +152,8 @@ export function UseItMission({
                         }`}
                       >
                         {concept.missionChallenge.options[chosenOption].correct
-                          ? "🕵️ Case closed — correct diagnosis."
-                          : "🔍 Not quite — here's the real culprit."}
+                          ? "🕵️ Case closed — Sherlock, is that you?"
+                          : "🔍 Not quite — the real culprit was hiding in plain sight."}
                       </p>
                       <p className="mt-1 text-sm text-muted">
                         {concept.missionChallenge.options[chosenOption].explanation}

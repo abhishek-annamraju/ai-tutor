@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button";
+import { CorrectBurst } from "@/components/ui/CorrectBurst";
 import { VisualizationFor } from "@/components/visualizations";
 import { useCelebration } from "@/lib/celebration";
 import { ACCENT_CLASSES, type CardAccentKey } from "@/lib/theme";
@@ -22,6 +23,7 @@ export function ConceptExperience({ concept, accent }: { concept: ConceptMeta; a
   const [phase, setPhase] = useState<Phase>("hook");
   const [selected, setSelected] = useState<number | null>(null);
   const [skipped, setSkipped] = useState(false);
+  const [burstKey, setBurstKey] = useState(0);
   const celebrate = useCelebration((s) => s.trigger);
   const colors = ACCENT_CLASSES[accent];
   const [oneSentence, intuition, , technical, whereShowsUp] = concept.learnLayers;
@@ -31,6 +33,7 @@ export function ConceptExperience({ concept, accent }: { concept: ConceptMeta; a
   function choose(i: number) {
     if (revealed) return;
     setSelected(i);
+    if (i === concept.predict.correctIndex) setBurstKey((k) => k + 1);
   }
 
   function go(next: Phase) {
@@ -113,7 +116,8 @@ export function ConceptExperience({ concept, accent }: { concept: ConceptMeta; a
               {concept.predict.question}
             </h3>
 
-            <div className="mt-5 flex flex-col gap-2">
+            <div className="relative mt-5 flex flex-col gap-2">
+              <CorrectBurst burstKey={burstKey} />
               {concept.predict.options.map((opt, i) => {
                 const isCorrectOpt = i === concept.predict.correctIndex;
                 const isChosen = i === selected;
@@ -155,8 +159,8 @@ export function ConceptExperience({ concept, accent }: { concept: ConceptMeta; a
                   {selected === null
                     ? "Here's what actually happens:"
                     : correct
-                      ? "🎯 Called it! Your prediction was right."
-                      : "😅 Plot twist — here's what actually happens."}
+                      ? "🎯 Nailed it — you and this concept are basically friends now."
+                      : "😅 Plot twist — even calculators had to learn this one the hard way."}
                 </p>
                 <p className="mt-1 text-base text-muted">{concept.predict.reveal}</p>
               </motion.div>

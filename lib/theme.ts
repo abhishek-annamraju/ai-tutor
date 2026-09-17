@@ -1,5 +1,15 @@
 export type CardAccentKey = "accent" | "accent-2" | "warning" | "danger";
 
+/** Playful chili-scale difficulty badge shown next to a concept's read time. */
+export const DIFFICULTY_META: Record<
+  "mild" | "medium" | "spicy",
+  { label: string; emoji: string; tone: "success" | "warning" | "danger" }
+> = {
+  mild: { label: "Mild", emoji: "🌶️", tone: "success" },
+  medium: { label: "Medium spice", emoji: "🌶️🌶️", tone: "warning" },
+  spicy: { label: "Brain-melter", emoji: "🌶️🌶️🌶️", tone: "danger" },
+};
+
 export const ACCENT_CLASSES: Record<
   CardAccentKey,
   { soft: string; text: string; solid: string; border: string }

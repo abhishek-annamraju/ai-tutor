@@ -12,7 +12,7 @@ import { UseItMission } from "@/components/learn/UseItMission";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useCelebration } from "@/lib/celebration";
-import { ACCENT_CLASSES } from "@/lib/theme";
+import { ACCENT_CLASSES, DIFFICULTY_META } from "@/lib/theme";
 import { CLUSTERS, CONCEPT_ORDER, getClusterConcepts, getConcept, type ConceptMeta } from "@/lib/concepts";
 import type { CurriculumRow } from "@/lib/curriculum";
 
@@ -64,9 +64,20 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
       </div>
 
       <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
-        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          <span aria-hidden="true">{concept.emoji}</span> {concept.title}
-        </h1>
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            <span aria-hidden="true">{concept.emoji}</span> {concept.title}
+          </h1>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Pill>
+              <span aria-hidden="true">⏱️</span> {concept.readMinutes} min read
+            </Pill>
+            <Pill tone={DIFFICULTY_META[concept.difficulty].tone}>
+              <span aria-hidden="true">{DIFFICULTY_META[concept.difficulty].emoji}</span>{" "}
+              {DIFFICULTY_META[concept.difficulty].label}
+            </Pill>
+          </div>
+        </div>
         <MasteryRing value={mounted ? overall : 0} />
       </div>
 

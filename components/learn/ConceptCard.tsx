@@ -5,7 +5,7 @@ import { MasteryRing } from "@/components/ui/ProgressBar";
 import { Pill } from "@/components/ui/Card";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
-import { ACCENT_CLASSES } from "@/lib/theme";
+import { ACCENT_CLASSES, DIFFICULTY_META } from "@/lib/theme";
 import { CLUSTERS, type ConceptMeta } from "@/lib/concepts";
 
 export function ConceptCard({ concept, index }: { concept: ConceptMeta; index: number }) {
@@ -28,7 +28,10 @@ export function ConceptCard({ concept, index }: { concept: ConceptMeta; index: n
         </p>
         <div className="mt-1 flex flex-wrap gap-1.5">
           {concept.isFlagship && <Pill tone="accent">Flagship</Pill>}
-          <Pill>{concept.prereqs.length ? `needs ${concept.prereqs.length} prereq` : "no prereqs"}</Pill>
+          <Pill>⏱️ {concept.readMinutes} min</Pill>
+          <Pill tone={DIFFICULTY_META[concept.difficulty].tone}>
+            {DIFFICULTY_META[concept.difficulty].emoji} {DIFFICULTY_META[concept.difficulty].label}
+          </Pill>
         </div>
       </div>
       <MasteryRing value={mounted ? overall : 0} size={44} />

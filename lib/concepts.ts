@@ -46,6 +46,10 @@ export type ConceptMeta = {
   csvId: number;
   prereqs: ConceptSlug[];
   isFlagship: boolean;
+  /** Rough time to get through the whole experience — shown as a badge so learners can size up the topic before diving in. */
+  readMinutes: number;
+  /** Playful difficulty signal shown next to readMinutes — mild/medium/spicy, mapped to a chili-pepper badge. */
+  difficulty: "mild" | "medium" | "spicy";
   context: { hook: string; question: string };
   learnLayers: LearnLayer[];
   visualizeIntro: string;
@@ -95,6 +99,8 @@ export const CONCEPTS: ConceptMeta[] = [
     emoji: "🧭",
     cluster: "foundations-math",
     csvId: 1,
+    readMinutes: 4,
+    difficulty: "mild",
     prereqs: [],
     isFlagship: true,
     context: {
@@ -189,6 +195,8 @@ export const CONCEPTS: ConceptMeta[] = [
     emoji: "🔳",
     cluster: "foundations-math",
     csvId: 3,
+    readMinutes: 5,
+    difficulty: "medium",
     prereqs: ["vectors"],
     isFlagship: false,
     context: {
@@ -265,6 +273,8 @@ export const CONCEPTS: ConceptMeta[] = [
     emoji: "📐",
     cluster: "foundations-math",
     csvId: 2,
+    readMinutes: 4,
+    difficulty: "mild",
     prereqs: ["vectors"],
     isFlagship: false,
     context: {
@@ -336,6 +346,8 @@ export const CONCEPTS: ConceptMeta[] = [
     emoji: "📈",
     cluster: "foundations-math",
     csvId: 37,
+    readMinutes: 6,
+    difficulty: "medium",
     prereqs: [],
     isFlagship: false,
     context: {
@@ -412,6 +424,8 @@ export const CONCEPTS: ConceptMeta[] = [
     emoji: "🎲",
     cluster: "foundations-math",
     csvId: 16,
+    readMinutes: 6,
+    difficulty: "medium",
     prereqs: [],
     isFlagship: false,
     context: {
@@ -488,6 +502,8 @@ export const CONCEPTS: ConceptMeta[] = [
     emoji: "📉",
     cluster: "optimization-classical-ml",
     csvId: 170,
+    readMinutes: 5,
+    difficulty: "medium",
     prereqs: ["derivatives"],
     isFlagship: false,
     context: {
@@ -559,6 +575,8 @@ export const CONCEPTS: ConceptMeta[] = [
     emoji: "🎿",
     cluster: "optimization-classical-ml",
     csvId: 46,
+    readMinutes: 7,
+    difficulty: "medium",
     prereqs: ["derivatives", "loss-functions"],
     isFlagship: true,
     context: {
@@ -635,6 +653,8 @@ export const CONCEPTS: ConceptMeta[] = [
     emoji: "📊",
     cluster: "optimization-classical-ml",
     csvId: 96,
+    readMinutes: 6,
+    difficulty: "medium",
     prereqs: ["gradient-descent"],
     isFlagship: true,
     context: {
@@ -711,6 +731,8 @@ export const CONCEPTS: ConceptMeta[] = [
     emoji: "🏷️",
     cluster: "optimization-classical-ml",
     csvId: 101,
+    readMinutes: 6,
+    difficulty: "medium",
     prereqs: ["linear-regression", "probability-distributions"],
     isFlagship: false,
     context: {
@@ -787,6 +809,8 @@ export const CONCEPTS: ConceptMeta[] = [
     emoji: "🪤",
     cluster: "optimization-classical-ml",
     csvId: 86,
+    readMinutes: 5,
+    difficulty: "mild",
     prereqs: ["classification"],
     isFlagship: false,
     context: {
@@ -863,6 +887,8 @@ export const CONCEPTS: ConceptMeta[] = [
     emoji: "🧠",
     cluster: "neural-networks",
     csvId: 161,
+    readMinutes: 8,
+    difficulty: "spicy",
     prereqs: ["classification", "gradient-descent"],
     isFlagship: false,
     context: {
@@ -939,6 +965,8 @@ export const CONCEPTS: ConceptMeta[] = [
     emoji: "⏪",
     cluster: "neural-networks",
     csvId: 166,
+    readMinutes: 9,
+    difficulty: "spicy",
     prereqs: ["neural-networks", "derivatives"],
     isFlagship: false,
     context: {
