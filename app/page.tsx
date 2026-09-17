@@ -109,9 +109,12 @@ export default function HomePage() {
               {lastConcept ? `Next up · ${nextUpCluster.label}` : `Start here · ${nextUpCluster.label}`}
             </Pill>
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              {nextUp.context.hook}
+              Understand AI &amp; Machine Learning from first principles.
             </h1>
-            <p className="mt-4 text-lg text-white/85 text-balance">{nextUp.context.question}</p>
+            <p className="mt-4 text-lg text-white/85 text-balance">
+              12 core concepts — vectors to backpropagation — each taught with a real interactive visualization, not
+              just words.
+            </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <Link href={`/learn/${nextUp.slug}`}>
                 <Button variant="light">
@@ -123,59 +126,46 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+        </div>
 
-          <div className="flex shrink-0 items-center gap-4 rounded-2xl bg-white/15 px-8 py-6 backdrop-blur">
-            <MasteryRing value={overallMastery} size={72} />
-            <p className="text-sm text-white/85">
-              overall
-              <br />
-              mastery
+        {/* Your stats — all in the header card, so progress lives with the primary CTA instead of a separate section */}
+        <div className="relative mt-8 grid grid-cols-2 gap-3 border-t border-white/20 pt-6 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 px-3 py-4 text-center">
+            <MasteryRing value={overallMastery} size={48} />
+            <p className="text-xs text-white/80">overall mastery</p>
+          </div>
+          <div className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 px-3 py-4 text-center">
+            <MasteryRing value={learningMastery} size={48} />
+            <p className="text-xs text-white/80">learning mastery</p>
+          </div>
+          <div className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 px-3 py-4 text-center">
+            <MasteryRing value={interviewReady} size={48} />
+            <p className="text-xs text-white/80">interview ready</p>
+          </div>
+          <div className="flex flex-col items-center justify-center gap-1 rounded-xl bg-white/10 px-3 py-4 text-center">
+            <p className="text-xl font-semibold">
+              {masteredCount}
+              <span className="text-sm text-white/70">/{CONCEPT_ORDER.length}</span>
             </p>
+            <p className="text-xs text-white/80">concepts mastered</p>
+          </div>
+          <div className="flex flex-col items-center justify-center gap-1 rounded-xl bg-white/10 px-3 py-4 text-center">
+            <p className="text-xl font-semibold">
+              ~{minutesRemaining}
+              <span className="text-sm text-white/70"> min</span>
+            </p>
+            <p className="text-xs text-white/80">left to finish</p>
+          </div>
+          <div className="flex flex-col items-center justify-center gap-1 rounded-xl bg-white/10 px-3 py-4 text-center">
+            {weeklyPace > 0 ? (
+              <p className="text-xl font-semibold">{weeklyPace}</p>
+            ) : (
+              <p className="text-xs font-medium">Just getting started</p>
+            )}
+            <p className="text-xs text-white/80">mastered this week</p>
           </div>
         </div>
       </motion.div>
-
-      {/* Your stats — supporting detail, kept out of the hero so it stays focused on one CTA */}
-      <motion.section
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.08 }}
-        className="mt-10"
-      >
-        <h2 className="mb-4 text-lg font-semibold">Your stats</h2>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          <Card className="flex flex-col items-center gap-2 py-5 text-center">
-            <MasteryRing value={learningMastery} size={56} />
-            <p className="text-xs text-muted">learning mastery</p>
-          </Card>
-          <Card className="flex flex-col items-center gap-2 py-5 text-center">
-            <MasteryRing value={interviewReady} size={56} />
-            <p className="text-xs text-muted">interview ready</p>
-          </Card>
-          <Card className="flex flex-col items-center justify-center gap-1 py-5 text-center">
-            <p className="text-2xl font-semibold">
-              {masteredCount}
-              <span className="text-base text-muted">/{CONCEPT_ORDER.length}</span>
-            </p>
-            <p className="text-xs text-muted">concepts mastered</p>
-          </Card>
-          <Card className="flex flex-col items-center justify-center gap-1 py-5 text-center">
-            <p className="text-2xl font-semibold">
-              ~{minutesRemaining}
-              <span className="text-base text-muted"> min</span>
-            </p>
-            <p className="text-xs text-muted">left to finish</p>
-          </Card>
-          <Card className="flex flex-col items-center justify-center gap-1 py-5 text-center">
-            {weeklyPace > 0 ? (
-              <p className="text-2xl font-semibold">{weeklyPace}</p>
-            ) : (
-              <p className="text-sm font-medium text-muted">Just getting started</p>
-            )}
-            <p className="text-xs text-muted">mastered this week</p>
-          </Card>
-        </div>
-      </motion.section>
 
       {/* Your path */}
       <motion.section
