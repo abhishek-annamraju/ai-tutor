@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -17,6 +18,7 @@ import { CLUSTERS, CONCEPT_ORDER, getClusterConcepts, getConcept, type ConceptMe
 import type { CurriculumRow } from "@/lib/curriculum";
 
 export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: CurriculumRow }) {
+  const router = useRouter();
   const visit = useMasteryStore((s) => s.visit);
   const bump = useMasteryStore((s) => s.bump);
   const overall = useMasteryStore((s) => s.concepts[concept.slug]?.overall ?? 0);
@@ -26,6 +28,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
   function markUnderstood() {
     bump(concept.slug, { understanding: 70, visualIntuition: 60, application: 45 });
     celebrate(`${concept.emoji} ${concept.shortLabel} — officially yours now.`, "concept");
+    router.push(next ? `/learn/${next.slug}` : `/checkpoint/${concept.cluster}`);
   }
 
   function handleMissionComplete(correct: boolean) {
@@ -63,20 +66,21 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
         <span>{clusterLabel}</span>
       </div>
 
-      <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            <span aria-hidden="true">{concept.emoji}</span> {concept.title}
-          </h1>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Pill>
-              <span aria-hidden="true">⏱️</span> {concept.readMinutes} min read
-            </Pill>
-            <Pill tone={DIFFICULTY_META[concept.difficulty].tone}>
-              <span aria-hidden="true">{DIFFICULTY_META[concept.difficulty].emoji}</span>{" "}
-              {DIFFICULTY_META[concept.difficulty].label}
-            </Pill>
-          </div>
+      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        <span aria-hidden="true">{concept.emoji}</span> {concept.title}
+      </h1>
+
+      {/* Stays pinned below the nav while the page scrolls, so the topic's size/difficulty and
+          mastery stay legible even once the hero title has scrolled out of view. */}
+      <div className="sticky top-20 z-30 mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-border bg-background/95 py-3 backdrop-blur">
+        <div className="flex flex-wrap items-center gap-2">
+          <Pill>
+            <span aria-hidden="true">⏱️</span> {concept.readMinutes} min read
+          </Pill>
+          <Pill tone={DIFFICULTY_META[concept.difficulty].tone}>
+            <span aria-hidden="true">{DIFFICULTY_META[concept.difficulty].emoji}</span>{" "}
+            {DIFFICULTY_META[concept.difficulty].label}
+          </Pill>
         </div>
         <MasteryRing value={mounted ? overall : 0} />
       </div>
