@@ -7,7 +7,7 @@ import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { MasteryRing } from "@/components/ui/ProgressBar";
 import { ChatPanel } from "@/components/ui/ChatPanel";
-import { UnderstandStepper } from "@/components/learn/UnderstandStepper";
+import { ConceptExperience } from "@/components/learn/ConceptExperience";
 import { UseItMission } from "@/components/learn/UseItMission";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
@@ -15,12 +15,6 @@ import { useCelebration } from "@/lib/celebration";
 import { ACCENT_CLASSES } from "@/lib/theme";
 import { CLUSTERS, CONCEPT_ORDER, getClusterConcepts, getConcept, type ConceptMeta } from "@/lib/concepts";
 import type { CurriculumRow } from "@/lib/curriculum";
-
-const SECTIONS = [
-  { id: "understand", label: "Understand it" },
-  { id: "ask", label: "Ask the tutor" },
-  { id: "use", label: "Use it" },
-];
 
 export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: CurriculumRow }) {
   const visit = useMasteryStore((s) => s.visit);
@@ -85,7 +79,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
             animate={{ opacity: 1, y: 0 }}
             className="scroll-mt-24"
           >
-            <UnderstandStepper concept={concept} accent={clusterMeta.accent} />
+            <ConceptExperience concept={concept} accent={clusterMeta.accent} />
           </motion.section>
 
           {/* Ask */}
@@ -152,21 +146,6 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
         {/* Sidebar */}
         <aside className="hidden lg:block">
           <div className="sticky top-20 space-y-4">
-            <Card>
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">On this page</p>
-              <nav className="mt-3 space-y-1 text-sm">
-                {SECTIONS.map((s) => (
-                  <a
-                    key={s.id}
-                    href={`#${s.id}`}
-                    className="block rounded-lg px-2 py-1.5 text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
-                  >
-                    {s.label}
-                  </a>
-                ))}
-              </nav>
-            </Card>
-
             <Card accent={clusterMeta.accent}>
               <div className="flex items-center gap-2.5">
                 <span className={`grid size-8 place-items-center rounded-lg text-sm text-white ${colors.solid}`}>

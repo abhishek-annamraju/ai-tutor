@@ -98,9 +98,8 @@ export const CONCEPTS: ConceptMeta[] = [
     prereqs: [],
     isFlagship: true,
     context: {
-      hook:
-        "A word, an image, a user, a sentence — your model can't touch any of them directly. Everything a neural network sees first gets turned into a list of numbers.",
-      question: "What does it actually mean to represent a 'thing' as a list of numbers you can do math on?",
+      hook: "How could a machine describe an apple? 🍎",
+      question: "Not with words — machines only understand numbers. What if you had to describe it using just two?",
     },
     learnLayers: [
       {
@@ -130,16 +129,16 @@ export const CONCEPTS: ConceptMeta[] = [
     visualizeIntro: "Drag the tip of the arrow. This is a vector in 2D — everything below generalizes to hundreds or thousands of dimensions.",
     interactPrompt: "If you double both coordinates, what happens to the arrow's direction? What happens to its length?",
     predict: {
-      question: "If you double both coordinates of a vector, what happens to it?",
+      question: "You just placed a point using two numbers, like (3, 2). If you double both of them, what do you think happens?",
       options: [
-        "Direction changes, length stays the same",
-        "Direction stays the same, length doubles",
-        "Both direction and length double",
+        "It moves to a totally different, unrelated spot",
+        "It stretches further out, same direction",
+        "It shrinks toward the center",
         "Nothing changes",
       ],
       correctIndex: 1,
       reveal:
-        "Scaling a vector by a positive number stretches it without changing which way it points — only the magnitude doubles.",
+        "Scaling both numbers by the same amount stretches the point outward from the origin without changing its direction. That arrow — with both a direction and a length — is exactly what's called a vector.",
     },
     applyScenarios: [
       {
