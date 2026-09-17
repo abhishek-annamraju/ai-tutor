@@ -16,6 +16,9 @@ export type ConceptMastery = MasteryDimensions & {
   lastVisited?: number;
 };
 
+/** A concept counts as "mastered" once overall crosses this — shared by Home's next-up picker, the journey path, and the stats below. */
+export const MASTERY_THRESHOLD = 60;
+
 const EMPTY: MasteryDimensions = {
   understanding: 0,
   visualIntuition: 0,
@@ -44,6 +47,8 @@ function computeOverall(d: MasteryDimensions): number {
 type MasteryState = {
   concepts: Record<string, ConceptMastery>;
   lastConceptSlug?: string;
+  /** slug -> epoch ms the FIRST time a concept crossed MASTERY_THRESHOLD. Write-once, never overwritten or backfilled — a real log, not a fabricated one, so it only starts counting from today. */
+  completions: Partial<Record<string, number>>;
   /** Raises a dimension toward a new floor — mastery only ever ratchets up from interaction, checkpoint/interview scores overwrite. */
   bump: (slug: string, patch: Partial<MasteryDimensions>) => void;
   visit: (slug: string) => void;
@@ -54,6 +59,7 @@ export const useMasteryStore = create<MasteryState>()(
   persist(
     (set, get) => ({
       concepts: {},
+      completions: {},
       bump: (slug, patch) =>
         set((state) => {
           const current: ConceptMastery = state.concepts[slug] ?? { ...EMPTY, overall: 0 };
@@ -64,11 +70,14 @@ export const useMasteryStore = create<MasteryState>()(
             checkpoint: patch.checkpoint ?? current.checkpoint,
             interview: patch.interview ?? current.interview,
           };
+          const overall = computeOverall(merged);
+          const justMastered = overall >= MASTERY_THRESHOLD && state.completions[slug] === undefined;
           return {
             concepts: {
               ...state.concepts,
-              [slug]: { ...merged, overall: computeOverall(merged), lastVisited: current.lastVisited },
+              [slug]: { ...merged, overall, lastVisited: current.lastVisited },
             },
+            completions: justMastered ? { ...state.completions, [slug]: Date.now() } : state.completions,
           };
         }),
       visit: (slug) =>

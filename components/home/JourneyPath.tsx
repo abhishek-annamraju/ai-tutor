@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { CONCEPT_ORDER, CLUSTERS, getClusterConcepts, getConcept, type ClusterId, type ConceptSlug } from "@/lib/concepts";
 import { ACCENT_CLASSES } from "@/lib/theme";
-import { useMasteryStore } from "@/lib/mastery";
+import { MASTERY_THRESHOLD, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 
 const VIEW_W = 1000;
@@ -106,7 +106,7 @@ export function JourneyPath({ nextUpSlug }: { nextUpSlug: ConceptSlug }) {
     const cluster = CLUSTERS.find((c) => c.id === concept.cluster)!;
     const colors = ACCENT_CLASSES[cluster.accent];
     const overall = mounted ? concepts[slug]?.overall ?? 0 : 0;
-    const isDone = overall >= 60;
+    const isDone = overall >= MASTERY_THRESHOLD;
     const { x, y } = point;
     const leftPct = (x / VIEW_W) * 100;
     const topPct = (y / VIEW_H) * 100;
