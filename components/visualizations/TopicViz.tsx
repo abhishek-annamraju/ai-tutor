@@ -1,0 +1,30 @@
+"use client";
+
+import DistanceSimilarity from "./DistanceSimilarity";
+import LinAlgTransform from "./LinAlgTransform";
+import ProbBayes from "./ProbBayes";
+import InfoEntropy from "./InfoEntropy";
+import CalcTangent from "./CalcTangent";
+import Optimizer from "./Optimizer";
+
+export type TopicVizKind = "distance" | "linalg" | "probability" | "infotheory" | "calculus" | "optimization";
+
+/** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
+export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
+  switch (kind) {
+    case "distance":
+      return <DistanceSimilarity metric={focus as "euclidean" | "manhattan" | "cosine" | "mahalanobis" | "all"} />;
+    case "linalg":
+      return <LinAlgTransform focus={focus} />;
+    case "probability":
+      return <ProbBayes focus={focus} />;
+    case "infotheory":
+      return <InfoEntropy focus={focus} />;
+    case "calculus":
+      return <CalcTangent focus={focus} />;
+    case "optimization":
+      return <Optimizer focus={focus} />;
+    default:
+      return null;
+  }
+}

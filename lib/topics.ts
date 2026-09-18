@@ -1,9 +1,8 @@
 /**
  * Expansion topics grouped by subdomain — the data behind the "one structure per subdomain, one part
- * per topic" model (see docs/STRUCTURE_SCALING.md). Client-safe (no fs): the five Mathematics
- * subdomains and their ordered topics are fixed, so they're declared here rather than read from the CSV
- * at runtime. Each topic maps to a lesson slug; `hasLesson` marks which are live now (flagship concepts
- * + the subdomains activated so far). Topics without a lesson yet still render as structure parts.
+ * per topic" model (see docs/STRUCTURE_SCALING.md). Client-safe (no fs). Each topic maps to a lesson
+ * slug; flagship concepts use their existing concept slug, everything else uses a kebab slug served by
+ * ExpansionTopicView. The whole "Mathematics for ML & DL" track is activated.
  */
 export type SubTopic = {
   /** curriculum.csv ID */
@@ -23,7 +22,7 @@ export type Subdomain = {
   topics: SubTopic[];
 };
 
-const T = (id: number, title: string, slug: string, hasLesson = false): SubTopic => ({ id, title, slug, hasLesson });
+const T = (id: number, title: string, slug: string): SubTopic => ({ id, title, slug, hasLesson: true });
 
 const TRACK = "Mathematics for ML & DL";
 
@@ -33,9 +32,9 @@ export const SUBDOMAINS: Subdomain[] = [
     slug: "linear-algebra",
     track: TRACK,
     topics: [
-      T(1, "Vector Spaces", "vectors", true),
-      T(2, "Dot Product", "dot-product", true),
-      T(3, "Matrix Multiplication", "matrices", true),
+      T(1, "Vector Spaces", "vectors"),
+      T(2, "Dot Product", "dot-product"),
+      T(3, "Matrix Multiplication", "matrices"),
       T(4, "Matrix Factorization", "matrix-factorization"),
       T(5, "Eigenvectors", "eigenvectors"),
       T(6, "Eigenvalues", "eigenvalues"),
@@ -50,11 +49,11 @@ export const SUBDOMAINS: Subdomain[] = [
     slug: "similarity-distance",
     track: TRACK,
     topics: [
-      T(11, "Distance Metrics", "distance-metrics", true),
-      T(12, "Cosine Similarity", "cosine-similarity", true),
-      T(13, "Euclidean Distance", "euclidean-distance", true),
-      T(14, "Manhattan Distance", "manhattan-distance", true),
-      T(15, "Mahalanobis Distance", "mahalanobis-distance", true),
+      T(11, "Distance Metrics", "distance-metrics"),
+      T(12, "Cosine Similarity", "cosine-similarity"),
+      T(13, "Euclidean Distance", "euclidean-distance"),
+      T(14, "Manhattan Distance", "manhattan-distance"),
+      T(15, "Mahalanobis Distance", "mahalanobis-distance"),
     ],
   },
   {
@@ -62,7 +61,7 @@ export const SUBDOMAINS: Subdomain[] = [
     slug: "probability",
     track: TRACK,
     topics: [
-      T(16, "Probability Distributions", "probability-distributions", true),
+      T(16, "Probability Distributions", "probability-distributions"),
       T(17, "Conditional Probability", "conditional-probability"),
       T(18, "Bayes Theorem", "bayes-theorem"),
       T(19, "Likelihood", "likelihood"),
@@ -97,7 +96,7 @@ export const SUBDOMAINS: Subdomain[] = [
     track: TRACK,
     topics: [
       T(36, "Gradient", "gradient"),
-      T(37, "Partial Derivatives", "derivatives", true),
+      T(37, "Partial Derivatives", "derivatives"),
       T(38, "Chain Rule", "chain-rule"),
       T(39, "Jacobian Matrix", "jacobian-matrix"),
       T(40, "Hessian Matrix", "hessian-matrix"),
@@ -106,6 +105,28 @@ export const SUBDOMAINS: Subdomain[] = [
       T(43, "Multivariable Optimization", "multivariable-optimization"),
       T(44, "Directional Derivatives", "directional-derivatives"),
       T(45, "Gradient Flow", "gradient-flow"),
+    ],
+  },
+  {
+    name: "Optimization",
+    slug: "optimization",
+    track: TRACK,
+    topics: [
+      T(46, "Gradient Descent", "gradient-descent"),
+      T(47, "Stochastic Gradient Descent", "stochastic-gradient-descent"),
+      T(48, "Mini-batch Gradient Descent", "mini-batch-gradient-descent"),
+      T(49, "Momentum", "momentum"),
+      T(50, "Nesterov Momentum", "nesterov-momentum"),
+      T(51, "RMSProp", "rmsprop"),
+      T(52, "Adam", "adam"),
+      T(53, "AdamW", "adamw"),
+      T(54, "Learning Rate Scheduling", "learning-rate-scheduling"),
+      T(55, "Warmup Strategies", "warmup-strategies"),
+      T(56, "Convex Optimization", "convex-optimization"),
+      T(57, "Non-Convex Optimization", "non-convex-optimization"),
+      T(58, "Local Minima", "local-minima"),
+      T(59, "Global Minima", "global-minima"),
+      T(60, "Saddle Points", "saddle-points"),
     ],
   },
 ];

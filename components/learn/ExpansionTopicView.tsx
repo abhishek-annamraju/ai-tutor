@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { ChatPanel } from "@/components/ui/ChatPanel";
-import DistanceSimilarity from "@/components/visualizations/DistanceSimilarity";
+import { TopicViz } from "@/components/visualizations/TopicViz";
 import { masteryBuckets, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useCelebration } from "@/lib/celebration";
@@ -66,8 +66,8 @@ export function ExpansionTopicView({ lesson }: { lesson: TopicLesson }) {
 
           <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
             <h2 className="mb-1 text-lg font-semibold">🔬 See it work</h2>
-            <p className="mb-3 text-sm text-muted">Drag the points and watch every measure recompute — real math, no faked numbers.</p>
-            <DistanceSimilarity metric={lesson.viz === "distance" ? lesson.vizMetric : "all"} />
+            <p className="mb-3 text-sm text-muted">Interact with it — every number is really computed, not faked.</p>
+            <TopicViz kind={lesson.viz} focus={lesson.focus} />
           </motion.section>
 
           <section className="space-y-4">
