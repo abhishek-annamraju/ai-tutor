@@ -6,12 +6,11 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { MasteryRing } from "@/components/ui/ProgressBar";
 import { ChatPanel } from "@/components/ui/ChatPanel";
 import { ConceptExperience } from "@/components/learn/ConceptExperience";
 import { UseItMission } from "@/components/learn/UseItMission";
 import { UseItCode } from "@/components/learn/UseItCode";
-import { useMasteryStore } from "@/lib/mastery";
+import { MASTERY_THRESHOLD, masteryBuckets, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useCelebration } from "@/lib/celebration";
 import { ACCENT_CLASSES, DIFFICULTY_META } from "@/lib/theme";
@@ -22,9 +21,12 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
   const router = useRouter();
   const visit = useMasteryStore((s) => s.visit);
   const bump = useMasteryStore((s) => s.bump);
-  const overall = useMasteryStore((s) => s.concepts[concept.slug]?.overall ?? 0);
+  const mastery = useMasteryStore((s) => s.concepts[concept.slug]);
   const mounted = useHasMounted();
   const celebrate = useCelebration((s) => s.trigger);
+
+  // Three plain buckets so progress reads honestly instead of one blended, "stuck" number.
+  const buckets = masteryBuckets(mounted ? mastery : undefined);
 
   function markUnderstood() {
     bump(concept.slug, { understanding: 70, visualIntuition: 60, application: 45 });
@@ -83,7 +85,11 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
             {DIFFICULTY_META[concept.difficulty].label}
           </Pill>
         </div>
-        <MasteryRing value={mounted ? overall : 0} />
+        <div className="flex items-center gap-3 sm:gap-4">
+          <Bucket label="Learn" value={buckets.learn} tone="accent" />
+          <Bucket label="Challenge" value={buckets.challenge} tone="warning" />
+          <Bucket label="Interview" value={buckets.interview} tone="accent-2" />
+        </div>
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
@@ -106,6 +112,35 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
             </p>
             <UseItMission concept={concept} accent={clusterMeta.accent} onComplete={handleMissionComplete} />
             <UseItCode concept={concept} accent={clusterMeta.accent} />
+          </section>
+
+          {/* What's left to fully master this concept — makes the two off-page steps discoverable,
+              so the Challenge/Interview buckets aren't a mystery the learner can't act on. */}
+          <section className="scroll-mt-24 rounded-2xl border border-border p-5 sm:p-6">
+            <h2 className="text-lg font-semibold">Finish mastering {concept.shortLabel}</h2>
+            <p className="mt-1 text-sm text-muted">
+              You&apos;ve done the lesson (Learn {buckets.learn}%). Two steps remain to bring this system fully online.
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <NextStep
+                href={`/checkpoint/${concept.cluster}`}
+                emoji="🎯"
+                label="Challenge"
+                sub={`${clusterLabel} assessment`}
+                value={buckets.challenge}
+                done={buckets.challenge >= MASTERY_THRESHOLD}
+                tone="warning"
+              />
+              <NextStep
+                href={`/interview/${concept.slug}`}
+                emoji="🎤"
+                label="Interview"
+                sub="Explain it under pressure"
+                value={buckets.interview}
+                done={buckets.interview >= MASTERY_THRESHOLD}
+                tone="accent-2"
+              />
+            </div>
           </section>
 
           {csvRow && (
@@ -134,7 +169,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
                 </Link>
               ) : (
                 <Link href={`/checkpoint/${concept.cluster}`}>
-                  <Button variant="secondary">Final checkpoint →</Button>
+                  <Button variant="secondary">Final challenge →</Button>
                 </Link>
               )}
             </div>
@@ -146,7 +181,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
                 You&apos;ve reached the end of <strong>{clusterLabel}</strong>.
               </p>
               <Link href={`/checkpoint/${concept.cluster}`} className="mt-2 inline-block">
-                <Button>Take the checkpoint →</Button>
+                <Button>Take the challenge →</Button>
               </Link>
             </Card>
           )}
@@ -194,5 +229,62 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
         </aside>
       </div>
     </div>
+  );
+}
+
+/** One of the three mastery buckets: a label, its %, and a thin token-tinted bar. */
+function Bucket({ label, value, tone }: { label: string; value: number; tone: "accent" | "warning" | "accent-2" }) {
+  return (
+    <div className="flex flex-col items-start gap-1">
+      <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-muted">
+        <span>{label}</span>
+        <span className="font-semibold text-foreground">{value}%</span>
+      </div>
+      <div className="h-1.5 w-14 overflow-hidden rounded-full bg-surface-2 sm:w-16">
+        <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${value}%`, background: `var(--${tone})` }} />
+      </div>
+    </div>
+  );
+}
+
+/** A remaining-step card (Challenge / Interview) linking off-page, showing its bucket % and done state. */
+function NextStep({
+  href,
+  emoji,
+  label,
+  sub,
+  value,
+  done,
+  tone,
+}: {
+  href: string;
+  emoji: string;
+  label: string;
+  sub: string;
+  value: number;
+  done: boolean;
+  tone: "warning" | "accent-2";
+}) {
+  return (
+    <Link
+      href={href}
+      className="group flex items-center gap-3 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent/50"
+    >
+      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-surface-2 text-lg" aria-hidden="true">
+        {done ? "✓" : emoji}
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center justify-between gap-2">
+          <p className="font-medium">{label}</p>
+          <span className="text-xs font-semibold" style={{ color: `var(--${tone})` }}>
+            {done ? "done" : value > 0 ? `${value}%` : "start →"}
+          </span>
+        </div>
+        <p className="truncate text-xs text-muted">{sub}</p>
+        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
+          <div className="h-full rounded-full" style={{ width: `${value}%`, background: `var(--${tone})` }} />
+        </div>
+      </div>
+    </Link>
   );
 }

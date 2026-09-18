@@ -35,6 +35,20 @@ const WEIGHTS: Record<keyof MasteryDimensions, number> = {
   interview: 0.15,
 };
 
+/**
+ * The learner-facing mastery breakdown, as three plain 0–100 buckets instead of one blended score:
+ * - learn: the on-page lesson (understand + visualize + apply). Reads 100 once the concept is marked
+ *   understood; otherwise the average of the three hands-on dimensions.
+ * - challenge: the cluster assessment score (stored in the `checkpoint` dimension).
+ * - interview: the interview-round score.
+ */
+export function masteryBuckets(m?: ConceptMastery): { learn: number; challenge: number; interview: number } {
+  if (!m) return { learn: 0, challenge: 0, interview: 0 };
+  const learn =
+    m.understanding >= 70 ? 100 : Math.round((m.understanding + m.visualIntuition + m.application) / 3);
+  return { learn, challenge: m.checkpoint, interview: m.interview };
+}
+
 function computeOverall(d: MasteryDimensions): number {
   return Math.round(
     (Object.keys(WEIGHTS) as (keyof MasteryDimensions)[]).reduce(
