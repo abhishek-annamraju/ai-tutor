@@ -57,6 +57,17 @@ const QUIZ_CONTENT: Record<ConceptSlug, Omit<InterviewMCQQuestion, "id">[]> = {
       correctIndex: 0,
       explanation: "Recommendations are only as good as the vector space itself — if 'similar' items don't land close together, no amount of tuning elsewhere fixes it.",
     },
+    {
+      prompt: "A user's taste vector and a song vector point almost the same way, but the song vector is much longer. Why can they still count as a strong match?",
+      options: [
+        "Longer vectors always rank higher",
+        "Magnitude is all that matters",
+        "Similarity uses direction (angle), not magnitude",
+        "They can't be a match at all",
+      ],
+      correctIndex: 2,
+      explanation: "Cosine similarity compares the angle between vectors, so two that point the same way match strongly even if one is much longer.",
+    },
   ],
   matrices: [
     {
@@ -92,6 +103,17 @@ const QUIZ_CONTENT: Record<ConceptSlug, Omit<InterviewMCQQuestion, "id">[]> = {
       correctIndex: 0,
       explanation: "GPUs are built to accelerate matrix multiplication — oddly-shaped or unbatched matrix ops are a common cause of unexplained slowdowns.",
     },
+    {
+      prompt: "In a transformer, Q = XWq, K = XWk, V = XWv means the same input X is:",
+      options: [
+        "Copied unchanged three times",
+        "Transformed by three different learned matrices",
+        "Multiplied by one shared matrix",
+        "Discarded except for V",
+      ],
+      correctIndex: 1,
+      explanation: "Three separate learned weight matrices produce three different transformations of the same input — the Query, Key, and Value.",
+    },
   ],
   "dot-product": [
     {
@@ -116,6 +138,17 @@ const QUIZ_CONTENT: Record<ConceptSlug, Omit<InterviewMCQQuestion, "id">[]> = {
       ],
       correctIndex: 0,
       explanation: "Dot product / cosine similarity is only as good as what the vectors represent — the fix is better embeddings, not the arithmetic.",
+    },
+    {
+      prompt: "How does cosine similarity differ from a raw dot product?",
+      options: [
+        "It normalizes by vector lengths, isolating direction from magnitude",
+        "It adds the two vectors together first",
+        "It uses only the first coordinate",
+        "It squares the final result",
+      ],
+      correctIndex: 0,
+      explanation: "Cosine similarity divides the dot product by both vectors' lengths, so it measures direction alone regardless of scale.",
     },
   ],
   derivatives: [
@@ -146,6 +179,17 @@ const QUIZ_CONTENT: Record<ConceptSlug, Omit<InterviewMCQQuestion, "id">[]> = {
       ],
       correctIndex: 0,
       explanation: "The derivative gives the right direction; the learning rate decides how far to step. If steps are just too tiny, scaling them up is the direct lever.",
+    },
+    {
+      prompt: "A partial derivative measures how the output changes with respect to:",
+      options: [
+        "All inputs at once",
+        "The output only",
+        "Time, always",
+        "One input while the others are held fixed",
+      ],
+      correctIndex: 3,
+      explanation: "Stacking every partial derivative into a vector gives the gradient — the direction of steepest increase.",
     },
   ],
   "probability-distributions": [
@@ -182,6 +226,17 @@ const QUIZ_CONTENT: Record<ConceptSlug, Omit<InterviewMCQQuestion, "id">[]> = {
       correctIndex: 0,
       explanation: "A near-50/50 split even on obvious images means the distribution isn't concentrating — a well-trained model should output something like 97% on an unambiguous case.",
     },
+    {
+      prompt: "An LLM's 'temperature' setting changes its output by:",
+      options: [
+        "Editing the model's trained weights",
+        "Reshaping the probability distribution it samples the next token from",
+        "Adding more transformer layers",
+        "Setting the optimizer's learning rate",
+      ],
+      correctIndex: 1,
+      explanation: "Higher temperature flattens the distribution (more random); lower temperature sharpens it (more deterministic).",
+    },
   ],
   "loss-functions": [
     {
@@ -207,6 +262,17 @@ const QUIZ_CONTENT: Record<ConceptSlug, Omit<InterviewMCQQuestion, "id">[]> = {
       correctIndex: 0,
       explanation: "When one outcome is rare, an unweighted loss can look small while barely penalizing missed cases — the objective itself needs to change.",
     },
+    {
+      prompt: "Which loss is the standard default for a multi-class classification model?",
+      options: [
+        "Mean squared error",
+        "Mean absolute error",
+        "Cross-entropy",
+        "Hinge distance",
+      ],
+      correctIndex: 2,
+      explanation: "Cross-entropy pairs naturally with a softmax output; MSE and MAE are the go-to losses for regression instead.",
+    },
   ],
   "gradient-descent": [
     {
@@ -231,6 +297,17 @@ const QUIZ_CONTENT: Record<ConceptSlug, Omit<InterviewMCQQuestion, "id">[]> = {
       options: ["The learning rate", "Add more layers", "Collect more training data", "Switch the loss function"],
       correctIndex: 0,
       explanation: "A flat loss is the classic symptom of a learning rate that's far too small — it's the fastest thing to rule out before a redesign.",
+    },
+    {
+      prompt: "Optimizers like Adam and RMSProp are best described as:",
+      options: [
+        "Variations on gradient descent",
+        "Replacements that use no gradients at all",
+        "Loss functions",
+        "Model architectures",
+      ],
+      correctIndex: 0,
+      explanation: "They're all refinements of the same 'step downhill along the gradient' idea, adding adaptive step sizes and momentum.",
     },
   ],
   "linear-regression": [
@@ -267,6 +344,17 @@ const QUIZ_CONTENT: Record<ConceptSlug, Omit<InterviewMCQQuestion, "id">[]> = {
       correctIndex: 0,
       explanation: "With linear regression you can point at the coefficients directly — that interpretability often outweighs a 2-point accuracy gain when a human must justify the decision.",
     },
+    {
+      prompt: "For linear regression, the closed-form normal equation and gradient descent will:",
+      options: [
+        "Give different best-fit lines",
+        "Only work with a single feature",
+        "Never converge",
+        "Reach the same optimal fit",
+      ],
+      correctIndex: 3,
+      explanation: "Both minimize the same squared error, so they land on the same best-fit parameters — gradient descent just gets there iteratively.",
+    },
   ],
   classification: [
     {
@@ -291,6 +379,17 @@ const QUIZ_CONTENT: Record<ConceptSlug, Omit<InterviewMCQQuestion, "id">[]> = {
       ],
       correctIndex: 0,
       explanation: "When one class is rare, accuracy is trivially high for a model that just ignores it — recall or precision on the fraud class would expose the problem.",
+    },
+    {
+      prompt: "Logistic regression turns a linear combination of inputs into a probability using:",
+      options: [
+        "A ReLU",
+        "A sigmoid function",
+        "A matrix inverse",
+        "A raw dot product",
+      ],
+      correctIndex: 1,
+      explanation: "The sigmoid squashes any real number into (0, 1) so the output can be read as a probability.",
     },
   ],
   overfitting: [
@@ -327,6 +426,17 @@ const QUIZ_CONTENT: Record<ConceptSlug, Omit<InterviewMCQQuestion, "id">[]> = {
       correctIndex: 0,
       explanation: "That 33-point gap is overfitting — regularization, dropout, or more data all directly target it.",
     },
+    {
+      prompt: "Why do Kaggle competitions keep separate public and private leaderboard splits?",
+      options: [
+        "To score submissions faster",
+        "To shrink the dataset",
+        "To catch models that overfit the public split instead of generalizing",
+        "To hide the labels permanently",
+      ],
+      correctIndex: 2,
+      explanation: "A model tuned to the public split can still fail on the unseen private split — the gap between them reveals overfitting.",
+    },
   ],
   "neural-networks": [
     {
@@ -362,6 +472,17 @@ const QUIZ_CONTENT: Record<ConceptSlug, Omit<InterviewMCQQuestion, "id">[]> = {
       correctIndex: 0,
       explanation: "Without nonlinearity between them, all 5 stacked layers combined can't do more than a single line.",
     },
+    {
+      prompt: "The nonlinear activation between layers (ReLU, sigmoid, tanh) exists to:",
+      options: [
+        "Let stacked layers represent non-linear functions",
+        "Speed up matrix multiplication",
+        "Cut the parameter count",
+        "Normalize the inputs",
+      ],
+      correctIndex: 0,
+      explanation: "Without it, stacked linear layers collapse into a single linear map — the nonlinearity is what makes depth powerful.",
+    },
   ],
   backpropagation: [
     {
@@ -386,6 +507,17 @@ const QUIZ_CONTENT: Record<ConceptSlug, Omit<InterviewMCQQuestion, "id">[]> = {
       ],
       correctIndex: 0,
       explanation: "Backprop multiplies gradients together on the way back through 50 layers — if those factors are consistently smaller than 1, the product shrinks toward zero long before reaching layer one.",
+    },
+    {
+      prompt: "Residual (skip) connections help very deep networks mainly by:",
+      options: [
+        "Removing the need for a loss function",
+        "Giving gradients a shorter path backward, easing vanishing gradients",
+        "Adding parameters so the model can memorize more",
+        "Replacing backpropagation entirely",
+      ],
+      correctIndex: 1,
+      explanation: "A skip connection lets gradient flow directly across layers, so early layers still receive a usable signal.",
     },
   ],
 };
