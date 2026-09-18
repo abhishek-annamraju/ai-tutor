@@ -3,11 +3,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button";
-import type { ConceptSlug } from "@/lib/concepts";
 
 type Message = { role: "user" | "assistant"; content: string };
 
-export function ChatPanel({ conceptSlug, suggestedQuestion }: { conceptSlug: ConceptSlug; suggestedQuestion?: string }) {
+export function ChatPanel({ conceptSlug, suggestedQuestion }: { conceptSlug: string; suggestedQuestion?: string }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);

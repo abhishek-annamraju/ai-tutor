@@ -8,6 +8,8 @@ import { MASTERY_THRESHOLD, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useActivePlanet } from "@/lib/planet-store";
 import { PlanetBackdrop } from "@/components/ui/PlanetBackdrop";
+import { STRUCTURE_TRACKS } from "@/lib/topics";
+import { SubdomainStructures } from "@/components/world/SubdomainStructures";
 
 /** Deterministic constellation position for a district node (loose 6-column grid + jitter). */
 function nodePos(i: number): { left: number; top: number } {
@@ -192,16 +194,20 @@ export function NivaraWorldMap({ districts }: { districts: District[] }) {
                 </p>
               </div>
             </div>
-            <div className="grid max-h-[520px] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3 lg:grid-cols-4">
-              {selected.topics.map((t) => {
-                let state: "done" | "building" | "ready" | "reference" = "reference";
-                if (t.slug) {
-                  const overall = mounted ? concepts[t.slug]?.overall ?? 0 : 0;
-                  state = overall >= MASTERY_THRESHOLD ? "done" : overall > 0 ? "building" : "ready";
-                }
-                return <TopicTile key={t.id} topic={t} state={state} />;
-              })}
-            </div>
+            {STRUCTURE_TRACKS.has(selected.name) ? (
+              <SubdomainStructures track={selected.name} />
+            ) : (
+              <div className="grid max-h-[520px] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3 lg:grid-cols-4">
+                {selected.topics.map((t) => {
+                  let state: "done" | "building" | "ready" | "reference" = "reference";
+                  if (t.slug) {
+                    const overall = mounted ? concepts[t.slug]?.overall ?? 0 : 0;
+                    state = overall >= MASTERY_THRESHOLD ? "done" : overall > 0 ? "building" : "ready";
+                  }
+                  return <TopicTile key={t.id} topic={t} state={state} />;
+                })}
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
