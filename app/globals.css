@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f6fb;
-  --surface: #ffffff;
-  --surface-2: #eef0f9;
-  --border: #e2e5f2;
-  --foreground: #191c2c;
-  --muted: #62667e;
-  --accent: #4f46e5;
-  --accent-soft: #eeecfd;
-  --accent-2: #0d9488;
-  --accent-2-soft: #e3f7f4;
-  --success: #16a34a;
-  --success-soft: #eafaf0;
-  --warning: #d97706;
-  --warning-soft: #fef4e6;
-  --danger: #dc2626;
-  --danger-soft: #fdeeee;
-  --card-shadow: 0 1px 2px rgba(25, 28, 44, 0.04), 0 8px 24px -12px rgba(25, 28, 44, 0.08);
+  /* Nivara — an icy world. Predominantly navy + pale blue; accents are rare and mean something. */
+  --background: #071522;
+  --surface: #0f2637;
+  --surface-2: #0b1f2e;
+  --border: #21445a;
+  --foreground: #eaf4f7;
+  --muted: #9db6c4;
+  --accent: #82c8d8; /* glacier blue — general UI accent (light, for dark bg) */
+  --accent-soft: rgba(130, 200, 216, 0.15);
+  --accent-2: #5de0e6; /* soft cyan — active technology */
+  --accent-2-soft: rgba(93, 224, 230, 0.14);
+  --success: #78bfa3; /* life green */
+  --success-soft: rgba(120, 191, 163, 0.15);
+  --warning: #f3b562; /* amber energy */
+  --warning-soft: rgba(243, 181, 98, 0.15);
+  --danger: #e87575; /* restrained coral */
+  --danger-soft: rgba(232, 117, 117, 0.15);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px -14px rgba(0, 0, 0, 0.6);
 }
 
 @theme inline {
@@ -43,18 +44,42 @@
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
+  background:
+    radial-gradient(1100px 520px at 82% -12%, rgba(93, 224, 230, 0.1), transparent 60%),
+    radial-gradient(900px 520px at 12% 112%, rgba(61, 145, 168, 0.12), transparent 60%),
+    linear-gradient(180deg, #071522 0%, #0a1f30 55%, #0b2436 100%);
+  background-attachment: fixed;
 }
 
 body {
-  background: var(--background);
+  background: transparent;
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
+/* faint fixed starfield so the whole app reads as deep space, not flat panels */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, rgba(234, 244, 247, 0.7), transparent),
+    radial-gradient(1.2px 1.2px at 34% 8%, rgba(234, 244, 247, 0.5), transparent),
+    radial-gradient(1.6px 1.6px at 58% 22%, rgba(234, 244, 247, 0.65), transparent),
+    radial-gradient(1.2px 1.2px at 78% 12%, rgba(234, 244, 247, 0.5), transparent),
+    radial-gradient(1.3px 1.3px at 90% 28%, rgba(234, 244, 247, 0.6), transparent),
+    radial-gradient(1.1px 1.1px at 22% 40%, rgba(234, 244, 247, 0.4), transparent),
+    radial-gradient(1.2px 1.2px at 68% 44%, rgba(234, 244, 247, 0.4), transparent);
+  background-repeat: no-repeat;
+  opacity: 0.5;
+}
+
 ::selection {
   background: var(--accent);
-  color: white;
+  color: #062430;
 }
 
 .card-shadow {
@@ -86,7 +111,7 @@ body {
   100% { background-position: 0% 50%; }
 }
 .hero-gradient {
-  background: linear-gradient(120deg, var(--accent), #7c3aed 45%, var(--accent-2) 100%);
+  background: linear-gradient(150deg, #071522 0%, #0e3348 46%, #285b70 78%, #3d91a8 100%);
   background-size: 200% 200%;
   animation: gradient-shift 14s ease infinite;
 }

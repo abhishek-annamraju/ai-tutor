@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { MasteryRing } from "@/components/ui/ProgressBar";
-import { MarsColony } from "@/components/home/MarsColony";
+import { NivaraColony } from "@/components/home/NivaraColony";
 import { MASTERY_THRESHOLD, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { CLUSTERS, CONCEPT_ORDER, getConcept } from "@/lib/concepts";
@@ -90,7 +90,7 @@ export default function HomePage() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         className="relative overflow-hidden rounded-3xl p-8 text-white sm:p-12"
-        style={{ background: "linear-gradient(160deg, #1a1030 0%, #3d2446 42%, #8a4a4a 76%, #c9764f 100%)" }}
+        style={{ background: "linear-gradient(150deg, #071522 0%, #0e3348 46%, #285b70 78%, #3d91a8 100%)" }}
       >
         <motion.div
           className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-white/10 blur-3xl"
@@ -110,11 +110,11 @@ export default function HomePage() {
               {lastConcept ? `Next build · ${nextUpCluster.label}` : `Touchdown · ${nextUpCluster.label}`}
             </Pill>
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              You&apos;ve crash-landed on Mars.
+              You&apos;ve crash-landed on Nivara.
             </h1>
             <p className="mt-4 text-lg text-white/85 text-balance">
-              The only way home is a working colony — and every system it needs runs on AI &amp; Machine Learning.
-              Master 12 concepts, raise 12 structures, and build your way back to orbit.
+              A frozen, lifeless world — and the only way home is a working colony, every system of it running on AI &amp;
+              Machine Learning. Master 12 concepts, raise 12 structures, and bring Nivara to life.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <Link href={`/learn/${nextUp.slug}`}>
@@ -181,7 +181,7 @@ export default function HomePage() {
             View all concepts →
           </Link>
         </div>
-        <MarsColony nextUpSlug={nextUpSlug} />
+        <NivaraColony nextUpSlug={nextUpSlug} />
         <p className="mt-3 text-sm text-muted">
           Each structure is one concept. It rises from bare plot to fully operational as you master it — hover a marker to
           see what it is, click to build it.

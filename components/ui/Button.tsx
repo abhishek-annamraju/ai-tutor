@@ -9,10 +9,10 @@ export function Button({
   variant?: "primary" | "secondary" | "ghost" | "light";
 }) {
   const variants: Record<string, string> = {
-    primary: "bg-accent text-white hover:bg-accent/90",
+    primary: "bg-accent text-[#062430] hover:bg-accent/90",
     secondary: "bg-surface-2 text-foreground hover:bg-surface-2/70",
     ghost: "text-muted hover:text-foreground hover:bg-surface",
-    light: "bg-white text-accent hover:bg-white/90",
+    light: "bg-white text-[#0b2033] hover:bg-white/90",
   };
   return (
     <motion.button

@@ -34,7 +34,7 @@ export function ChatPanel({ conceptSlug, suggestedQuestion }: { conceptSlug: Con
       setError(
         e instanceof Error
           ? e.message
-          : "Couldn't reach the tutor. Make sure ANTHROPIC_API_KEY is configured."
+          : "Couldn't reach Veda. Make sure ANTHROPIC_API_KEY is configured."
       );
     } finally {
       setLoading(false);
@@ -61,7 +61,7 @@ export function ChatPanel({ conceptSlug, suggestedQuestion }: { conceptSlug: Con
               animate={{ opacity: 1, y: 0 }}
               className={
                 m.role === "user"
-                  ? "ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-accent px-4 py-2 text-sm text-white"
+                  ? "ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-accent px-4 py-2 text-sm text-[#062430]"
                   : "mr-auto max-w-[85%] rounded-2xl rounded-bl-sm bg-surface-2 px-4 py-2 text-sm"
               }
             >
@@ -95,7 +95,7 @@ export function ChatPanel({ conceptSlug, suggestedQuestion }: { conceptSlug: Con
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask the tutor about this concept…"
+          placeholder="Ask Veda about this concept…"
           className="flex-1 rounded-full border border-border bg-background px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-accent"
         />
         <Button type="submit" disabled={loading || !input.trim()}>

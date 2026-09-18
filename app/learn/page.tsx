@@ -14,7 +14,7 @@ export default function LearnIndexPage() {
       </h1>
       <p className="mt-3 max-w-2xl text-muted">
         Each one runs the same loop: why it matters, the intuition, an interactive visualization you control, a
-        tutor you can question, and real-world application. Work through them in order — later concepts lean on
+        Veda, a tutor you can question, and real-world application. Work through them in order — later concepts lean on
         earlier ones.
       </p>
 
