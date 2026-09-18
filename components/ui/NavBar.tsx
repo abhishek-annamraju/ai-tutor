@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { clsx } from "clsx";
+import { PlanetToggle } from "@/components/ui/PlanetToggle";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -26,26 +27,29 @@ export default function NavBar() {
           <span className="font-semibold tracking-tight">Learning Lab</span>
         </Link>
 
-        <nav className="flex items-center gap-1 overflow-x-auto text-sm">
-          {LINKS.map((link) => {
-            const active =
-              link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={clsx(
-                  "shrink-0 rounded-full px-3 py-1.5 transition-colors",
-                  active
-                    ? "bg-surface-2 text-foreground"
-                    : "text-muted hover:text-foreground hover:bg-surface"
-                )}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="flex min-w-0 items-center gap-2">
+          <nav className="flex items-center gap-1 overflow-x-auto text-sm">
+            {LINKS.map((link) => {
+              const active =
+                link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={clsx(
+                    "shrink-0 rounded-full px-3 py-1.5 transition-colors",
+                    active
+                      ? "bg-surface-2 text-foreground"
+                      : "text-muted hover:text-foreground hover:bg-surface"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+          <PlanetToggle />
+        </div>
       </div>
     </header>
   );

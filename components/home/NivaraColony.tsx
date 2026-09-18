@@ -6,6 +6,8 @@ import { CONCEPT_ORDER, getConcept, type ConceptSlug } from "@/lib/concepts";
 import { NIVARA_PLOTS, getBuildStage, type NivaraArchetype } from "@/lib/nivara";
 import { MASTERY_THRESHOLD, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
+import { useActivePlanet } from "@/lib/planet-store";
+import { PlanetBackdrop } from "@/components/ui/PlanetBackdrop";
 
 // The scene now composites over a photoreal Nivara panorama (2000×667) as its base
 // layer; the SVG viewBox matches the image so structure and path coordinates map 1:1.
@@ -394,6 +396,7 @@ function smoothPath(points: { x: number; y: number }[]): string {
 export function NivaraColony({ nextUpSlug }: { nextUpSlug: ConceptSlug }) {
   const mounted = useHasMounted();
   const concepts = useMasteryStore((s) => s.concepts);
+  const planet = useActivePlanet();
 
   const plots = CONCEPT_ORDER.map((slug) => {
     const meta = NIVARA_PLOTS[slug];
@@ -421,12 +424,11 @@ export function NivaraColony({ nextUpSlug }: { nextUpSlug: ConceptSlug }) {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-border bg-[#05121d]">
       <div className="relative aspect-[2000/667] w-full">
-        {/* Photoreal base layer */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/nivara/colony.webp"
-          alt="The frozen plains of Nivara, with the distant colony on the horizon"
-          className="absolute inset-0 h-full w-full object-cover"
+        {/* Photoreal planet base layer (falls back to the planet gradient if no photo yet) */}
+        <PlanetBackdrop
+          image={planet.colony.image}
+          gradient={planet.gradient}
+          alt={`The surface of ${planet.name}, with the distant colony on the horizon`}
         />
         {/* Legibility scrim: darken top and bottom so the cards read against bright ice */}
         <div

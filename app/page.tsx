@@ -7,6 +7,8 @@ import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { MasteryRing } from "@/components/ui/ProgressBar";
 import { NivaraColony } from "@/components/home/NivaraColony";
+import { PlanetBackdrop } from "@/components/ui/PlanetBackdrop";
+import { useActivePlanet } from "@/lib/planet-store";
 import { MASTERY_THRESHOLD, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { CLUSTERS, CONCEPT_ORDER, getConcept } from "@/lib/concepts";
@@ -24,6 +26,7 @@ const stagger = {
 
 export default function HomePage() {
   const mounted = useHasMounted();
+  const planet = useActivePlanet();
   const concepts = useMasteryStore((s) => s.concepts);
   const completions = useMasteryStore((s) => s.completions);
   const lastSlug = useMasteryStore((s) => s.lastConceptSlug);
@@ -92,19 +95,16 @@ export default function HomePage() {
         className="relative overflow-hidden rounded-3xl p-8 text-white sm:p-12"
         style={{ background: "#071522" }}
       >
-        {/* Photoreal Nivara base layer — the frozen world you wake into */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/nivara/hero.webp"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
+        {/* Photoreal planet base layer — the world you wake into */}
+        <div className="pointer-events-none absolute inset-0">
+          <PlanetBackdrop image={planet.hero.image} gradient={planet.gradient} />
+        </div>
+        {/* Legibility scrim so the copy and stat tiles read against the panorama */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(150deg, rgba(7,21,34,0.92) 0%, rgba(14,51,72,0.74) 48%, rgba(40,91,112,0.52) 80%, rgba(61,145,168,0.42) 100%)",
+              "linear-gradient(150deg, rgba(4,9,14,0.88) 0%, rgba(4,9,14,0.6) 46%, rgba(4,9,14,0.34) 78%, rgba(4,9,14,0.28) 100%)",
           }}
         />
         <motion.div
@@ -125,12 +125,9 @@ export default function HomePage() {
               {lastConcept ? `Next build · ${nextUpCluster.label}` : `Touchdown · ${nextUpCluster.label}`}
             </Pill>
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              You&apos;ve crash-landed on Nivara.
+              You&apos;ve crash-landed on {planet.name}.
             </h1>
-            <p className="mt-4 text-lg text-white/85 text-balance">
-              A frozen, lifeless world — and the only way home is a working colony, every system of it running on AI &amp;
-              Machine Learning. Master 12 concepts, raise 12 structures, and bring Nivara to life.
-            </p>
+            <p className="mt-4 text-lg text-white/90 text-balance">{planet.blurb}</p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <Link href={`/learn/${nextUp.slug}`}>
                 <Button variant="light">
@@ -146,39 +143,39 @@ export default function HomePage() {
 
         {/* Your stats — all in the header card, so progress lives with the primary CTA instead of a separate section */}
         <div className="relative mt-8 grid grid-cols-2 gap-3 border-t border-white/20 pt-6 sm:grid-cols-3 lg:grid-cols-6">
-          <div className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 px-3 py-4 text-center">
+          <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-black/40 px-3 py-4 text-center backdrop-blur-sm">
             <MasteryRing value={overallMastery} size={48} />
-            <p className="text-xs text-white/80">colony integrity</p>
+            <p className="text-xs text-white/90">colony integrity</p>
           </div>
-          <div className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 px-3 py-4 text-center">
+          <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-black/40 px-3 py-4 text-center backdrop-blur-sm">
             <MasteryRing value={learningMastery} size={48} />
-            <p className="text-xs text-white/80">learning mastery</p>
+            <p className="text-xs text-white/90">learning mastery</p>
           </div>
-          <div className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 px-3 py-4 text-center">
+          <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-black/40 px-3 py-4 text-center backdrop-blur-sm">
             <MasteryRing value={interviewReady} size={48} />
-            <p className="text-xs text-white/80">interview ready</p>
+            <p className="text-xs text-white/90">interview ready</p>
           </div>
-          <div className="flex flex-col items-center justify-center gap-1 rounded-xl bg-white/10 px-3 py-4 text-center">
+          <div className="flex flex-col items-center justify-center gap-1 rounded-xl border border-white/10 bg-black/40 px-3 py-4 text-center backdrop-blur-sm">
             <p className="text-xl font-semibold">
               {masteredCount}
               <span className="text-sm text-white/70">/{CONCEPT_ORDER.length}</span>
             </p>
-            <p className="text-xs text-white/80">systems online</p>
+            <p className="text-xs text-white/90">systems online</p>
           </div>
-          <div className="flex flex-col items-center justify-center gap-1 rounded-xl bg-white/10 px-3 py-4 text-center">
+          <div className="flex flex-col items-center justify-center gap-1 rounded-xl border border-white/10 bg-black/40 px-3 py-4 text-center backdrop-blur-sm">
             <p className="text-xl font-semibold">
               ~{minutesRemaining}
               <span className="text-sm text-white/70"> min</span>
             </p>
-            <p className="text-xs text-white/80">left to launch</p>
+            <p className="text-xs text-white/90">left to launch</p>
           </div>
-          <div className="flex flex-col items-center justify-center gap-1 rounded-xl bg-white/10 px-3 py-4 text-center">
+          <div className="flex flex-col items-center justify-center gap-1 rounded-xl border border-white/10 bg-black/40 px-3 py-4 text-center backdrop-blur-sm">
             {weeklyPace > 0 ? (
               <p className="text-xl font-semibold">{weeklyPace}</p>
             ) : (
               <p className="text-xs font-medium">Just getting started</p>
             )}
-            <p className="text-xs text-white/80">mastered this week</p>
+            <p className="text-xs text-white/90">mastered this week</p>
           </div>
         </div>
       </motion.div>

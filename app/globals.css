@@ -21,6 +21,36 @@
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px -14px rgba(0, 0, 0, 0.6);
 }
 
+/* Aeris — a rust-red desert world. Warm bold palette; same token names, so every
+   token-driven component reskins when <html data-planet="aeris"> is set. */
+:root[data-planet="aeris"] {
+  --background: #0d0706;
+  --surface: #1f110c;
+  --surface-2: #170c08;
+  --border: #402219;
+  --foreground: #f5e6d9;
+  --muted: #c8a892;
+  --accent: #ff8a45; /* solar orange — general UI accent */
+  --accent-soft: rgba(255, 138, 69, 0.15);
+  --accent-2: #ffd3a3; /* warm sand — secondary accent */
+  --accent-2-soft: rgba(255, 211, 163, 0.16);
+  --success: #3d8f5b;
+  --success-soft: rgba(61, 143, 91, 0.16);
+  --warning: #f0b429;
+  --warning-soft: rgba(240, 180, 41, 0.16);
+  --danger: #e15241;
+  --danger-soft: rgba(225, 82, 65, 0.16);
+  background:
+    radial-gradient(1100px 520px at 82% -12%, rgba(255, 138, 69, 0.12), transparent 60%),
+    radial-gradient(900px 520px at 12% 112%, rgba(197, 82, 45, 0.14), transparent 60%),
+    linear-gradient(180deg, #0d0706 0%, #1a0d08 55%, #20110b 100%);
+  background-attachment: fixed;
+}
+:root[data-planet="aeris"] .hero-gradient {
+  background: linear-gradient(150deg, #0d0706 0%, #2a130c 46%, #7a2e1e 78%, #c5522d 100%);
+  background-size: 200% 200%;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);

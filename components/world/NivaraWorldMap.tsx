@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { District } from "@/lib/districts";
 import { MASTERY_THRESHOLD, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
+import { useActivePlanet } from "@/lib/planet-store";
+import { PlanetBackdrop } from "@/components/ui/PlanetBackdrop";
 
 /** Deterministic constellation position for a district node (loose 6-column grid + jitter). */
 function nodePos(i: number): { left: number; top: number } {
@@ -73,6 +75,7 @@ function TopicTile({
 export function NivaraWorldMap({ districts }: { districts: District[] }) {
   const mounted = useHasMounted();
   const concepts = useMasteryStore((s) => s.concepts);
+  const planet = useActivePlanet();
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const enriched = useMemo(
@@ -102,14 +105,13 @@ export function NivaraWorldMap({ districts }: { districts: District[] }) {
             className="relative overflow-hidden rounded-2xl"
           >
             <div className="relative aspect-[1200/620] w-full">
-              {/* Photoreal Nivara base layer */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/nivara/world.webp"
-                alt="The frozen world of Nivara, surveyed from orbit"
-                className="absolute inset-0 h-full w-full object-cover"
+              {/* Photoreal planet base layer (falls back to the planet gradient if no photo yet) */}
+              <PlanetBackdrop
+                image={planet.world.image}
+                gradient={planet.gradient}
+                alt={`The world of ${planet.name}, surveyed from orbit`}
               />
-              {/* Legibility scrim so the heading and node labels read against bright ice */}
+              {/* Legibility scrim so the heading and node labels read against the terrain */}
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
@@ -118,12 +120,24 @@ export function NivaraWorldMap({ districts }: { districts: District[] }) {
                 }}
               />
 
-              {/* The panorama carries the styled "NIVARA · WORLD SURVEY" heading, so keep this in
-                  the DOM for screen readers but hide it visually to avoid a doubled title. */}
-              <div className="sr-only">
-                Nivara world survey — {enriched.length} districts,{" "}
-                {districts.reduce((n, d) => n + d.topicCount, 0).toLocaleString()} sites
-              </div>
+              {planet.world.bakedHeading ? (
+                // The panorama carries the styled title — keep it in the DOM for screen readers only.
+                <div className="sr-only">
+                  {planet.name} world survey — {enriched.length} districts,{" "}
+                  {districts.reduce((n, d) => n + d.topicCount, 0).toLocaleString()} sites
+                </div>
+              ) : (
+                <div className="absolute left-4 top-4 z-10 sm:left-6 sm:top-6">
+                  <p className="text-xs uppercase tracking-[0.22em] text-muted">{planet.name} · world survey</p>
+                  <p
+                    className="text-sm font-medium text-white"
+                    style={{ textShadow: "0 1px 4px rgba(2,10,18,0.95)" }}
+                  >
+                    {enriched.length} districts · {districts.reduce((n, d) => n + d.topicCount, 0).toLocaleString()} sites
+                  </p>
+                  <span className="mt-1.5 block h-px w-10 bg-accent-2" />
+                </div>
+              )}
 
               {enriched.map((d, i) => {
                 const pos = nodePos(i);

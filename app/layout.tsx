@@ -3,7 +3,12 @@ import { Geist, Geist_Mono } from "next/font/google";
 import NavBar from "@/components/ui/NavBar";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { CelebrationToast } from "@/components/ui/CelebrationToast";
+import { PlanetSync } from "@/components/ui/PlanetSync";
+import { PlanetGate } from "@/components/onboarding/PlanetGate";
 import "./globals.css";
+
+// Apply the saved planet theme before first paint so there's no flash of the default palette.
+const PLANET_INIT = `try{var s=JSON.parse(localStorage.getItem('nivara-planet')||'null');var p=s&&s.state&&s.state.planet;if(p==='aeris'||p==='nivara')document.documentElement.dataset.planet=p;}catch(e){}`;
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -24,12 +29,17 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PLANET_INIT }} />
+      </head>
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased">
+        <PlanetSync />
         <NavBar />
         <main className="flex-1">
           <PageTransition>{children}</PageTransition>
         </main>
         <CelebrationToast />
+        <PlanetGate />
       </body>
     </html>
   );
