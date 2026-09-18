@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { MasteryRing } from "@/components/ui/ProgressBar";
-import { JourneyPath } from "@/components/home/JourneyPath";
+import { MarsColony } from "@/components/home/MarsColony";
 import { MASTERY_THRESHOLD, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { CLUSTERS, CONCEPT_ORDER, getConcept } from "@/lib/concepts";
@@ -89,7 +89,8 @@ export default function HomePage() {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="hero-gradient relative overflow-hidden rounded-3xl p-8 text-white sm:p-12"
+        className="relative overflow-hidden rounded-3xl p-8 text-white sm:p-12"
+        style={{ background: "linear-gradient(160deg, #1a1030 0%, #3d2446 42%, #8a4a4a 76%, #c9764f 100%)" }}
       >
         <motion.div
           className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-white/10 blur-3xl"
@@ -106,19 +107,19 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <Pill tone="light">
               <span aria-hidden="true">{nextUp.emoji}</span>{" "}
-              {lastConcept ? `Next up · ${nextUpCluster.label}` : `Start here · ${nextUpCluster.label}`}
+              {lastConcept ? `Next build · ${nextUpCluster.label}` : `Touchdown · ${nextUpCluster.label}`}
             </Pill>
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              Understand AI &amp; Machine Learning from first principles.
+              You&apos;ve crash-landed on Mars.
             </h1>
             <p className="mt-4 text-lg text-white/85 text-balance">
-              12 core concepts — vectors to backpropagation — each taught with a real interactive visualization, not
-              just words.
+              The only way home is a working colony — and every system it needs runs on AI &amp; Machine Learning.
+              Master 12 concepts, raise 12 structures, and build your way back to orbit.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <Link href={`/learn/${nextUp.slug}`}>
                 <Button variant="light">
-                  {lastConcept ? `Continue: ${nextUp.shortLabel}` : `Start with ${nextUp.shortLabel}`} →
+                  {lastConcept ? `Continue building: ${nextUp.shortLabel}` : `Start building: ${nextUp.shortLabel}`} →
                 </Button>
               </Link>
               <Link href="/library" className="text-sm text-white/80 underline-offset-4 hover:underline">
@@ -132,7 +133,7 @@ export default function HomePage() {
         <div className="relative mt-8 grid grid-cols-2 gap-3 border-t border-white/20 pt-6 sm:grid-cols-3 lg:grid-cols-6">
           <div className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 px-3 py-4 text-center">
             <MasteryRing value={overallMastery} size={48} />
-            <p className="text-xs text-white/80">overall mastery</p>
+            <p className="text-xs text-white/80">colony integrity</p>
           </div>
           <div className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 px-3 py-4 text-center">
             <MasteryRing value={learningMastery} size={48} />
@@ -147,14 +148,14 @@ export default function HomePage() {
               {masteredCount}
               <span className="text-sm text-white/70">/{CONCEPT_ORDER.length}</span>
             </p>
-            <p className="text-xs text-white/80">concepts mastered</p>
+            <p className="text-xs text-white/80">systems online</p>
           </div>
           <div className="flex flex-col items-center justify-center gap-1 rounded-xl bg-white/10 px-3 py-4 text-center">
             <p className="text-xl font-semibold">
               ~{minutesRemaining}
               <span className="text-sm text-white/70"> min</span>
             </p>
-            <p className="text-xs text-white/80">left to finish</p>
+            <p className="text-xs text-white/80">left to launch</p>
           </div>
           <div className="flex flex-col items-center justify-center gap-1 rounded-xl bg-white/10 px-3 py-4 text-center">
             {weeklyPace > 0 ? (
@@ -175,14 +176,16 @@ export default function HomePage() {
         className="mt-10"
       >
         <div className="mb-2 flex items-baseline justify-between">
-          <h2 className="text-lg font-semibold">Your path</h2>
+          <h2 className="text-lg font-semibold">Your colony</h2>
           <Link href="/learn" className="text-sm text-accent hover:underline">
             View all concepts →
           </Link>
         </div>
-        <Card>
-          <JourneyPath nextUpSlug={nextUpSlug} />
-        </Card>
+        <MarsColony nextUpSlug={nextUpSlug} />
+        <p className="mt-3 text-sm text-muted">
+          Each structure is one concept. It rises from bare plot to fully operational as you master it — hover a marker to
+          see what it is, click to build it.
+        </p>
       </motion.section>
 
       {/* Practice */}
