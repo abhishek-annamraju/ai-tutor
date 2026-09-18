@@ -184,7 +184,10 @@ export default function HomePage() {
         <NivaraColony nextUpSlug={nextUpSlug} />
         <p className="mt-3 text-sm text-muted">
           Each structure is one concept. It rises from bare plot to fully operational as you master it — hover a marker to
-          see what it is, click to build it.
+          see what it is, click to build it.{" "}
+          <Link href="/world" className="text-accent hover:underline">
+            Survey the whole world →
+          </Link>
         </p>
       </motion.section>
 
