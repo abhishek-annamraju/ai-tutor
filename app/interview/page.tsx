@@ -3,12 +3,12 @@ import { CONCEPT_ORDER, getConcept } from "@/lib/concepts";
 import { getInterviewQuiz, getDeepDiveQuestion } from "@/lib/interview";
 import { Card, Pill } from "@/components/ui/Card";
 
-export const metadata = { title: "Interview Practice — Learning Lab" };
+export const metadata = { title: "Interview-Prep — Learning Lab" };
 
 export default function InterviewIndexPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <p className="text-sm text-muted">Interview mode</p>
+      <p className="text-sm text-muted">Interview-Prep</p>
       <h1 className="mt-1 text-3xl font-semibold tracking-tight text-balance">Explain it like the interview depends on it.</h1>
       <p className="mt-3 max-w-2xl text-muted">
         A quick MCQ round for every concept, instantly graded — plus a bonus deep-dive question, graded by AI on

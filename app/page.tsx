@@ -222,7 +222,7 @@ export default function HomePage() {
           <motion.div variants={fadeUp} whileHover={{ y: -4 }}>
             <Link href="/interview">
               <Card accent="accent-2" className="h-full transition-shadow hover:shadow-lg">
-                <Pill tone="accent-2">🎯 Interview mode</Pill>
+                <Pill tone="accent-2">🎯 Interview-Prep</Pill>
                 <p className="mt-2 font-medium">Explain it like the interview depends on it</p>
                 <p className="mt-1 text-sm text-muted">
                   Quick MCQ rounds for every concept, instantly graded — plus deep-dive questions where they exist.

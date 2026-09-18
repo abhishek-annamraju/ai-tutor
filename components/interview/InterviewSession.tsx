@@ -239,7 +239,7 @@ export function InterviewSession({ quiz, deepDive }: { quiz: InterviewQuiz; deep
         >
           <Card>
             <Pill tone="accent" className="mb-3">
-              Interview
+              Interview-Prep
             </Pill>
             <p className="text-lg font-medium text-balance">{question.prompt}</p>
 

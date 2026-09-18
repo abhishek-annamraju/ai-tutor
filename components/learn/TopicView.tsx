@@ -88,7 +88,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
         <div className="flex items-center gap-3 sm:gap-4">
           <Bucket label="Learn" value={buckets.learn} tone="accent" />
           <Bucket label="Challenge" value={buckets.challenge} tone="warning" />
-          <Bucket label="Interview" value={buckets.interview} tone="accent-2" />
+          <Bucket label="Interview-Prep" value={buckets.interview} tone="accent-2" />
         </div>
       </div>
 
@@ -134,7 +134,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
               <NextStep
                 href={`/interview/${concept.slug}`}
                 emoji="🎤"
-                label="Interview"
+                label="Interview-Prep"
                 sub="Explain it under pressure"
                 value={buckets.interview}
                 done={buckets.interview >= MASTERY_THRESHOLD}

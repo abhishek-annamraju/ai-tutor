@@ -14,13 +14,10 @@ export function PlanetToggle() {
 
   return (
     <div
-      className="flex shrink-0 items-center gap-1.5 rounded-full border border-accent/40 bg-surface py-1 pl-2.5 pr-1 shadow-[0_0_0_1px_var(--accent-soft)]"
+      className="flex shrink-0 items-center rounded-full border border-accent/40 bg-surface p-1 shadow-[0_0_0_1px_var(--accent-soft)]"
       role="group"
       aria-label="Choose planet"
     >
-      <span className="hidden items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-muted sm:flex">
-        <span aria-hidden="true">🪐</span> World
-      </span>
       <div className="flex items-center gap-0.5">
         {PLANET_IDS.map((id) => {
           const p = PLANETS[id];

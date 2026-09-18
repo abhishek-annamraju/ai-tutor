@@ -9,7 +9,7 @@ const LINKS = [
   { href: "/", label: "Home" },
   { href: "/world", label: "World" },
   { href: "/challenge", label: "Challenges" },
-  { href: "/interview", label: "Interview" },
+  { href: "/interview", label: "Interview-Prep" },
 ];
 
 export default function NavBar() {
