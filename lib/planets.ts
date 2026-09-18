@@ -52,11 +52,9 @@ export const PLANETS: Record<PlanetId, PlanetDef> = {
     blurb:
       "A rust-red desert world under a pale sun — and the only way home is a working colony, every system of it running on AI & Machine Learning. Master 12 concepts, raise 12 structures, and bring Aeris to life.",
     gradient: "linear-gradient(150deg, #0d0706 0%, #2a130c 44%, #7a2e1e 76%, #c5522d 100%)",
-    // No Mars panoramas yet — the warm gradient stands in. Drop /aeris/{hero,colony,world}.webp
-    // into public/ and set these paths to light Aeris up with photos like Nivara.
-    hero: {},
-    colony: {},
-    world: { bakedHeading: false },
+    hero: { image: "/aeris/hero.webp" },
+    colony: { image: "/aeris/colony.webp" },
+    world: { image: "/aeris/world.webp", bakedHeading: false },
     accent: "#ff8a45",
   },
 };
