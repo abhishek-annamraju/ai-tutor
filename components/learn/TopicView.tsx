@@ -10,6 +10,7 @@ import { MasteryRing } from "@/components/ui/ProgressBar";
 import { ChatPanel } from "@/components/ui/ChatPanel";
 import { ConceptExperience } from "@/components/learn/ConceptExperience";
 import { UseItMission } from "@/components/learn/UseItMission";
+import { UseItCode } from "@/components/learn/UseItCode";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useCelebration } from "@/lib/celebration";
@@ -72,7 +73,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
 
       {/* Stays pinned below the nav while the page scrolls, so the topic's size/difficulty and
           mastery stay legible even once the hero title has scrolled out of view. */}
-      <div className="sticky top-20 z-30 mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-border bg-background/95 py-3 backdrop-blur">
+      <div className="sticky top-14 z-30 mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-border bg-background py-3 backdrop-blur">
         <div className="flex flex-wrap items-center gap-2">
           <Pill>
             <span aria-hidden="true">⏱️</span> {concept.readMinutes} min read
@@ -104,6 +105,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
               Three quick scenarios, then a real diagnosis to run — using the same tool you just played with.
             </p>
             <UseItMission concept={concept} accent={clusterMeta.accent} onComplete={handleMissionComplete} />
+            <UseItCode concept={concept} accent={clusterMeta.accent} />
           </section>
 
           {csvRow && (
@@ -152,7 +154,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
 
         {/* Sidebar (falls to the bottom of the flow on mobile, sticks to the right on desktop) */}
         <aside className="mt-4 lg:mt-0">
-          <div className="space-y-4 lg:sticky lg:top-20">
+          <div className="space-y-4 lg:sticky lg:top-[72px]">
             <section id="ask" className="scroll-mt-24">
               <h2 className="mb-3 text-sm font-semibold">🙋 Stuck? Ask Veda</h2>
               <Card>

@@ -102,32 +102,28 @@ export function NivaraWorldMap({ districts }: { districts: District[] }) {
             className="relative overflow-hidden rounded-2xl"
           >
             <div className="relative aspect-[1200/620] w-full">
-              <svg viewBox="0 0 1200 620" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
-                <defs>
-                  <linearGradient id="wmSky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#071522" />
-                    <stop offset="60%" stopColor="#0b2033" />
-                    <stop offset="100%" stopColor="#123246" />
-                  </linearGradient>
-                  <radialGradient id="wmAurora" cx="50%" cy="30%" r="60%">
-                    <stop offset="0%" stopColor="#5de0e6" stopOpacity="0.12" />
-                    <stop offset="100%" stopColor="#5de0e6" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-                <rect x="0" y="0" width="1200" height="620" fill="url(#wmSky)" />
-                <ellipse cx="600" cy="150" rx="620" ry="260" fill="url(#wmAurora)" />
-                {STARS.map((s, i) => (
-                  <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#eaf4f7" opacity={s.o} />
-                ))}
-                {/* faint ice sheet */}
-                <path d="M0,430 Q300,405 600,425 T1200,415 L1200,620 L0,620 Z" fill="#0e2a3b" opacity="0.6" />
-              </svg>
+              {/* Photoreal Nivara base layer */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/nivara/world.webp"
+                alt="The frozen world of Nivara, surveyed from orbit"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              {/* Legibility scrim so the heading and node labels read against bright ice */}
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(4,12,20,0.6) 0%, rgba(4,12,20,0.12) 30%, rgba(4,12,20,0.12) 64%, rgba(4,12,20,0.72) 100%)",
+                }}
+              />
 
-              <div className="absolute left-4 top-4 z-10">
-                <p className="text-xs uppercase tracking-wide text-muted">Nivara · world survey</p>
+              <div className="absolute left-4 top-4 z-10 sm:left-6 sm:top-6">
+                <p className="text-xs uppercase tracking-[0.22em] text-muted">Nivara · world survey</p>
                 <p className="text-sm text-foreground">
                   {enriched.length} districts · {districts.reduce((n, d) => n + d.topicCount, 0).toLocaleString()} sites
                 </p>
+                <span className="mt-1.5 block h-px w-10 bg-accent-2" />
               </div>
 
               {enriched.map((d, i) => {
@@ -188,17 +184,3 @@ export function NivaraWorldMap({ districts }: { districts: District[] }) {
     </div>
   );
 }
-
-const STARS = [
-  { x: 80, y: 50, r: 1.4, o: 0.8 },
-  { x: 220, y: 90, r: 1, o: 0.6 },
-  { x: 360, y: 40, r: 1.5, o: 0.9 },
-  { x: 520, y: 70, r: 1.1, o: 0.7 },
-  { x: 680, y: 36, r: 1.3, o: 0.85 },
-  { x: 820, y: 80, r: 1, o: 0.5 },
-  { x: 960, y: 50, r: 1.5, o: 0.9 },
-  { x: 1100, y: 90, r: 1.1, o: 0.6 },
-  { x: 150, y: 170, r: 1, o: 0.5 },
-  { x: 600, y: 150, r: 1, o: 0.6 },
-  { x: 1040, y: 170, r: 1.1, o: 0.5 },
-];
