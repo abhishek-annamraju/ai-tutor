@@ -14,29 +14,36 @@ export function PlanetToggle() {
 
   return (
     <div
-      className="flex shrink-0 items-center gap-0.5 rounded-full border border-border bg-surface p-0.5"
+      className="flex shrink-0 items-center gap-1.5 rounded-full border border-accent/40 bg-surface py-1 pl-2.5 pr-1 shadow-[0_0_0_1px_var(--accent-soft)]"
       role="group"
       aria-label="Choose planet"
     >
-      {PLANET_IDS.map((id) => {
-        const p = PLANETS[id];
-        const on = id === active;
-        return (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setPlanet(id)}
-            aria-pressed={on}
-            title={`${p.name} — ${p.kind}`}
-            className={`flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium transition-colors ${
-              on ? "bg-accent text-[#0a0f14]" : "text-muted hover:text-foreground"
-            }`}
-          >
-            <span aria-hidden="true">{p.emoji}</span>
-            <span className="hidden sm:inline">{p.name}</span>
-          </button>
-        );
-      })}
+      <span className="hidden items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-muted sm:flex">
+        <span aria-hidden="true">🪐</span> World
+      </span>
+      <div className="flex items-center gap-0.5">
+        {PLANET_IDS.map((id) => {
+          const p = PLANETS[id];
+          const on = id === active;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setPlanet(id)}
+              aria-pressed={on}
+              title={`${p.name} — ${p.kind}`}
+              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${
+                on
+                  ? "bg-accent text-[#0a0f14] shadow-[0_0_14px_-2px_var(--accent)]"
+                  : "text-muted hover:bg-surface-2 hover:text-foreground"
+              }`}
+            >
+              <span aria-hidden="true">{p.emoji}</span>
+              <span>{p.name}</span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -8,10 +8,8 @@ import { PlanetToggle } from "@/components/ui/PlanetToggle";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/world", label: "World" },
-  { href: "/learn", label: "Learn" },
   { href: "/challenge", label: "Challenges" },
   { href: "/interview", label: "Interview" },
-  { href: "/library", label: "Library" },
 ];
 
 export default function NavBar() {
