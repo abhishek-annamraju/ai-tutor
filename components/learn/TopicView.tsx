@@ -10,6 +10,7 @@ import { ChatPanel } from "@/components/ui/ChatPanel";
 import { ConceptExperience } from "@/components/learn/ConceptExperience";
 import { UseItMission } from "@/components/learn/UseItMission";
 import { UseItCode } from "@/components/learn/UseItCode";
+import { VisualizationFor } from "@/components/visualizations";
 import { MASTERY_THRESHOLD, masteryBuckets, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useCelebration } from "@/lib/celebration";
@@ -101,7 +102,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
             animate={{ opacity: 1, y: 0 }}
             className="scroll-mt-24"
           >
-            <ConceptExperience concept={concept} accent={clusterMeta.accent} />
+            <ConceptExperience concept={concept} accent={clusterMeta.accent} visualization={<VisualizationFor slug={concept.slug} />} />
           </motion.section>
 
           {/* Apply */}
@@ -110,7 +111,13 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
             <p className="mb-4 text-sm text-muted">
               Three quick scenarios, then a real diagnosis to run — using the same tool you just played with.
             </p>
-            <UseItMission concept={concept} accent={clusterMeta.accent} onComplete={handleMissionComplete} />
+            <UseItMission
+              applyScenarios={concept.applyScenarios}
+              missionChallenge={concept.missionChallenge}
+              accent={clusterMeta.accent}
+              visualization={<VisualizationFor slug={concept.slug} />}
+              onComplete={handleMissionComplete}
+            />
             <UseItCode concept={concept} accent={clusterMeta.accent} />
           </section>
 

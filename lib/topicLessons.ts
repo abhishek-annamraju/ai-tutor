@@ -4,6 +4,7 @@
  * `viz` and foregrounded by `focus`. Flagship concepts keep their richer content in lib/concepts.ts.
  */
 import type { TopicVizKind } from "@/components/visualizations/TopicViz";
+import type { ApplyScenario, MissionChallenge, PredictionQuestion } from "@/lib/concepts";
 
 export type TopicLesson = {
   slug: string;
@@ -20,7 +21,24 @@ export type TopicLesson = {
   focus: string;
   /** A Socratic prompt to seed the Veda tutor. */
   interactPrompt: string;
+
+  // ——— Full-parity fields (present once a subdomain is upgraded to the flagship flow) ———
+  /** Curiosity hook shown as the opening beat. */
+  context?: { hook: string; question: string };
+  /** Predict-and-reveal question. */
+  predict?: PredictionQuestion;
+  /** One-line intro above the interactive visualization. */
+  visualizeIntro?: string;
+  /** Three think-before-reveal Use-it scenarios. */
+  applyScenarios?: ApplyScenario[];
+  /** The graded on-the-job challenge. */
+  missionChallenge?: MissionChallenge;
 };
+
+/** A lesson has the full flagship flow once these fields are authored. */
+export function isFullLesson(l: TopicLesson): boolean {
+  return !!(l.context && l.predict && l.applyScenarios?.length && l.missionChallenge);
+}
 
 const L = (l: TopicLesson) => l;
 
@@ -81,6 +99,28 @@ const LESSONS: TopicLesson[] = [
     example: "Netflix's rating matrix (users × movies) factors into user-taste × movie-trait matrices — the basis of collaborative-filtering recommendations.",
     whereUsed: "Recommender systems, dimensionality reduction (PCA/SVD), topic modeling, and solving linear systems efficiently.",
     viz: "linalg", focus: "factorization", interactPrompt: "How does splitting a matrix into simpler factors make it easier to compress or interpret?",
+    context: { hook: "One giant table of who-rated-what hides just a few simple tastes. Can you pull them back out?", question: "How do you split a complicated matrix into pieces simple enough to store cheaply and understand?" },
+    visualizeIntro: "Tune the matrix and watch its action split into rotate → stretch → rotate; those singular directions are what factorization exposes.",
+    predict: {
+      question: "You factor A = B·C into two skinny matrices. Compared to storing A directly, the factors usually take…",
+      options: ["Much less storage", "Exactly the same", "Much more", "It depends on A's colour"],
+      correctIndex: 0,
+      reveal: "If A is m×n but its real structure is low rank r, then B (m×r) and C (r×n) store far fewer numbers — that compression is the whole point.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A huge spreadsheet of users × movies is mostly blank and repetitive. What's really going on underneath?", payoff: "A few hidden 'taste' factors explain most ratings — factorization recovers them, which is how recommendations fill in the blanks." },
+      { level: "ml", label: "In ML", setup: "You want to shrink a 10000×10000 weight matrix without losing much. What do you try?", payoff: "Low-rank factorization: approximate it as two skinny matrices, slashing parameters — the idea behind LoRA fine-tuning." },
+      { level: "real-world", label: "Real-world", setup: "Latent Semantic Analysis factors a word×document matrix. What falls out?", payoff: "Latent 'topics' — directions grouping related words and documents, which powered early semantic search." },
+    ],
+    missionChallenge: {
+      scenario: "A recommender stores a full 1M×50k rating matrix and it's too big to serve.",
+      task: "What's the most effective fix?",
+      options: [
+        { label: "Factor it into low-rank user and item matrices and store those", correct: true, explanation: "Most of the signal is low-rank, so two skinny factors reproduce the ratings at a fraction of the size — standard collaborative filtering." },
+        { label: "Round every rating to the nearest integer", correct: false, explanation: "Ratings are already small integers; rounding saves almost nothing and ignores the matrix's structure." },
+        { label: "Delete users who rated few items", correct: false, explanation: "That throws away real users and data instead of exploiting the underlying low-rank structure." },
+      ],
+    },
   }),
   L({
     slug: "eigenvectors", title: "Eigenvectors", emoji: "➡️", subdomainName: "Linear Algebra",
@@ -90,6 +130,28 @@ const LESSONS: TopicLesson[] = [
     example: "Spin a globe: the axis through the poles doesn't move — that axis is the rotation's eigenvector.",
     whereUsed: "PCA's principal directions are eigenvectors of the covariance matrix; PageRank is the leading eigenvector of the web's link matrix.",
     viz: "linalg", focus: "eigen", interactPrompt: "Drag v onto an eigen-direction (dashed line). What happens to Av compared to v there?",
+    context: { hook: "Apply a matrix to a hundred arrows and most swing wildly. A rare few refuse to turn. Why?", question: "Are there directions a transformation leaves pointing the same way — only longer or shorter?" },
+    visualizeIntro: "Drag v around. The dashed lines are A's eigen-directions — land on one and Av stays parallel to v.",
+    predict: {
+      question: "You multiply a vector by A and it lands on the same line it started on, just rescaled. That vector is…",
+      options: ["An eigenvector of A", "Always the zero vector", "Always the x-axis", "Impossible"],
+      correctIndex: 0,
+      reveal: "Exactly — a vector that stays on its own line under A is an eigenvector, and the amount it rescales by is its eigenvalue.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Spin a globe. Which points don't move at all?", payoff: "The two poles — the rotation's axis is its eigenvector; everything else circles around it." },
+      { level: "ml", label: "In ML", setup: "PCA needs the directions your data varies most along. Where does it get them?", payoff: "They're the eigenvectors of the covariance matrix — the data's own natural axes." },
+      { level: "real-world", label: "Real-world", setup: "Google ranks pages from the web's giant link matrix. What quantity is PageRank?", payoff: "The leading eigenvector of that matrix — the steady-state importance of every page." },
+    ],
+    missionChallenge: {
+      scenario: "You run PCA but the 'principal directions' come out looking random and useless.",
+      task: "What's the first thing to check?",
+      options: [
+        { label: "Whether the data was centered (and scaled) before computing the covariance eigenvectors", correct: true, explanation: "Eigenvectors of the covariance are only meaningful on centered, usually scaled data; skipping that yields meaningless directions." },
+        { label: "Whether you used enough decimal places", correct: false, explanation: "Precision isn't the issue — the directions themselves are wrong, which points to preprocessing." },
+        { label: "Whether the matrix is square", correct: false, explanation: "Covariance matrices are always square, so that can't be the problem." },
+      ],
+    },
   }),
   L({
     slug: "eigenvalues", title: "Eigenvalues", emoji: "🔎", subdomainName: "Linear Algebra",
@@ -99,6 +161,28 @@ const LESSONS: TopicLesson[] = [
     example: "In PCA, the largest eigenvalue is the direction of greatest variance — the axis your data spreads out along most.",
     whereUsed: "Stability analysis, variance ranking in PCA, spectral clustering, and diagnosing whether an iteration will converge or blow up.",
     viz: "linalg", focus: "eigenvalues", interactPrompt: "What does it mean for the data or transformation when one eigenvalue is much larger than the other?",
+    context: { hook: "Two special directions survive a transformation. One barely changes; the other explodes. The difference is a single number.", question: "Once you know a direction is special, how do you measure how much it matters?" },
+    visualizeIntro: "Change the matrix and watch the eigenvalues readout — each one is how strongly its eigen-direction gets stretched.",
+    predict: {
+      question: "Along an eigenvector, applying A multiplies its length by λ. If λ = 3, the vector…",
+      options: ["Triples in length, same direction", "Rotates 60°", "Shrinks to a third", "Vanishes"],
+      correctIndex: 0,
+      reveal: "λ is the pure scale factor along that eigenvector: λ=3 stretches ×3, 0<λ<1 shrinks, and negative λ flips it around.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Two speakers both resonate, but one hums faintly and the other rattles the room. What differs?", payoff: "The size of the response — like a small vs large eigenvalue along each vibration mode." },
+      { level: "ml", label: "In ML", setup: "PCA reports eigenvalues 40, 8, 0.2. How many components should you probably keep?", payoff: "About two — the tiny 0.2 direction carries almost no variance, so it's safe to drop." },
+      { level: "real-world", label: "Real-world", setup: "An iterative process has an eigenvalue with magnitude greater than 1. What happens over time?", payoff: "It blows up along that direction — large eigenvalues are the signature of instability or divergence." },
+    ],
+    missionChallenge: {
+      scenario: "A PCA scree plot shows eigenvalues 50, 45, 40, 38, 35 — all similar.",
+      task: "What does that tell you?",
+      options: [
+        { label: "Variance is spread across many directions, so reducing dimensions will lose a lot", correct: true, explanation: "When eigenvalues are all comparable, no few directions dominate — cutting components discards real signal." },
+        { label: "You should keep only the first component", correct: false, explanation: "With near-equal eigenvalues the first isn't special; keeping one would throw away most of the variance." },
+        { label: "The data is definitely corrupted", correct: false, explanation: "Flat eigenvalue spectra are normal for genuinely high-dimensional data — informative, not corrupt." },
+      ],
+    },
   }),
   L({
     slug: "svd", title: "Singular Value Decomposition (SVD)", emoji: "🌀", subdomainName: "Linear Algebra",
@@ -108,6 +192,28 @@ const LESSONS: TopicLesson[] = [
     example: "Image compression: keep the top singular values and the picture is nearly identical at a fraction of the storage.",
     whereUsed: "Dimensionality reduction, latent semantic analysis, recommender systems, noise reduction, and PCA (which is SVD on centered data).",
     viz: "linalg", focus: "svd", interactPrompt: "Why does keeping only the largest singular values preserve most of a matrix's information?",
+    context: { hook: "Any matrix at all — rectangular, messy, huge — is secretly just rotate, stretch, rotate.", question: "Is there one decomposition that works for every matrix and reveals its most important directions?" },
+    visualizeIntro: "The matrix's action decomposes into rotate → stretch → rotate; the biggest stretch is its top singular direction.",
+    predict: {
+      question: "In A = UΣVᵀ the singular values in Σ are sorted largest-first. Dropping the smallest ones…",
+      options: ["Keeps a close approximation of A", "Destroys A completely", "Rotates A by 90°", "Makes A larger"],
+      correctIndex: 0,
+      reveal: "The largest singular values carry most of A's 'energy,' so truncating the smallest gives the best low-rank approximation — the math behind compression.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A photo is 4000×3000 pixels but mostly smooth sky and wall. Can it shrink a lot?", payoff: "Yes — keep the top singular values of the image matrix and it looks nearly identical at far smaller size." },
+      { level: "ml", label: "In ML", setup: "You have a sparse word×document matrix and want dense topic vectors. What do you run?", payoff: "Truncated SVD (LSA) — the top singular directions become the latent semantic space." },
+      { level: "real-world", label: "Real-world", setup: "A sensor matrix has a few strong patterns buried in static. How do you denoise it?", payoff: "Reconstruct from only the top singular values; the small ones were mostly noise." },
+    ],
+    missionChallenge: {
+      scenario: "You truncate an image's SVD to rank 5 and it looks blocky and wrong.",
+      task: "What's the fix?",
+      options: [
+        { label: "Keep more singular values (higher rank) until quality is acceptable", correct: true, explanation: "Rank 5 retained too little energy; raising the rank trades size for fidelity until it looks right." },
+        { label: "Multiply the image by 2", correct: false, explanation: "Scaling brightness can't restore the detail that truncation removed." },
+        { label: "Transpose the image", correct: false, explanation: "Transposing swaps axes; it doesn't recover discarded singular components." },
+      ],
+    },
   }),
   L({
     slug: "pca", title: "Principal Component Analysis (PCA)", emoji: "📉", subdomainName: "Linear Algebra",
@@ -117,6 +223,28 @@ const LESSONS: TopicLesson[] = [
     example: "Individual movie ratings (high-dimensional) collapse into a few 'genre taste' axes that explain most of who likes what.",
     whereUsed: "Visualization, denoising, feature compression before modeling, and speeding up training on wide data.",
     viz: "linalg", focus: "pca", interactPrompt: "What information about the data does PCA deliberately throw away, and why is that usually fine?",
+    context: { hook: "A thousand movie-rating columns, and it turns out people mostly differ along just two or three tastes.", question: "How do you shrink many correlated features into a few meaningful ones without losing much?" },
+    visualizeIntro: "The longest eigen-direction is the first principal component — the axis the data varies most along.",
+    predict: {
+      question: "PCA projects data onto its top few principal components. Those components are chosen to…",
+      options: ["Capture the most variance", "Be alphabetical", "Match the first columns", "Minimize the mean"],
+      correctIndex: 0,
+      reveal: "PCA keeps the directions of greatest variance (the top eigenvectors of the covariance) — the axes along which the data actually spreads.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "You describe people by 50 correlated body measurements. Could two numbers capture most of it?", payoff: "Often yes — roughly 'overall size' and 'build,' which are the first two principal components." },
+      { level: "ml", label: "In ML", setup: "Training is slow on 2,000 correlated features. What's a fast baseline reduction?", payoff: "PCA down to ~50 components — keeps most variance while shrinking the model and speeding training." },
+      { level: "real-world", label: "Real-world", setup: "You want to plot high-dimensional embeddings in 2D. What's the classic first tool?", payoff: "PCA to 2 components for a quick linear projection (before reaching for t-SNE or UMAP)." },
+    ],
+    missionChallenge: {
+      scenario: "After reducing to 2 PCA components, your classifier's accuracy collapses.",
+      task: "Most likely explanation?",
+      options: [
+        { label: "The discriminative signal lived in low-variance directions PCA dropped", correct: true, explanation: "PCA is unsupervised and keeps high-variance directions, which aren't always the ones that separate classes — so it can discard the useful axis." },
+        { label: "PCA always hurts accuracy", correct: false, explanation: "PCA is often neutral or helpful; the real issue is that variance ≠ class-relevance here." },
+        { label: "You needed to shuffle the data first", correct: false, explanation: "Shuffling rows doesn't change which directions carry variance." },
+      ],
+    },
   }),
   L({
     slug: "orthogonality", title: "Orthogonality", emoji: "⊥", subdomainName: "Linear Algebra",
@@ -126,6 +254,28 @@ const LESSONS: TopicLesson[] = [
     example: "The x- and y-axes are orthogonal; knowing how far right you are says nothing about how far up. Orthogonal features carry non-redundant information.",
     whereUsed: "Orthonormal bases (QR, Fourier), decorrelated features, and numerically stable solvers all lean on orthogonality.",
     viz: "linalg", focus: "orthogonality", interactPrompt: "Why are orthogonal features desirable, and how does the dot product detect it?",
+    context: { hook: "Two features that secretly say the same thing quietly waste your model's capacity. How would you tell?", question: "When do two directions carry completely independent information?" },
+    visualizeIntro: "Watch the transformed-basis dot-product readout — zero means the columns stay perpendicular (orthogonal).",
+    predict: {
+      question: "Two vectors are orthogonal exactly when their dot product equals…",
+      options: ["0", "1", "their lengths multiplied", "−1"],
+      correctIndex: 0,
+      reveal: "a·b = 0 means the angle between them is 90° — no shared direction at all, so they're orthogonal and independent.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "You track 'height in cm' and 'height in inches' as two features. Any problem?", payoff: "They're perfectly redundant — the opposite of orthogonal — so one adds no new information." },
+      { level: "ml", label: "In ML", setup: "Why do orthonormal weight initializations help very deep networks?", payoff: "Orthogonal directions preserve signal magnitude across layers, easing vanishing/exploding activations." },
+      { level: "real-world", label: "Real-world", setup: "PCA components come out mutually orthogonal by construction. Why is that handy?", payoff: "Each captures non-overlapping variance, so they can be interpreted and dropped independently." },
+    ],
+    missionChallenge: {
+      scenario: "Two input features are almost perfectly correlated and your linear model's coefficients swing wildly.",
+      task: "What's going on?",
+      options: [
+        { label: "Near-collinear (non-orthogonal) features make the solution ill-conditioned", correct: true, explanation: "When features aren't independent the model can't tell them apart, so coefficients become unstable — drop or combine one, or regularize." },
+        { label: "The learning rate is too low", correct: false, explanation: "Instability from collinearity isn't a step-size problem." },
+        { label: "You simply need more epochs", correct: false, explanation: "More training won't fix a redundant, ill-conditioned feature set." },
+      ],
+    },
   }),
   L({
     slug: "norms", title: "Norms (L1, L2)", emoji: "📶", subdomainName: "Linear Algebra",
@@ -135,6 +285,28 @@ const LESSONS: TopicLesson[] = [
     example: "As regularizers: L2 (ridge) shrinks weights smoothly; L1 (lasso) pushes many weights to exactly zero, doing feature selection.",
     whereUsed: "Regularization, gradient clipping, normalization layers, and defining the distances above.",
     viz: "linalg", focus: "norms", interactPrompt: "Why does the L1 'diamond' push weights to exactly zero while the L2 'circle' doesn't?",
+    context: { hook: "Two ways to measure 'how big is this vector' — and the choice decides whether your model zeroes features out.", question: "What does it even mean to measure the 'size' of a list of numbers, and why is there more than one answer?" },
+    visualizeIntro: "The green circle is the L2 length; the amber diamond is the L1 length — notice the diamond's corners sit on the axes.",
+    predict: {
+      question: "Used as a regularization penalty, which norm tends to drive many weights to exactly zero?",
+      options: ["L1", "L2", "Both equally", "Neither"],
+      correctIndex: 0,
+      reveal: "L1's diamond has corners on the axes, so the optimum often lands exactly on zero for some weights — that's lasso's feature selection. L2's round shape shrinks smoothly instead.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "You walk 3 blocks east and 4 north. 'How far' — 7 or 5?", payoff: "L1 says 7 (blocks walked); L2 says 5 (straight-line). Both are valid 'sizes' answering different questions." },
+      { level: "ml", label: "In ML", setup: "Your model has 10,000 features but you suspect only a few matter. Which penalty?", payoff: "L1 (lasso) — it zeros out the irrelevant ones, giving a sparse, interpretable model." },
+      { level: "real-world", label: "Real-world", setup: "Gradients occasionally explode during training. What norm-based trick helps?", payoff: "Gradient clipping by L2 norm — rescale the gradient whenever its length exceeds a threshold." },
+    ],
+    missionChallenge: {
+      scenario: "You want a sparse model that keeps only the handful of genuinely predictive features.",
+      task: "Which regularizer fits best?",
+      options: [
+        { label: "L1 (lasso) penalty", correct: true, explanation: "L1's geometry pushes many coefficients to exactly zero, performing feature selection — exactly what 'sparse' calls for." },
+        { label: "L2 (ridge) penalty", correct: false, explanation: "L2 shrinks weights smoothly toward but not to zero, so it rarely produces true sparsity." },
+        { label: "No regularization", correct: false, explanation: "Without a penalty the model keeps every feature — the opposite of sparse." },
+      ],
+    },
   }),
 
   // ————————————————————————————— Probability —————————————————————————————

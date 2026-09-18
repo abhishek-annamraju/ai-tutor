@@ -1,13 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { CorrectBurst } from "@/components/ui/CorrectBurst";
-import { VisualizationFor } from "@/components/visualizations";
 import { useCelebration } from "@/lib/celebration";
 import { ACCENT_CLASSES, type CardAccentKey } from "@/lib/theme";
 import type { ConceptMeta } from "@/lib/concepts";
+
+/** The subset of a concept the 5-beat experience needs — flagship concepts and expansion topics both satisfy it. */
+export type ExperienceContent = Pick<
+  ConceptMeta,
+  "emoji" | "shortLabel" | "context" | "predict" | "learnLayers" | "visualizeIntro"
+>;
 
 type Phase = "hook" | "predict" | "interact" | "aha" | "math";
 const PHASES: Phase[] = ["hook", "predict", "interact", "aha", "math"];
@@ -19,7 +24,7 @@ const PHASES: Phase[] = ["hook", "predict", "interact", "aha", "math"];
  * language aha/idea, and the underlying math explained simply. Each is its own part of the main
  * flow rather than a hidden accordion or a card you flip through.
  */
-export function ConceptExperience({ concept, accent }: { concept: ConceptMeta; accent: CardAccentKey }) {
+export function ConceptExperience({ concept, accent, visualization }: { concept: ExperienceContent; accent: CardAccentKey; visualization: ReactNode }) {
   const [phase, setPhase] = useState<Phase>("hook");
   const [selected, setSelected] = useState<number | null>(null);
   const [skipped, setSkipped] = useState(false);
@@ -185,7 +190,7 @@ export function ConceptExperience({ concept, accent }: { concept: ConceptMeta; a
           >
             <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>👉 Now see it for yourself</p>
             <p className="mb-4 mt-1 text-sm text-muted">{concept.visualizeIntro}</p>
-            <VisualizationFor slug={concept.slug} />
+            {visualization}
 
             <div className="mt-8 flex items-center justify-between">
               <Button variant="ghost" onClick={() => go("predict")}>

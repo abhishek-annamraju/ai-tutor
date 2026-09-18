@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { CorrectBurst } from "@/components/ui/CorrectBurst";
-import { VisualizationFor } from "@/components/visualizations";
 import { ACCENT_CLASSES, type CardAccentKey } from "@/lib/theme";
-import type { ConceptMeta } from "@/lib/concepts";
+import type { ApplyScenario, MissionChallenge } from "@/lib/concepts";
 
 const SCENARIO_META = [
   { icon: "💡", label: "Everyday" },
@@ -23,12 +22,16 @@ const MISSION_STAGE = 3;
  * on-the-job diagnosis, reusing the same visualization from the Understand step as evidence.
  */
 export function UseItMission({
-  concept,
+  applyScenarios,
+  missionChallenge,
   accent,
+  visualization,
   onComplete,
 }: {
-  concept: ConceptMeta;
+  applyScenarios: ApplyScenario[];
+  missionChallenge: MissionChallenge;
   accent: CardAccentKey;
+  visualization: ReactNode;
   onComplete: (correct: boolean) => void;
 }) {
   const [stage, setStage] = useState(0);
@@ -48,11 +51,11 @@ export function UseItMission({
   function chooseMissionOption(i: number) {
     if (chosenOption !== null) return;
     setChosenOption(i);
-    if (concept.missionChallenge.options[i].correct) setBurstKey((k) => k + 1);
-    onComplete(concept.missionChallenge.options[i].correct);
+    if (missionChallenge.options[i].correct) setBurstKey((k) => k + 1);
+    onComplete(missionChallenge.options[i].correct);
   }
 
-  const scenario = stage < MISSION_STAGE ? concept.applyScenarios[stage] : null;
+  const scenario = stage < MISSION_STAGE ? applyScenarios[stage] : null;
   const meta = stage < MISSION_STAGE ? SCENARIO_META[stage] : null;
 
   return (
@@ -107,15 +110,13 @@ export function UseItMission({
                 <p className={`text-xs font-semibold uppercase tracking-wide ${colors.text}`}>
                   🕵️ Final mission: On the job
                 </p>
-                <div className="mt-3">
-                  <VisualizationFor slug={concept.slug} />
-                </div>
+                <div className="mt-3">{visualization}</div>
                 <Card accent={accent} className="mt-4">
-                  <p className="text-base leading-relaxed text-balance">{concept.missionChallenge.scenario}</p>
-                  <p className={`mt-2 text-sm font-semibold ${colors.text}`}>{concept.missionChallenge.task}</p>
+                  <p className="text-base leading-relaxed text-balance">{missionChallenge.scenario}</p>
+                  <p className={`mt-2 text-sm font-semibold ${colors.text}`}>{missionChallenge.task}</p>
                   <div className="relative mt-4 space-y-2">
                     <CorrectBurst burstKey={burstKey} />
-                    {concept.missionChallenge.options.map((opt, i) => {
+                    {missionChallenge.options.map((opt, i) => {
                       const isResolved = chosenOption !== null;
                       const isChosen = i === chosenOption;
                       return (
@@ -148,15 +149,15 @@ export function UseItMission({
                     >
                       <p
                         className={`text-sm font-semibold ${
-                          concept.missionChallenge.options[chosenOption].correct ? "text-success" : "text-foreground"
+                          missionChallenge.options[chosenOption].correct ? "text-success" : "text-foreground"
                         }`}
                       >
-                        {concept.missionChallenge.options[chosenOption].correct
+                        {missionChallenge.options[chosenOption].correct
                           ? "🕵️ Case closed — Sherlock, is that you?"
                           : "🔍 Not quite — the real culprit was hiding in plain sight."}
                       </p>
                       <p className="mt-1 text-sm text-muted">
-                        {concept.missionChallenge.options[chosenOption].explanation}
+                        {missionChallenge.options[chosenOption].explanation}
                       </p>
                     </motion.div>
                   )}
