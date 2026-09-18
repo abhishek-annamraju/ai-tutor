@@ -7,9 +7,28 @@ import { NIVARA_PLOTS, getBuildStage, type NivaraArchetype } from "@/lib/nivara"
 import { MASTERY_THRESHOLD, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 
-const VIEW_W = 1200;
-const VIEW_H = 560;
-const HORIZON = 172;
+// The scene now composites over a photoreal Nivara panorama (2000×667) as its base
+// layer; the SVG viewBox matches the image so structure and path coordinates map 1:1.
+const VIEW_W = 2000;
+const VIEW_H = 667;
+
+// Where each concept's structure sits on the ice plain, in the panorama's coordinate
+// space. Tuned to the flat mid-band of /nivara/colony.webp, receding left→right toward
+// the established colony on the horizon (the learner's destination).
+const POS: Record<ConceptSlug, { x: number; y: number; scale: number }> = {
+  vectors: { x: 262, y: 500, scale: 0.62 },
+  matrices: { x: 404, y: 476, scale: 0.58 },
+  "dot-product": { x: 540, y: 458, scale: 0.55 },
+  derivatives: { x: 676, y: 472, scale: 0.53 },
+  "probability-distributions": { x: 806, y: 446, scale: 0.5 },
+  "loss-functions": { x: 930, y: 430, scale: 0.48 },
+  "gradient-descent": { x: 1048, y: 440, scale: 0.46 },
+  "linear-regression": { x: 1158, y: 422, scale: 0.44 },
+  classification: { x: 1258, y: 408, scale: 0.42 },
+  overfitting: { x: 1346, y: 414, scale: 0.4 },
+  "neural-networks": { x: 1424, y: 400, scale: 0.39 },
+  backpropagation: { x: 1494, y: 390, scale: 0.38 },
+};
 
 // Local isometric projection (origin at each structure's ground point).
 const TW = 28;
@@ -354,29 +373,78 @@ function FootprintGhost() {
   );
 }
 
+/** Catmull-Rom → cubic-bezier smooth path through the milestone ground points. */
+function smoothPath(points: { x: number; y: number }[]): string {
+  if (points.length < 2) return "";
+  let d = `M ${points[0].x} ${points[0].y}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i - 1] ?? points[i];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[i + 2] ?? p2;
+    const c1x = p1.x + (p2.x - p0.x) / 6;
+    const c1y = p1.y + (p2.y - p0.y) / 6;
+    const c2x = p2.x - (p3.x - p1.x) / 6;
+    const c2y = p2.y - (p3.y - p1.y) / 6;
+    d += ` C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p2.x} ${p2.y}`;
+  }
+  return d;
+}
+
 export function NivaraColony({ nextUpSlug }: { nextUpSlug: ConceptSlug }) {
   const mounted = useHasMounted();
   const concepts = useMasteryStore((s) => s.concepts);
 
   const plots = CONCEPT_ORDER.map((slug) => {
-    const plot = NIVARA_PLOTS[slug];
+    const meta = NIVARA_PLOTS[slug];
+    const pos = POS[slug];
     const overall = mounted ? concepts[slug]?.overall ?? 0 : 0;
     const stage = getBuildStage(overall);
-    return { slug, plot, overall, stage, concept: getConcept(slug)! };
+    // Merge the archetype/name (from NIVARA_PLOTS) with the panorama coordinates (POS).
+    return { slug, plot: { ...meta, ...pos }, overall, stage, concept: getConcept(slug)! };
   });
 
-  // Rover trail from the crash site through every plot, in curriculum order.
-  const landing = { x: 80, y: 496 };
-  const trail = `M ${landing.x} ${landing.y} ` + plots.map((p) => `L ${p.plot.x} ${p.plot.y}`).join(" ");
+  const builtCount = plots.filter((p) => p.overall >= MASTERY_THRESHOLD).length;
+  const integrity = plots.length ? Math.round((builtCount / plots.length) * 100) : 0;
+  const nextIndex = CONCEPT_ORDER.indexOf(nextUpSlug);
+  const nextPlot = plots[nextIndex];
+
+  // The journey path threads the plots in curriculum order; the leading stretch
+  // (up to and including the current build) lights up as an energized trail.
+  const pathPoints = plots.map((p) => ({ x: p.plot.x, y: p.plot.y }));
+  const fullPath = smoothPath(pathPoints);
+  const litPath = smoothPath(pathPoints.slice(0, Math.max(2, nextIndex + 1)));
 
   // Draw structures back-to-front (smaller y first).
   const drawOrder = [...plots].sort((a, b) => a.plot.y - b.plot.y);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border">
-      <div className="relative aspect-[1200/560] w-full">
+    <div className="relative overflow-hidden rounded-2xl border border-border bg-[#05121d]">
+      <div className="relative aspect-[2000/667] w-full">
+        {/* Photoreal base layer */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/nivara/colony.webp"
+          alt="The frozen plains of Nivara, with the distant colony on the horizon"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        {/* Legibility scrim: darken top and bottom so the cards read against bright ice */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(4,12,20,0.5) 0%, rgba(4,12,20,0) 24%, rgba(4,12,20,0) 60%, rgba(4,12,20,0.72) 100%)",
+          }}
+        />
         <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
           <defs>
+            <filter id="ncPathGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.4" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
             <linearGradient id="ncSky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#071522" />
               <stop offset="55%" stopColor="#0b2033" />
@@ -454,35 +522,19 @@ export function NivaraColony({ nextUpSlug }: { nextUpSlug: ConceptSlug }) {
             </radialGradient>
           </defs>
 
-          <rect x="0" y="0" width={VIEW_W} height={HORIZON + 20} fill="url(#ncSky)" />
-          <ellipse cx="1000" cy="70" rx="360" ry="150" fill="url(#ncAurora)" />
-          {STARS.map((s, i) => (
-            <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#eaf4f7" opacity={s.o} />
-          ))}
-          {/* distant navy formations at the horizon */}
-          <path d={`M0,${HORIZON} L120,128 L260,166 L420,116 L560,162 L720,122 L900,166 L1080,120 L1200,160 L1200,${HORIZON + 14} L0,${HORIZON + 14} Z`} fill="#173b52" opacity="0.85" />
-          <path d={`M0,${HORIZON + 6} L180,150 L360,${HORIZON + 4} L560,150 L760,${HORIZON + 4} L980,150 L1200,${HORIZON} L1200,${HORIZON + 16} L0,${HORIZON + 16} Z`} fill="#285b70" opacity="0.7" />
-          {/* ice plains fill the scene */}
-          <path d={`M0,${HORIZON} Q300,${HORIZON - 12} 600,${HORIZON} T1200,${HORIZON - 4} L1200,${VIEW_H} L0,${VIEW_H} Z`} fill="url(#ncGround)" />
-          {/* frozen lake */}
-          <path d="M 150 498 Q 380 468 620 494 Q 720 506 640 534 Q 430 564 240 538 Q 130 520 150 498 Z" fill="#cfe8ee" opacity="0.6" />
-          <path d="M 260 520 Q 400 508 540 518 M 300 536 Q 420 526 520 534" fill="none" stroke="#82c8d8" strokeWidth={1.4} opacity="0.5" />
-          {/* deep-blue fissures */}
-          <path d="M 40 545 Q 210 520 380 548 T 700 538" fill="none" stroke="#0b1d2a" strokeWidth={4} opacity="0.5" />
-          <path d="M 40 545 Q 210 520 380 548 T 700 538" fill="none" stroke="#3d91a8" strokeWidth={1.5} opacity="0.5" />
-          <path d="M 770 558 Q 920 534 1090 566" fill="none" stroke="#0b1d2a" strokeWidth={3.5} opacity="0.45" />
-          {/* rover trail */}
-          <path d={trail} fill="none" stroke="#173b52" strokeWidth={7} strokeLinecap="round" opacity="0.5" />
-          <path d={trail} fill="none" stroke="#5de0e6" strokeWidth={2} strokeLinecap="round" strokeDasharray="6 12" opacity="0.5" />
-
-          {/* crashed landing pod at the origin */}
-          <g transform={`translate(${landing.x} ${landing.y})`}>
-            <ellipse cx="0" cy="6" rx="34" ry="9" fill="#0b1d2a" opacity="0.4" />
-            <path d="M -26 4 Q -30 -20 0 -22 Q 30 -20 26 4 Z" fill="#b7c8cd" />
-            <path d="M -26 4 Q -30 -20 0 -22 L 0 4 Z" fill="#71858d" />
-            <circle cx="-4" cy="-8" r="6" fill="#7adcf2" stroke="#3d91a8" strokeWidth="1.5" />
-            <path d="M 14 2 L 40 -18 M 20 6 L 46 0" stroke="#3a4c54" strokeWidth="2.5" />
-          </g>
+          {/* journey path: dim full trail + energized leading stretch */}
+          <path d={fullPath} fill="none" stroke="rgba(216,250,255,0.18)" strokeWidth={3} strokeLinecap="round" />
+          <path d={litPath} fill="none" stroke="#7adcf2" strokeWidth={3.2} strokeLinecap="round" opacity={0.9} filter="url(#ncPathGlow)" />
+          <path
+            d={litPath}
+            fill="none"
+            stroke="#d8faff"
+            strokeWidth={1.4}
+            strokeLinecap="round"
+            strokeDasharray="1 12"
+            opacity={0.9}
+            className="nivara-flow"
+          />
 
           {/* structures, back to front */}
           {drawOrder.map(({ slug, plot, stage }) => (
@@ -504,7 +556,7 @@ export function NivaraColony({ nextUpSlug }: { nextUpSlug: ConceptSlug }) {
               style={{ left: `${(plot.x / VIEW_W) * 100}%`, top: `${(plot.y / VIEW_H) * 100}%` }}
             >
               <span className="relative">
-                {isNext && <span className="absolute inset-0 -m-1 animate-ping rounded-full" style={{ background: "rgba(93,224,230,0.5)" }} />}
+                {isNext && <span className="absolute inset-0 -m-1 animate-ping rounded-full motion-reduce:animate-none" style={{ background: "rgba(93,224,230,0.5)" }} />}
                 <span
                   className="relative grid size-7 place-items-center rounded-full border-2 text-xs font-bold shadow-md transition-transform group-hover:scale-110"
                   style={
@@ -529,22 +581,54 @@ export function NivaraColony({ nextUpSlug }: { nextUpSlug: ConceptSlug }) {
             </Link>
           );
         })}
+
+        {/* systems readout (hidden on phones — the hero already shows the same stats) */}
+        <div className="absolute right-3 top-3 z-10 hidden items-center gap-2.5 rounded-xl border border-[#7adcf2]/25 bg-[#091826]/60 px-3 py-2 backdrop-blur sm:flex">
+          <div
+            className="grid size-9 place-items-center rounded-full text-[10px] font-bold text-frost"
+            style={{ background: `conic-gradient(#7adcf2 ${integrity}%, rgba(255,255,255,0.12) 0)` }}
+          >
+            <span className="grid size-6 place-items-center rounded-full bg-[#0b2033]">{integrity}</span>
+          </div>
+          <div className="leading-tight">
+            <p className="text-sm font-semibold text-frost">
+              {builtCount}
+              <span className="text-xs text-muted">/{plots.length}</span>
+            </p>
+            <p className="text-[10px] uppercase tracking-[0.16em] text-muted">systems online</p>
+          </div>
+        </div>
+
+        {/* Veda companion */}
+        {nextPlot && (
+          <div className="absolute bottom-3 left-3 z-10 flex max-w-[min(78%,420px)] items-center gap-3 rounded-xl border border-[#7adcf2]/25 bg-[#091826]/60 px-3 py-2.5 backdrop-blur">
+            <span className="relative size-8 shrink-0 rounded-full" style={{ background: "radial-gradient(circle at 34% 32%, #eafcff, #7adcf2 42%, #1c6f86 100%)", boxShadow: "0 0 14px rgba(122,220,242,0.6)" }}>
+              <span className="nivara-orb absolute inset-[-4px] rounded-full border border-[#7adcf2]/40" />
+            </span>
+            <div className="leading-snug">
+              <p className="text-[10px] uppercase tracking-[0.22em] text-[#7adcf2]">Veda</p>
+              <p className="text-xs text-frost sm:text-[13px]">
+                {builtCount === plots.length ? (
+                  <>Every system is online — <b className="font-semibold text-[#d8faff]">Nivara is alive</b>.</>
+                ) : (
+                  <>
+                    Master <b className="font-semibold text-[#d8faff]">{nextPlot.concept.title}</b> to raise the{" "}
+                    <b className="font-semibold text-[#d8faff]">{nextPlot.plot.name}</b>.
+                  </>
+                )}
+              </p>
+            </div>
+          </div>
+        )}
       </div>
+
+      <style>{`
+        @keyframes nivara-flow { to { stroke-dashoffset: -52; } }
+        .nivara-flow { animation: nivara-flow 1.6s linear infinite; }
+        @keyframes nivara-orb { 0%,100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.18); opacity: 0; } }
+        .nivara-orb { animation: nivara-orb 3.4s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .nivara-flow, .nivara-orb { animation: none; } }
+      `}</style>
     </div>
   );
 }
-
-const STARS = [
-  { x: 60, y: 60, r: 1.4, o: 0.8 },
-  { x: 180, y: 40, r: 1, o: 0.6 },
-  { x: 320, y: 90, r: 1.5, o: 0.9 },
-  { x: 460, y: 50, r: 1.1, o: 0.7 },
-  { x: 620, y: 30, r: 1.3, o: 0.85 },
-  { x: 760, y: 80, r: 1, o: 0.5 },
-  { x: 880, y: 44, r: 1.5, o: 0.9 },
-  { x: 1040, y: 60, r: 1.1, o: 0.6 },
-  { x: 1150, y: 100, r: 1.2, o: 0.7 },
-  { x: 120, y: 150, r: 1, o: 0.5 },
-  { x: 540, y: 120, r: 1, o: 0.6 },
-  { x: 700, y: 160, r: 1.1, o: 0.5 },
-];

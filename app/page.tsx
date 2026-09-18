@@ -90,8 +90,23 @@ export default function HomePage() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         className="relative overflow-hidden rounded-3xl p-8 text-white sm:p-12"
-        style={{ background: "linear-gradient(150deg, #071522 0%, #0e3348 46%, #285b70 78%, #3d91a8 100%)" }}
+        style={{ background: "#071522" }}
       >
+        {/* Photoreal Nivara base layer — the frozen world you wake into */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/nivara/hero.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(150deg, rgba(7,21,34,0.92) 0%, rgba(14,51,72,0.74) 48%, rgba(40,91,112,0.52) 80%, rgba(61,145,168,0.42) 100%)",
+          }}
+        />
         <motion.div
           className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-white/10 blur-3xl"
           animate={{ y: [0, 20, 0] }}
