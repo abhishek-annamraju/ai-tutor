@@ -118,12 +118,11 @@ export function NivaraWorldMap({ districts }: { districts: District[] }) {
                 }}
               />
 
-              <div className="absolute left-4 top-4 z-10 sm:left-6 sm:top-6">
-                <p className="text-xs uppercase tracking-[0.22em] text-muted">Nivara · world survey</p>
-                <p className="text-sm text-foreground">
-                  {enriched.length} districts · {districts.reduce((n, d) => n + d.topicCount, 0).toLocaleString()} sites
-                </p>
-                <span className="mt-1.5 block h-px w-10 bg-accent-2" />
+              {/* The panorama carries the styled "NIVARA · WORLD SURVEY" heading, so keep this in
+                  the DOM for screen readers but hide it visually to avoid a doubled title. */}
+              <div className="sr-only">
+                Nivara world survey — {enriched.length} districts,{" "}
+                {districts.reduce((n, d) => n + d.topicCount, 0).toLocaleString()} sites
               </div>
 
               {enriched.map((d, i) => {
@@ -145,8 +144,19 @@ export function NivaraWorldMap({ districts }: { districts: District[] }) {
                     >
                       <Glyph tone={d.tone} />
                     </span>
-                    <span className="max-w-[120px] truncate text-[11px] font-medium text-foreground">{d.name}</span>
-                    <span className="text-[10px]" style={{ color: d.curatedTotal > 0 ? "#82c8d8" : "#5c7784" }}>
+                    <span
+                      className="max-w-[128px] truncate text-[11px] font-semibold text-white"
+                      style={{ textShadow: "0 1px 4px rgba(2,10,18,0.95), 0 0 6px rgba(2,10,18,0.85)" }}
+                    >
+                      {d.name}
+                    </span>
+                    <span
+                      className="text-[10px] font-medium"
+                      style={{
+                        color: d.curatedTotal > 0 ? "#8ff0ff" : "#cbe6ee",
+                        textShadow: "0 1px 4px rgba(2,10,18,0.98), 0 0 6px rgba(2,10,18,0.9)",
+                      }}
+                    >
                       {d.curatedTotal > 0 ? `${d.curatedDone}/${d.curatedTotal} online` : `${d.topicCount} to survey`}
                     </span>
                   </button>
