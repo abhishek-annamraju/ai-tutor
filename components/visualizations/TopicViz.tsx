@@ -7,6 +7,7 @@ import InfoEntropy from "./InfoEntropy";
 import CalcTangent from "./CalcTangent";
 import Optimizer from "./Optimizer";
 import DataPrep from "./DataPrep";
+import FeatureEng from "./FeatureEng";
 
 export type TopicVizKind =
   | "distance"
@@ -15,7 +16,8 @@ export type TopicVizKind =
   | "infotheory"
   | "calculus"
   | "optimization"
-  | "dataprep";
+  | "dataprep"
+  | "feature";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -34,6 +36,8 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <Optimizer focus={focus} />;
     case "dataprep":
       return <DataPrep focus={focus} />;
+    case "feature":
+      return <FeatureEng focus={focus} />;
     default:
       return null;
   }
