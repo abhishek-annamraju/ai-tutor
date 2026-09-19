@@ -8,6 +8,7 @@ import CalcTangent from "./CalcTangent";
 import Optimizer from "./Optimizer";
 import DataPrep from "./DataPrep";
 import FeatureEng from "./FeatureEng";
+import Evaluation from "./Evaluation";
 
 export type TopicVizKind =
   | "distance"
@@ -17,7 +18,8 @@ export type TopicVizKind =
   | "calculus"
   | "optimization"
   | "dataprep"
-  | "feature";
+  | "feature"
+  | "evaluation";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -38,6 +40,8 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <DataPrep focus={focus} />;
     case "feature":
       return <FeatureEng focus={focus} />;
+    case "evaluation":
+      return <Evaluation focus={focus} />;
     default:
       return null;
   }
