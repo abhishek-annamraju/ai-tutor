@@ -22,6 +22,7 @@ function proj(gx: number, gy: number, z: number): P {
   return { x: (gx - gy) * TW, y: (gx + gy) * TH - z };
 }
 const pts = (a: P[]) => a.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 
 type Pal = { top: string; left: string; right: string; ghost: string };
 const PALS: Record<string, Pal> = {
@@ -35,164 +36,390 @@ const PALS: Record<string, Pal> = {
   green: { top: "#a6d98b", left: "#7bb56a", right: "#5a9c78", ghost: "#78bfa3" },
 };
 
-const PAL_BY_KIND: Record<BuildingKind, Pal> = {
-  domed: PALS.frostglass,
-  tower: PALS.silver,
-  observatory: PALS.iceblue,
-  reactor: PALS.titan,
-  civic: PALS.frost,
-  greenhouse: PALS.green,
-};
+// A dashed outline + translucent fill used for the "what this will become" ghost silhouette that is
+// always drawn behind the solid parts — so an unbuilt building still clearly reads as its archetype
+// (a dome cluster, a spire, a reactor…), not a bare slab, even over the bright panorama.
+const GHOST = "rgba(214,240,248,0.85)";
+const GHOST_FILL = "rgba(205,235,244,0.14)";
+const gline = (a: P, b: P, o = 0.55) => (
+  <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={GHOST} strokeWidth={0.9} strokeDasharray="3 3" opacity={o} />
+);
 
-const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
+/** A dark, dashed construction-plot pad drawn under every building so the site reads against bright ground. */
+function PlotPad({ e }: { e: number }) {
+  const A = proj(-e, -e, 0);
+  const B = proj(e, -e, 0);
+  const C = proj(e, e, 0);
+  const D = proj(-e, e, 0);
+  return <polygon points={pts([A, B, C, D])} fill="rgba(8,20,30,0.42)" stroke="rgba(122,220,242,0.5)" strokeWidth={1.1} strokeDasharray="5 4" />;
+}
 
-/** An isometric box whose height and opacity grow with its part's build fraction; a dashed ghost at 0. */
-function IsoBox({
-  gx,
-  gy,
-  w,
-  d,
-  z,
-  h,
-  pal,
-  frac,
-}: {
-  gx: number;
-  gy: number;
-  w: number;
-  d: number;
-  z: number;
-  h: number;
-  pal: Pal;
-  frac: number;
-}) {
+// ————————————————————————————— element primitives (ghost outline + solid that grows with `frac`) —————————————————————————————
+
+function Box({ gx, gy, w, d, z, h, pal, frac, windows = false }: { gx: number; gy: number; w: number; d: number; z: number; h: number; pal: Pal; frac: number; windows?: boolean }) {
+  const f = clamp01(frac);
+  const A = proj(gx, gy, z + h);
+  const B = proj(gx + w, gy, z + h);
+  const C = proj(gx + w, gy + d, z + h);
+  const D = proj(gx, gy + d, z + h);
   const Bb = proj(gx + w, gy, z);
   const Cb = proj(gx + w, gy + d, z);
   const Db = proj(gx, gy + d, z);
-  if (frac <= 0.02) {
-    const A = proj(gx, gy, z);
-    return <polygon points={pts([A, Bb, Cb, Db])} fill="none" stroke={pal.ghost} strokeWidth={1} strokeDasharray="4 4" opacity={0.4} />;
+  const Ab = proj(gx, gy, z);
+  let solid: ReactNode = null;
+  if (f > 0.02) {
+    const top = z + h * Math.max(0.18, f);
+    const At = proj(gx, gy, top);
+    const Bt = proj(gx + w, gy, top);
+    const Ct = proj(gx + w, gy + d, top);
+    const Dt = proj(gx, gy + d, top);
+    const fcx = (Bt.x + Ct.x + Cb.x + Bb.x) / 4;
+    const fcy = (Bt.y + Ct.y + Cb.y + Bb.y) / 4;
+    solid = (
+      <g opacity={0.55 + 0.45 * f}>
+        <polygon points={pts([At, Bt, Ct, Dt])} fill={pal.top} stroke="rgba(6,20,32,0.28)" strokeWidth={1} />
+        <polygon points={pts([At, Bt, Ct, Dt])} fill="url(#ncSheen)" />
+        <polygon points={pts([Dt, Ct, Cb, Db])} fill={pal.left} />
+        <polygon points={pts([Dt, Ct, Cb, Db])} fill="url(#ncShadeL)" />
+        <polygon points={pts([Bt, Ct, Cb, Bb])} fill={pal.right} />
+        <polygon points={pts([Bt, Ct, Cb, Bb])} fill="url(#ncShadeR)" />
+        <polyline points={pts([Dt, At, Bt])} fill="none" stroke="#eaf7fa" strokeWidth={1} opacity={0.45} />
+        {windows && f >= 0.999 && <rect x={fcx - 2} y={fcy - 3} width={4} height={6} rx={1} fill="#7adcf2" opacity={0.85} />}
+      </g>
+    );
   }
-  const f = clamp01(frac);
-  const top = z + h * Math.max(0.22, f);
-  const At = proj(gx, gy, top);
-  const Bt = proj(gx + w, gy, top);
-  const Ct = proj(gx + w, gy + d, top);
-  const Dt = proj(gx, gy + d, top);
   return (
-    <g opacity={0.5 + 0.5 * f}>
-      <polygon points={pts([At, Bt, Ct, Dt])} fill={pal.top} stroke="rgba(6,20,32,0.28)" strokeWidth={1} />
-      <polygon points={pts([At, Bt, Ct, Dt])} fill="url(#ncSheen)" />
-      <polygon points={pts([Dt, Ct, Cb, Db])} fill={pal.left} />
-      <polygon points={pts([Dt, Ct, Cb, Db])} fill="url(#ncShadeL)" />
-      <polygon points={pts([Bt, Ct, Cb, Bb])} fill={pal.right} />
-      <polygon points={pts([Bt, Ct, Cb, Bb])} fill="url(#ncShadeR)" />
-      <polyline points={pts([Dt, At, Bt])} fill="none" stroke="#eaf7fa" strokeWidth={1} opacity={0.45} />
-      {f < 0.999 && <polygon points={pts([At, Bt, Ct, Dt])} fill="none" stroke={pal.ghost} strokeWidth={0.8} strokeDasharray="3 3" opacity={0.5} />}
-    </g>
+    <>
+      {f < 0.999 && (
+        <g>
+          <polygon points={pts([D, C, Cb, Db])} fill="rgba(205,235,244,0.06)" />
+          <polygon points={pts([B, C, Cb, Bb])} fill="rgba(205,235,244,0.04)" />
+          <polygon points={pts([A, B, C, D])} fill={GHOST_FILL} stroke={GHOST} strokeWidth={0.9} strokeDasharray="3 3" opacity={0.85} />
+          {gline(B, Bb)}
+          {gline(C, Cb)}
+          {gline(D, Db)}
+          {gline(A, Ab, 0.35)}
+        </g>
+      )}
+      {solid}
+    </>
   );
 }
 
-/** A dome roof that scales with its part's fraction; lights up when the whole building is online. */
-function Dome({ gx, gy, zBase, r, grad, frac, lit }: { gx: number; gy: number; zBase: number; r: number; grad: string; frac: number; lit: boolean }) {
+function DomePart({ gx, gy, zBase, r, grad, frac, lit }: { gx: number; gy: number; zBase: number; r: number; grad: string; frac: number; lit: boolean }) {
   const c = proj(gx, gy, zBase);
   const cx = c.x;
   const cy = c.y;
-  if (frac <= 0.02) {
-    return <ellipse cx={cx} cy={cy} rx={r} ry={r * 0.5} fill="none" stroke="#9fcede" strokeWidth={1} strokeDasharray="4 4" opacity={0.4} />;
-  }
   const f = clamp01(frac);
-  const rr = r * Math.max(0.4, f);
-  const dh = rr * 1.05;
-  const body = `M ${cx - rr} ${cy} C ${cx - rr} ${cy - dh * 0.92} ${cx - rr * 0.4} ${cy - dh} ${cx} ${cy - dh} C ${cx + rr * 0.4} ${cy - dh} ${cx + rr} ${cy - dh * 0.92} ${cx + rr} ${cy} A ${rr} ${rr * 0.5} 0 0 1 ${cx - rr} ${cy} Z`;
+  const path = (rr: number) => {
+    const dh = rr * 1.05;
+    return `M ${cx - rr} ${cy} C ${cx - rr} ${cy - dh * 0.92} ${cx - rr * 0.4} ${cy - dh} ${cx} ${cy - dh} C ${cx + rr * 0.4} ${cy - dh} ${cx + rr} ${cy - dh * 0.92} ${cx + rr} ${cy} A ${rr} ${rr * 0.5} 0 0 1 ${cx - rr} ${cy} Z`;
+  };
   return (
-    <g opacity={0.55 + 0.45 * f}>
-      <ellipse cx={cx} cy={cy} rx={rr} ry={rr * 0.5} fill="rgba(6,20,32,0.3)" />
-      <path d={body} fill={grad} stroke="rgba(11,29,42,0.4)" strokeWidth={1} />
-      <ellipse cx={cx - rr * 0.34} cy={cy - dh * 0.58} rx={rr * 0.22} ry={dh * 0.16} fill="#ffffff" opacity={0.5} />
-      {lit && <circle cx={cx} cy={cy - dh * 0.4} r={rr * 0.5} fill="url(#ncCyan)" opacity={0.6} />}
-    </g>
+    <>
+      {f < 0.999 && <path d={path(r)} fill={GHOST_FILL} stroke={GHOST} strokeWidth={0.9} strokeDasharray="3 3" opacity={0.85} />}
+      {f > 0.02 &&
+        (() => {
+          const rr = r * Math.max(0.4, f);
+          const dh = rr * 1.05;
+          return (
+            <g opacity={0.55 + 0.45 * f}>
+              <ellipse cx={cx} cy={cy} rx={rr} ry={rr * 0.5} fill="rgba(6,20,32,0.3)" />
+              <path d={path(rr)} fill={grad} stroke="rgba(11,29,42,0.4)" strokeWidth={1} />
+              <ellipse cx={cx - rr * 0.34} cy={cy - dh * 0.58} rx={rr * 0.22} ry={dh * 0.16} fill="#ffffff" opacity={0.5} />
+              {lit && <circle cx={cx} cy={cy - dh * 0.4} r={rr * 0.5} fill="url(#ncCyan)" opacity={0.6} />}
+            </g>
+          );
+        })()}
+    </>
   );
 }
 
-/** A cylinder tank (reactor roof) that grows with its fraction. */
-function Tank({ gx, gy, zBase, r, h, frac, lit }: { gx: number; gy: number; zBase: number; r: number; h: number; frac: number; lit: boolean }) {
+function TankPart({ gx, gy, zBase, r, h, frac, lit }: { gx: number; gy: number; zBase: number; r: number; h: number; frac: number; lit: boolean }) {
   const c = proj(gx, gy, zBase);
   const cx = c.x;
   const by = c.y;
-  if (frac <= 0.02) {
-    return <ellipse cx={cx} cy={by} rx={r} ry={r * 0.5} fill="none" stroke="#8a9aa1" strokeWidth={1} strokeDasharray="4 4" opacity={0.4} />;
-  }
-  const f = clamp01(frac);
-  const hh = h * Math.max(0.3, f);
-  const ty = by - hh;
   const ry = r * 0.5;
+  const f = clamp01(frac);
+  const outline = (hh: number) => `M ${cx - r} ${by - hh} L ${cx - r} ${by} A ${r} ${ry} 0 0 0 ${cx + r} ${by} L ${cx + r} ${by - hh} A ${r} ${ry} 0 0 1 ${cx - r} ${by - hh} Z`;
   return (
-    <g opacity={0.55 + 0.45 * f}>
-      <ellipse cx={cx} cy={by} rx={r} ry={ry} fill="rgba(6,20,32,0.35)" />
-      <path d={`M ${cx - r} ${ty} L ${cx - r} ${by} A ${r} ${ry} 0 0 0 ${cx + r} ${by} L ${cx + r} ${ty} A ${r} ${ry} 0 0 1 ${cx - r} ${ty} Z`} fill="url(#ncTank)" />
-      <ellipse cx={cx} cy={ty} rx={r} ry={ry} fill="#dfe7f0" />
-      {lit && <circle cx={cx} cy={ty} r={r * 0.6} fill="url(#ncHeat)" opacity={0.7} />}
-    </g>
+    <>
+      {f < 0.999 && <path d={outline(h)} fill={GHOST_FILL} stroke={GHOST} strokeWidth={0.9} strokeDasharray="3 3" opacity={0.85} />}
+      {f > 0.02 &&
+        (() => {
+          const hh = h * Math.max(0.3, f);
+          const ty = by - hh;
+          return (
+            <g opacity={0.55 + 0.45 * f}>
+              <ellipse cx={cx} cy={by} rx={r} ry={ry} fill="rgba(6,20,32,0.35)" />
+              <path d={`M ${cx - r} ${ty} L ${cx - r} ${by} A ${r} ${ry} 0 0 0 ${cx + r} ${by} L ${cx + r} ${ty} A ${r} ${ry} 0 0 1 ${cx - r} ${ty} Z`} fill="url(#ncTank)" />
+              <ellipse cx={cx} cy={ty} rx={r} ry={ry} fill="#dfe7f0" />
+              <line x1={cx - r * 0.5} y1={ty} x2={cx - r * 0.5} y2={by} stroke="#ffffff" strokeWidth={2} opacity={0.3} />
+              {lit && <circle cx={cx} cy={ty} r={r * 0.6} fill="url(#ncHeat)" opacity={0.7} />}
+            </g>
+          );
+        })()}
+    </>
   );
 }
 
-/**
- * A subdomain building drawn from an ordered list of part fractions (one per topic). Parts fill in
- * order — base pad, then stacked floors, then a roof, then a finial — so finishing topics raises the
- * building piece by piece. Each part is a ghost at 0, partially built mid-way, solid at 100%.
- */
-function drawBuilding(kind: BuildingKind, parts: number[]): ReactNode {
+/** A glass barrel-vault arch (greenhouse) spanning gx..gx+w. */
+function Vault({ gx, gy, zBase, w, frac, lit }: { gx: number; gy: number; zBase: number; w: number; frac: number; lit: boolean }) {
+  const bl = proj(gx, gy, zBase);
+  const br = proj(gx + w, gy, zBase);
+  const cx = (bl.x + br.x) / 2;
+  const cy = (bl.y + br.y) / 2;
+  const r = Math.abs(br.x - bl.x) / 2;
+  const f = clamp01(frac);
+  const arch = (hh: number) => `M ${bl.x} ${bl.y} Q ${cx} ${cy - hh} ${br.x} ${br.y}`;
+  return (
+    <>
+      {f < 0.999 && <path d={`${arch(r * 1.5)} L ${br.x} ${br.y} L ${bl.x} ${bl.y} Z`} fill={GHOST_FILL} stroke={GHOST} strokeWidth={0.9} strokeDasharray="3 3" opacity={0.85} />}
+      {f > 0.02 &&
+        (() => {
+          const hh = r * 1.5 * Math.max(0.35, f);
+          return (
+            <g opacity={0.55 + 0.45 * f}>
+              <path d={`${arch(hh)} L ${br.x} ${br.y} L ${bl.x} ${bl.y} Z`} fill="url(#ncGlassWhite)" stroke="rgba(11,29,42,0.35)" strokeWidth={0.8} />
+              {lit && <circle cx={cx} cy={cy - hh * 0.5} r={r * 0.6} fill="url(#ncCyan)" opacity={0.4} />}
+            </g>
+          );
+        })()}
+    </>
+  );
+}
+
+/** A tilted telescope barrel (observatory). */
+function Scope({ zBase, frac, lit }: { zBase: number; frac: number; lit: boolean }) {
+  const c = proj(0, 0, zBase);
+  const x1 = c.x - 2;
+  const y1 = c.y - 6;
+  const len = 28;
+  const ang = -0.7;
+  const f = clamp01(frac);
+  const gx2 = x1 + Math.cos(ang) * len;
+  const gy2 = y1 + Math.sin(ang) * len;
+  const x2 = x1 + Math.cos(ang) * len * Math.max(0.3, f);
+  const y2 = y1 + Math.sin(ang) * len * Math.max(0.3, f);
+  return (
+    <>
+      {f < 0.999 && <line x1={x1} y1={y1} x2={gx2} y2={gy2} stroke={GHOST} strokeWidth={1} strokeDasharray="3 3" opacity={0.5} />}
+      {f > 0.02 && (
+        <g opacity={0.55 + 0.45 * f}>
+          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#cbd6e6" strokeWidth={5} strokeLinecap="round" />
+          {lit && <circle cx={x2} cy={y2} r={4} fill="url(#ncCyan)" />}
+        </g>
+      )}
+    </>
+  );
+}
+
+/** A flag pole + pennant (civic). */
+function Flag({ gx, gy, zBase, frac, lit }: { gx: number; gy: number; zBase: number; frac: number; lit: boolean }) {
+  const b = proj(gx, gy, zBase);
+  const f = clamp01(frac);
+  const H = 34;
+  const topY = b.y - H * Math.max(0.3, f);
+  return (
+    <>
+      {f < 0.999 && <line x1={b.x} y1={b.y} x2={b.x} y2={b.y - H} stroke={GHOST} strokeWidth={0.8} strokeDasharray="3 3" opacity={0.5} />}
+      {f > 0.02 && (
+        <g opacity={0.55 + 0.45 * f}>
+          <line x1={b.x} y1={b.y} x2={b.x} y2={topY} stroke="#cbd6e6" strokeWidth={2} />
+          <path d={`M ${b.x} ${topY} q 15 3 21 7 q -6 4 -21 7 Z`} fill={lit ? "#5de0e6" : "#8aa0ab"} />
+        </g>
+      )}
+    </>
+  );
+}
+
+/** A small tree/plant used as a greenhouse ground prop. */
+function Tree({ gx, gy, frac, lit }: { gx: number; gy: number; frac: number; lit: boolean }) {
+  const b = proj(gx, gy, 0);
+  const f = clamp01(frac);
+  return (
+    <>
+      {f < 0.999 && <circle cx={b.x} cy={b.y - 11} r={7} fill="none" stroke={GHOST} strokeWidth={0.8} strokeDasharray="3 3" opacity={0.4} />}
+      {f > 0.05 && (
+        <g opacity={0.5 + 0.5 * f}>
+          <line x1={b.x} y1={b.y} x2={b.x} y2={b.y - 8} stroke="#6b5a44" strokeWidth={2} />
+          <circle cx={b.x} cy={b.y - 12} r={6 * Math.max(0.45, f)} fill={lit ? "#7bd08a" : "#4f7d5c"} />
+        </g>
+      )}
+    </>
+  );
+}
+
+// ————————————————————————————— archetypes (each a distinct silhouette; parts fill it piece by piece) —————————————————————————————
+
+/** Split parts into base (index 0), a scalable run of floors, and the last `crownCount` crown parts. */
+function splitParts(parts: number[], crownCount: number) {
   const n = parts.length;
-  const allBuilt = n > 0 && parts.every((p) => p >= 0.999);
-  const pal = PAL_BY_KIND[kind];
+  const cut = Math.max(1, n - crownCount);
+  return { base: parts[0] ?? 0, floors: parts.slice(1, cut), crown: parts.slice(cut) };
+}
+
+function stackFloors(z0: number, fracs: number[], pal: Pal, thin = false): { nodes: ReactNode[]; topZ: number } {
   const nodes: ReactNode[] = [];
-
-  const baseFrac = parts[0] ?? 0;
-  const roofFrac = n >= 2 ? parts[n - 1 >= 3 ? n - 2 : n - 1] : 0;
-  const finialFrac = n >= 3 ? parts[n - 1] : 0;
-  const floorFracs = n >= 4 ? parts.slice(1, n - 2) : parts.slice(1, Math.max(1, n - 1));
-
-  // base pad
-  nodes.push(<IsoBox key="base" gx={-1.6} gy={-1.6} w={3.2} d={3.2} z={0} h={7} pal={PALS.rock} frac={baseFrac} />);
-
-  // stacked floors
-  const floors = floorFracs.length;
-  const FH = Math.max(6, Math.min(16, Math.round(96 / Math.max(1, floors))));
-  let z = 7;
-  floorFracs.forEach((f, k) => {
-    const w = 2.6 - (k / Math.max(1, floors)) * 0.7;
-    nodes.push(<IsoBox key={`f${k}`} gx={-w / 2} gy={-w / 2} w={w} d={w} z={z} h={FH} pal={pal} frac={f} />);
+  const count = fracs.length;
+  const FH = Math.max(6, Math.min(16, Math.round((thin ? 120 : 84) / Math.max(1, count))));
+  let z = z0;
+  fracs.forEach((f, k) => {
+    const bw = thin ? 1.4 : 2.6;
+    const w = bw - (k / Math.max(1, count)) * (thin ? 0.3 : 0.7);
+    nodes.push(<g key={`fl${k}`}>{<Box gx={-w / 2} gy={-w / 2} w={w} d={w} z={z} h={FH} pal={pal} frac={f} windows={thin} />}</g>);
     z += FH;
   });
-  const roofZ = z;
+  return { nodes, topZ: z };
+}
 
-  // roof, varied by building kind
-  if (n >= 2) {
-    if (kind === "reactor") {
-      nodes.push(<Tank key="roof" gx={0} gy={0} zBase={roofZ} r={20} h={34} frac={roofFrac} lit={allBuilt} />);
-    } else if (kind === "tower") {
-      nodes.push(<IsoBox key="roof" gx={-0.7} gy={-0.7} w={1.4} d={1.4} z={roofZ} h={12} pal={PALS.silver} frac={roofFrac} />);
-    } else {
-      nodes.push(<Dome key="roof" gx={0} gy={0} zBase={roofZ} r={24} grad="url(#ncGlassWhite)" frac={roofFrac} lit={allBuilt} />);
-    }
+function groundGlow(id = "ncCyan"): ReactNode {
+  const g = proj(0, 0, 0);
+  return <ellipse key="glow" cx={g.x} cy={g.y} rx={56} ry={16} fill={`url(#${id})`} opacity={0.32} />;
+}
+
+/** Habitat — stacked modules under a cluster of three glass domes. */
+function habitat(parts: number[]): ReactNode {
+  const { base, floors, crown } = splitParts(parts, 3);
+  const lit = parts.every((p) => p >= 0.999);
+  const { nodes, topZ } = stackFloors(7, floors, PALS.frostglass);
+  const domes: [number, number, number][] = [
+    [-0.55, -0.1, 26],
+    [0.55, -0.45, 19],
+    [0.2, 0.55, 16],
+  ];
+  return (
+    <>
+      <PlotPad e={1.9} />
+      <Box gx={-1.7} gy={-1.7} w={3.4} d={3.4} z={0} h={7} pal={PALS.rock} frac={base} />
+      {nodes}
+      {crown.map((f, i) => {
+        const [dx, dy, r] = domes[i] ?? domes[0];
+        return <g key={`d${i}`}><DomePart gx={dx} gy={dy} zBase={topZ} r={r} grad="url(#ncGlass)" frac={f} lit={lit} /></g>;
+      })}
+      {lit && groundGlow()}
+    </>
+  );
+}
+
+/** Observatory — a tower topped by a dome and a tilted scope. */
+function observatory(parts: number[]): ReactNode {
+  const { base, floors, crown } = splitParts(parts, 2);
+  const lit = parts.every((p) => p >= 0.999);
+  const { nodes, topZ } = stackFloors(7, floors, PALS.iceblue);
+  return (
+    <>
+      <PlotPad e={1.6} />
+      <Box gx={-1.4} gy={-1.4} w={2.8} d={2.8} z={0} h={7} pal={PALS.rock} frac={base} />
+      {nodes}
+      <DomePart gx={0} gy={0} zBase={topZ} r={22} grad="url(#ncGlassWhite)" frac={crown[0] ?? 0} lit={lit} />
+      <Scope zBase={topZ + 10} frac={crown[1] ?? 0} lit={lit} />
+      {lit && groundGlow()}
+    </>
+  );
+}
+
+/** Civic hall — a colonnade lifting a central dome with a flag. */
+function civic(parts: number[]): ReactNode {
+  const { base, floors, crown } = splitParts(parts, 2);
+  const lit = parts.every((p) => p >= 0.999);
+  const { nodes, topZ } = stackFloors(7, floors, PALS.frost);
+  const df = clamp01(crown[0] ?? 0);
+  return (
+    <>
+      <PlotPad e={2.1} />
+      <Box gx={-1.9} gy={-1.9} w={3.8} d={3.8} z={0} h={7} pal={PALS.rock} frac={base} />
+      {nodes}
+      {df > 0.02 &&
+        [0, 1, 2, 3, 4].map((i) => {
+          const X = -0.8 + i * 0.4;
+          const b = proj(X, 1.0, topZ);
+          const t = proj(X, 1.0, topZ + 16 * Math.max(0.3, df));
+          return <line key={`col${i}`} x1={b.x} y1={b.y} x2={t.x} y2={t.y} stroke="#dbe9ee" strokeWidth={4} opacity={0.5 + 0.5 * df} />;
+        })}
+      <DomePart gx={0} gy={0} zBase={topZ + 16} r={26} grad="url(#ncGlassWhite)" frac={crown[0] ?? 0} lit={lit} />
+      <Flag gx={0} gy={0} zBase={topZ + 16} frac={crown[1] ?? 0} lit={lit} />
+      {lit && groundGlow()}
+    </>
+  );
+}
+
+/** Greenhouse — a low base under three glass vaults, with trees on the plot. */
+function greenhouse(parts: number[]): ReactNode {
+  const { base, floors, crown } = splitParts(parts, 3);
+  const lit = parts.every((p) => p >= 0.999);
+  const { nodes, topZ } = stackFloors(6, floors, PALS.green);
+  const prog = parts.reduce((s, p) => s + p, 0) / Math.max(1, parts.length);
+  return (
+    <>
+      <PlotPad e={2.1} />
+      <Box gx={-2.0} gy={-1.4} w={4.0} d={2.8} z={0} h={6} pal={PALS.rock} frac={base} />
+      {nodes}
+      {crown.map((f, i) => (
+        <g key={`v${i}`}><Vault gx={-1.7 + i * 1.2} gy={-0.4} zBase={topZ} w={1.1} frac={f} lit={lit} /></g>
+      ))}
+      <Tree gx={-1.9} gy={1.2} frac={prog} lit={lit} />
+      <Tree gx={1.7} gy={1.1} frac={prog} lit={lit} />
+      {lit && groundGlow()}
+    </>
+  );
+}
+
+/** Reactor — a containment stack topped by a cylinder tank flanked by fins. */
+function reactor(parts: number[]): ReactNode {
+  const { base, floors, crown } = splitParts(parts, 3);
+  const lit = parts.every((p) => p >= 0.999);
+  const { nodes, topZ } = stackFloors(7, floors, PALS.titan);
+  return (
+    <>
+      <PlotPad e={1.7} />
+      <Box gx={-1.5} gy={-1.5} w={3.0} d={3.0} z={0} h={7} pal={PALS.titan} frac={base} />
+      {nodes}
+      <TankPart gx={0} gy={0} zBase={topZ} r={22} h={40} frac={crown[0] ?? 0} lit={lit} />
+      <Box gx={-1.75} gy={-0.3} w={0.5} d={1.1} z={topZ} h={24} pal={PALS.slate} frac={crown[1] ?? 0} />
+      <Box gx={1.25} gy={-0.3} w={0.5} d={1.1} z={topZ} h={24} pal={PALS.slate} frac={crown[2] ?? 0} />
+      {lit && groundGlow("ncHeat")}
+    </>
+  );
+}
+
+/** Spire — a tall, thin, windowed tower with a mast + beacon. */
+function spire(parts: number[]): ReactNode {
+  const { base, floors, crown } = splitParts(parts, 1);
+  const lit = parts.every((p) => p >= 0.999);
+  const { nodes, topZ } = stackFloors(7, floors, PALS.frostglass, true);
+  const cf = clamp01(crown[0] ?? 0);
+  const a = proj(0, 0, topZ + 10);
+  const mastTop = a.y - 24 * Math.max(0.3, cf);
+  return (
+    <>
+      <PlotPad e={1.4} />
+      <Box gx={-1.2} gy={-1.2} w={2.4} d={2.4} z={0} h={7} pal={PALS.titan} frac={base} />
+      {nodes}
+      <Box gx={-0.5} gy={-0.5} w={1.0} d={1.0} z={topZ} h={10} pal={PALS.silver} frac={crown[0] ?? 0} />
+      {cf > 0.02 && <line x1={a.x} y1={a.y} x2={a.x} y2={mastTop} stroke="#cbd6e6" strokeWidth={2} opacity={0.5 + 0.5 * cf} />}
+      {cf >= 0.999 && <circle cx={a.x} cy={mastTop} r={5} fill="url(#ncCyan)" />}
+      {lit && groundGlow()}
+    </>
+  );
+}
+
+function drawBuilding(kind: BuildingKind, parts: number[]): ReactNode {
+  switch (kind) {
+    case "observatory":
+      return observatory(parts);
+    case "civic":
+      return civic(parts);
+    case "greenhouse":
+      return greenhouse(parts);
+    case "reactor":
+      return reactor(parts);
+    case "spire":
+      return spire(parts);
+    case "habitat":
+    default:
+      return habitat(parts);
   }
-
-  // finial: a mast + beacon on top
-  if (n >= 3 && finialFrac > 0.02) {
-    const a = proj(0, 0, roofZ);
-    const mastTop = a.y - 26 - 22 * clamp01(finialFrac);
-    nodes.push(<line key="mast" x1={a.x} y1={a.y - 26} x2={a.x} y2={mastTop} stroke="#cbd6e6" strokeWidth={2} opacity={0.5 + 0.5 * clamp01(finialFrac)} />);
-    if (finialFrac >= 0.999) nodes.push(<circle key="beacon" cx={a.x} cy={mastTop} r={5} fill="url(#ncCyan)" />);
-  }
-
-  // operational ground glow once every part is online
-  if (allBuilt) {
-    const g = proj(0, 0, 0);
-    nodes.push(<ellipse key="glow" cx={g.x} cy={g.y} rx={56} ry={16} fill="url(#ncCyan)" opacity={0.32} />);
-  }
-
-  return <>{nodes}</>;
 }
 
 /** Catmull-Rom → cubic-bezier smooth path through the building ground points. */
@@ -212,7 +439,6 @@ function smoothPath(points: P[]): string {
 type BuildingData = {
   sub: Subdomain;
   kind: BuildingKind;
-  accent: string;
   pos: { x: number; y: number; scale: number };
   parts: number[];
   built: number;
@@ -231,11 +457,11 @@ export function NivaraColony() {
   const layout = buildingLayout(subs.length);
 
   const buildings: BuildingData[] = subs.map((sub, i) => {
-    const { kind, accent } = buildingStyle(sub, i);
+    const { kind } = buildingStyle(sub, i);
     const parts = sub.topics.map((t) => (mounted ? masteryBuckets(concepts[t.slug]).learn / 100 : 0));
     const built = parts.filter((p) => p >= 0.999).length;
     const nextTopic = sub.topics.find((t, idx) => t.hasLesson && parts[idx] < 0.999);
-    return { sub, kind, accent, pos: layout[i], parts, built, total: sub.topics.length, nextSlug: nextTopic?.slug };
+    return { sub, kind, pos: layout[i], parts, built, total: sub.topics.length, nextSlug: nextTopic?.slug };
   });
 
   const totalParts = buildings.reduce((s, b) => s + b.total, 0);
@@ -291,6 +517,11 @@ export function NivaraColony() {
             <linearGradient id="ncShadeR" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#0b1d2a" stopOpacity="0.08" />
               <stop offset="100%" stopColor="#0b1d2a" stopOpacity="0.44" />
+            </linearGradient>
+            <linearGradient id="ncGlass" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0%" stopColor="#d9f2f5" />
+              <stop offset="45%" stopColor="#a7d6e2" />
+              <stop offset="100%" stopColor="#5a97a8" />
             </linearGradient>
             <linearGradient id="ncGlassWhite" x1="0" y1="0" x2="0.4" y2="1">
               <stop offset="0%" stopColor="#f2fbfd" />

@@ -20,18 +20,20 @@ export function getActiveArea(lastSlug?: string): string {
 }
 
 /** A building's silhouette family and accent colour, so the subdomains in an area read as distinct. */
-export type BuildingKind = "domed" | "tower" | "observatory" | "reactor" | "civic" | "greenhouse";
+export type BuildingKind = "habitat" | "observatory" | "civic" | "greenhouse" | "reactor" | "spire";
 export type BuildingStyle = { kind: BuildingKind; accent: string };
 
+// Subdomains are matched to distinct archetypes; topic counts influence the pick (the 15-topic
+// Optimization gets the tall spire, the 5-topic Similarity & Distance the compact observatory).
 const STYLE_BY_SLUG: Record<string, BuildingStyle> = {
-  "linear-algebra": { kind: "domed", accent: "#7adcf2" },
+  "linear-algebra": { kind: "habitat", accent: "#7adcf2" },
   "similarity-distance": { kind: "observatory", accent: "#9cc7d6" },
   probability: { kind: "civic", accent: "#a6d98b" },
-  "information-theory": { kind: "tower", accent: "#c6a6f2" },
+  "information-theory": { kind: "greenhouse", accent: "#8fe0b0" },
   calculus: { kind: "reactor", accent: "#f3b562" },
-  optimization: { kind: "greenhouse", accent: "#5de0e6" },
+  optimization: { kind: "spire", accent: "#c6a6f2" },
 };
-const KIND_CYCLE: BuildingKind[] = ["domed", "observatory", "tower", "civic", "reactor", "greenhouse"];
+const KIND_CYCLE: BuildingKind[] = ["habitat", "observatory", "civic", "greenhouse", "reactor", "spire"];
 
 /** Style for a subdomain building — known subdomains get a hand-picked look, others cycle for variety. */
 export function buildingStyle(sub: Subdomain, index: number): BuildingStyle {
