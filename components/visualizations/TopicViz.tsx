@@ -9,6 +9,7 @@ import Optimizer from "./Optimizer";
 import DataPrep from "./DataPrep";
 import FeatureEng from "./FeatureEng";
 import Evaluation from "./Evaluation";
+import Regression from "./Regression";
 
 export type TopicVizKind =
   | "distance"
@@ -19,7 +20,8 @@ export type TopicVizKind =
   | "optimization"
   | "dataprep"
   | "feature"
-  | "evaluation";
+  | "evaluation"
+  | "regression";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -42,6 +44,8 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <FeatureEng focus={focus} />;
     case "evaluation":
       return <Evaluation focus={focus} />;
+    case "regression":
+      return <Regression focus={focus} />;
     default:
       return null;
   }
