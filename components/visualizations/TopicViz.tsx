@@ -12,6 +12,7 @@ import Evaluation from "./Evaluation";
 import Regression from "./Regression";
 import Trees from "./Trees";
 import KNN from "./KNN";
+import SVM from "./SVM";
 
 export type TopicVizKind =
   | "distance"
@@ -25,7 +26,8 @@ export type TopicVizKind =
   | "evaluation"
   | "regression"
   | "trees"
-  | "knn";
+  | "knn"
+  | "svm";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -54,6 +56,8 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <Trees focus={focus} />;
     case "knn":
       return <KNN focus={focus} />;
+    case "svm":
+      return <SVM focus={focus} />;
     default:
       return null;
   }
