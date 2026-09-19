@@ -7,13 +7,11 @@ import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { MasteryRing } from "@/components/ui/ProgressBar";
 import { NivaraColony } from "@/components/home/NivaraColony";
-import { SubdomainStructures } from "@/components/world/SubdomainStructures";
 import { PlanetBackdrop } from "@/components/ui/PlanetBackdrop";
 import { useActivePlanet } from "@/lib/planet-store";
 import { MASTERY_THRESHOLD, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { CLUSTERS, CONCEPT_ORDER, getConcept } from "@/lib/concepts";
-import { STRUCTURE_TRACKS } from "@/lib/topics";
 import { CHALLENGES } from "@/lib/challenges";
 
 const fadeUp = {
@@ -195,34 +193,14 @@ export default function HomePage() {
             View all concepts →
           </Link>
         </div>
-        <NivaraColony nextUpSlug={nextUpSlug} />
+        <NivaraColony />
         <p className="mt-3 text-sm text-muted">
-          Each structure above is one of the twelve showcase concepts. It rises from bare plot to fully operational as you
-          master it — hover a marker to see what it is, click to build it.{" "}
+          This is your current area — one building per subdomain, and each building rises part by part as you master its
+          topics. Hover a building to see its progress, click to build the next part.{" "}
           <Link href="/world" className="text-accent hover:underline">
             Survey the whole world →
           </Link>
         </p>
-
-        {/* District structures — the scalable Part-B model, so every subdomain topic you master surfaces
-            here too (not just the twelve showcase systems in the panorama above). */}
-        <div className="mt-8 rounded-2xl border border-border bg-surface/40 p-5 sm:p-6">
-          <div className="flex items-baseline justify-between gap-2">
-            <h3 className="text-base font-semibold">Structures rising in your districts</h3>
-            <Link href="/world" className="shrink-0 text-sm text-accent hover:underline">
-              Open the world map →
-            </Link>
-          </div>
-          <p className="mt-1 text-sm text-muted">
-            Each activated subdomain is its own structure that gains a part every time you master one of its topics.
-          </p>
-          {[...STRUCTURE_TRACKS].map((track) => (
-            <div key={track} className="mt-5">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted">{track}</p>
-              <SubdomainStructures track={track} hideIntro />
-            </div>
-          ))}
-        </div>
       </motion.section>
 
       {/* Practice */}

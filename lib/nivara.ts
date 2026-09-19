@@ -1,54 +1,54 @@
-import { MASTERY_THRESHOLD } from "@/lib/mastery";
-import type { ConceptSlug } from "@/lib/concepts";
+import { STRUCTURE_TRACKS, findSubTopic, type Subdomain } from "@/lib/topics";
 
-/** The world's fiction: an icy planet the learner awakens by mastering AI/ML, guided by the colony AI. */
+/** The world's fiction: a planet the learner awakens by mastering AI/ML, guided by the colony AI. */
 export const WORLD_NAME = "Nivara";
 export const TUTOR_NAME = "Veda";
 
-export type NivaraArchetype =
-  | "habitat"
-  | "hangar"
-  | "observatory"
-  | "reactor"
-  | "greenhouse"
-  | "solar"
-  | "skyscraper"
-  | "civic"
-  | "hospital"
-  | "school"
-  | "arena"
-  | "spaceport";
-
-export type NivaraPlot = {
-  archetype: NivaraArchetype;
-  /** Structure name shown on hover. */
-  name: string;
-  /** Position on the colony scene, in the scene's 1200×560 viewBox coordinates. */
-  x: number;
-  y: number;
-  scale: number;
-};
-
-/** Build stage 0–3 derived from a concept's overall mastery, keyed off the shared threshold. */
-export function getBuildStage(overall: number): 0 | 1 | 2 | 3 {
-  if (overall >= MASTERY_THRESHOLD) return 3; // fully operational
-  if (overall >= 34) return 2; // structure up
-  if (overall > 0) return 1; // foundation laid
-  return 0; // bare ice
+/**
+ * The colony scene shows a single "area" — the track the learner is currently building. Each subdomain
+ * in that track is one building, and each of its topics is one part of that building (see the colony
+ * scene in components/home/NivaraColony.tsx and docs/STRUCTURE_SCALING.md).
+ */
+export function getActiveArea(lastSlug?: string): string {
+  const tracks = [...STRUCTURE_TRACKS];
+  const fallback = tracks[0];
+  if (lastSlug) {
+    const found = findSubTopic(lastSlug);
+    if (found && STRUCTURE_TRACKS.has(found.subdomain.track)) return found.subdomain.track;
+  }
+  return fallback;
 }
 
-/** Concept → colony structure, a settlement climbing from the crash site toward the spaceport home. */
-export const NIVARA_PLOTS: Record<ConceptSlug, NivaraPlot> = {
-  vectors: { archetype: "habitat", name: "Habitat domes", x: 175, y: 452, scale: 1.05 },
-  matrices: { archetype: "hangar", name: "Assembly bay", x: 330, y: 402, scale: 1 },
-  "dot-product": { archetype: "observatory", name: "Observatory", x: 470, y: 442, scale: 1 },
-  derivatives: { archetype: "reactor", name: "Fusion reactor", x: 300, y: 320, scale: 0.95 },
-  "probability-distributions": { archetype: "greenhouse", name: "Cryo-greenhouse", x: 500, y: 338, scale: 1 },
-  "loss-functions": { archetype: "solar", name: "Solar array", x: 640, y: 398, scale: 1 },
-  "gradient-descent": { archetype: "skyscraper", name: "Signal spire", x: 660, y: 300, scale: 0.95 },
-  "linear-regression": { archetype: "civic", name: "Colony hall", x: 795, y: 356, scale: 1 },
-  classification: { archetype: "hospital", name: "Med bay", x: 820, y: 262, scale: 0.95 },
-  overfitting: { archetype: "school", name: "Academy", x: 950, y: 316, scale: 0.95 },
-  "neural-networks": { archetype: "arena", name: "Neural dome", x: 1000, y: 222, scale: 1.05 },
-  backpropagation: { archetype: "spaceport", name: "Ascent spaceport", x: 1095, y: 288, scale: 1 },
+/** A building's silhouette family and accent colour, so the subdomains in an area read as distinct. */
+export type BuildingKind = "domed" | "tower" | "observatory" | "reactor" | "civic" | "greenhouse";
+export type BuildingStyle = { kind: BuildingKind; accent: string };
+
+const STYLE_BY_SLUG: Record<string, BuildingStyle> = {
+  "linear-algebra": { kind: "domed", accent: "#7adcf2" },
+  "similarity-distance": { kind: "observatory", accent: "#9cc7d6" },
+  probability: { kind: "civic", accent: "#a6d98b" },
+  "information-theory": { kind: "tower", accent: "#c6a6f2" },
+  calculus: { kind: "reactor", accent: "#f3b562" },
+  optimization: { kind: "greenhouse", accent: "#5de0e6" },
 };
+const KIND_CYCLE: BuildingKind[] = ["domed", "observatory", "tower", "civic", "reactor", "greenhouse"];
+
+/** Style for a subdomain building — known subdomains get a hand-picked look, others cycle for variety. */
+export function buildingStyle(sub: Subdomain, index: number): BuildingStyle {
+  return STYLE_BY_SLUG[sub.slug] ?? { kind: KIND_CYCLE[index % KIND_CYCLE.length], accent: "#7adcf2" };
+}
+
+/**
+ * Ground positions for N buildings, distributed along the panorama's flat mid-band and receding toward
+ * the horizon (scene space is 2000×667, matching /…/colony.webp). Works for any building count.
+ */
+export function buildingLayout(count: number): { x: number; y: number; scale: number }[] {
+  return Array.from({ length: count }, (_, i) => {
+    const t = count <= 1 ? 0.5 : i / (count - 1);
+    return {
+      x: 300 + t * 1320,
+      y: 512 - t * 118,
+      scale: 0.9 - t * 0.32,
+    };
+  });
+}
