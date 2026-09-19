@@ -6,8 +6,16 @@ import ProbBayes from "./ProbBayes";
 import InfoEntropy from "./InfoEntropy";
 import CalcTangent from "./CalcTangent";
 import Optimizer from "./Optimizer";
+import DataPrep from "./DataPrep";
 
-export type TopicVizKind = "distance" | "linalg" | "probability" | "infotheory" | "calculus" | "optimization";
+export type TopicVizKind =
+  | "distance"
+  | "linalg"
+  | "probability"
+  | "infotheory"
+  | "calculus"
+  | "optimization"
+  | "dataprep";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -24,6 +32,8 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <CalcTangent focus={focus} />;
     case "optimization":
       return <Optimizer focus={focus} />;
+    case "dataprep":
+      return <DataPrep focus={focus} />;
     default:
       return null;
   }
