@@ -52,6 +52,28 @@ const LESSONS: TopicLesson[] = [
     example: "On a map, Euclidean is the crow's flight; Manhattan is what your car drives along the streets — usually longer.",
     whereUsed: "k-NN, k-means, vector search and anomaly detection all rank or group points by a distance metric — the choice quietly defines what 'similar' means.",
     viz: "distance", focus: "all", interactPrompt: "When would Euclidean and Manhattan distance disagree about which point is closer?",
+    context: { hook: "Two songs, two customers, two molecules — 'how alike?' has to become a single number before a machine can act on it.", question: "What makes a fair, trustworthy way to score how far apart two things are?" },
+    visualizeIntro: "Drag the points and switch metrics — watch how each measure ranks 'closest' differently.",
+    predict: {
+      question: "A valid distance metric must always satisfy which of these?",
+      options: ["d(a,b) is never negative and d(a,a)=0", "d(a,b) can be negative", "d(a,a) must equal 1", "d(a,b) ≠ d(b,a) always"],
+      correctIndex: 0,
+      reveal: "Every metric obeys non-negativity, identity (d(a,a)=0), symmetry and the triangle inequality — those axioms are what make 'distance' meaningful.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "You want to recommend a song similar to one I love. What do you actually compute?", payoff: "A distance between their feature vectors — the smallest distance is the closest match." },
+      { level: "ml", label: "In ML", setup: "k-NN classifies a new point by its neighbors. What silently defines 'neighbor'?", payoff: "The distance metric you chose — swap Euclidean for cosine and the neighbors, and the prediction, can change." },
+      { level: "real-world", label: "Real-world", setup: "Fraud detection flags transactions unlike the norm. What is 'unlike'?", payoff: "A large distance from the cluster of normal behavior — the metric decides what counts as anomalous." },
+    ],
+    missionChallenge: {
+      scenario: "Your k-NN model works on tidy data but fails badly once you add a feature measured in a huge unit (income in dollars).",
+      task: "What's the most likely culprit?",
+      options: [
+        { label: "The distance is dominated by the large-scale feature; standardize features first", correct: true, explanation: "Distances add up raw coordinate gaps, so a feature ranging into the thousands drowns out the rest until you rescale them to comparable ranges." },
+        { label: "k-NN can't use more than three features", correct: false, explanation: "k-NN handles many features; the problem is scale, not count." },
+        { label: "You need a deeper neural net", correct: false, explanation: "The fix is preprocessing (standardization), not a bigger model." },
+      ],
+    },
   }),
   L({
     slug: "euclidean-distance", title: "Euclidean Distance", emoji: "📐", subdomainName: "Similarity & Distance",
@@ -61,6 +83,28 @@ const LESSONS: TopicLesson[] = [
     example: "Two songs as (tempo, loudness): the straight-line gap is how different they feel overall, weighting a big tempo gap heavily.",
     whereUsed: "The default in k-means and k-NN, and the L2 term behind least-squares. It assumes comparable scales, so features usually need standardizing first.",
     viz: "distance", focus: "euclidean", interactPrompt: "Why does Euclidean distance care so much about one very large difference in a single dimension?",
+    context: { hook: "Pythagoras drew it on a triangle 2,500 years ago; your recommender uses it a billion times a day.", question: "What's the most natural way to measure the straight-line gap between two points in any number of dimensions?" },
+    visualizeIntro: "Move the points; the Euclidean readout is the length of the straight line between them — squared gaps summed, then square-rooted.",
+    predict: {
+      question: "Two points differ by 1 in each of ten dimensions, or by 10 in a single dimension. Which has the larger Euclidean distance?",
+      options: ["The single gap of 10", "The ten gaps of 1", "They're equal", "It depends on the order"],
+      correctIndex: 0,
+      reveal: "√(10²)=10 beats √(10×1²)=√10≈3.16. Squaring makes one big gap dominate many small ones — Euclidean is sensitive to a large difference in any single dimension.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "On a map, how far is it 'as the crow flies'?", payoff: "That straight-line hop is exactly Euclidean distance." },
+      { level: "ml", label: "In ML", setup: "k-means assigns each point to the nearest centroid. By which distance, by default?", payoff: "Euclidean — which is why k-means implicitly assumes roughly spherical, comparably-scaled clusters." },
+      { level: "real-world", label: "Real-world", setup: "Two sensors read nearly identical except one spikes once. What does Euclidean distance do?", payoff: "It jumps, because the squared spike dominates — great for catching outliers, risky if the spike is noise." },
+    ],
+    missionChallenge: {
+      scenario: "You compute Euclidean distance over features where one ranges 0–1 and another 0–100000.",
+      task: "What happens?",
+      options: [
+        { label: "The large-range feature dominates the distance; standardize the features first", correct: true, explanation: "Squared gaps in the 0–100000 feature swamp everything else, so the metric effectively ignores the small-scale feature until you rescale." },
+        { label: "Euclidean distance automatically ignores large features", correct: false, explanation: "It's the opposite — large-scale features dominate unless you normalize." },
+        { label: "Nothing — Euclidean handles scale on its own", correct: false, explanation: "Euclidean has no built-in scaling; preprocessing is required." },
+      ],
+    },
   }),
   L({
     slug: "manhattan-distance", title: "Manhattan Distance", emoji: "🚕", subdomainName: "Similarity & Distance",
@@ -70,6 +114,28 @@ const LESSONS: TopicLesson[] = [
     example: "Google-Maps driving distance in a gridded city: two avenues over and three streets up is 5 blocks, whatever the diagonal says.",
     whereUsed: "Preferred in very high dimensions and underlies L1 regularization (Lasso), which drives weights to exactly zero.",
     viz: "distance", focus: "manhattan", interactPrompt: "When is summing absolute gaps (Manhattan) more honest than the straight-line distance?",
+    context: { hook: "You can't drive diagonally through a city block — and sometimes your data can't either.", question: "When the only moves are along the axes, how should you measure distance?" },
+    visualizeIntro: "Move the points; the Manhattan readout sums the absolute gap along each axis — the blocks you'd actually walk.",
+    predict: {
+      question: "For the same two points, Manhattan distance is usually ____ the Euclidean distance.",
+      options: ["greater than or equal to", "always less than", "always equal to", "always exactly double"],
+      correctIndex: 0,
+      reveal: "Walking the grid can't beat the diagonal shortcut, so Manhattan ≥ Euclidean, with equality only when the points share a row or column.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "How far will a taxi actually drive across a gridded city?", payoff: "The sum of blocks east/west plus north/south — Manhattan distance, longer than the crow's flight." },
+      { level: "ml", label: "In ML", setup: "In very high dimensions, distances become unhelpfully similar. What sometimes helps?", payoff: "Manhattan (L1) can separate points a little better than Euclidean when dimensionality is very high." },
+      { level: "real-world", label: "Real-world", setup: "Lasso regression uses the Manhattan-style (L1) penalty. What's the effect?", payoff: "It drives many coefficients to exactly zero — feature selection, from the diamond geometry of L1." },
+    ],
+    missionChallenge: {
+      scenario: "You need a distance that's robust to a few wildly outlying coordinates.",
+      task: "Euclidean or Manhattan?",
+      options: [
+        { label: "Manhattan — it sums absolute gaps, so one outlier isn't squared into dominance", correct: true, explanation: "L1 grows linearly with each gap, so a single extreme coordinate has far less pull than under Euclidean's squaring." },
+        { label: "Euclidean — squaring makes it robust", correct: false, explanation: "Squaring does the opposite; it amplifies outliers." },
+        { label: "Neither can handle outliers", correct: false, explanation: "Manhattan is a standard choice precisely because it's more outlier-tolerant." },
+      ],
+    },
   }),
   L({
     slug: "cosine-similarity", title: "Cosine Similarity", emoji: "🧭", subdomainName: "Similarity & Distance",
@@ -79,6 +145,28 @@ const LESSONS: TopicLesson[] = [
     example: "Compare papers by word-frequency vectors: a long paper and a short abstract on the same subject have high cosine similarity despite a large Euclidean gap.",
     whereUsed: "The default for embeddings in semantic search, RAG retrieval and recommendation — magnitude (length) shouldn't count, only direction (meaning).",
     viz: "distance", focus: "cosine", interactPrompt: "Why can two points be far apart in Euclidean distance yet have cosine similarity near 1?",
+    context: { hook: "A one-line tweet and a 900-page book can be about exactly the same thing. Straight-line distance says they're miles apart.", question: "How do you compare meaning while ignoring sheer size or length?" },
+    visualizeIntro: "Rotate and rescale the vectors — cosine similarity tracks only the angle between them, not their lengths.",
+    predict: {
+      question: "You double the length of one vector but keep its direction. Its cosine similarity to another vector…",
+      options: ["Stays exactly the same", "Doubles", "Halves", "Drops to zero"],
+      correctIndex: 0,
+      reveal: "Cosine normalizes away magnitude, so scaling a vector doesn't change its angle — the similarity is unchanged. That's why it's the default for length-varying text embeddings.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A short abstract and a long paper on the same topic — similar or not?", payoff: "Cosine says very similar (same direction); Euclidean would call them far apart because of length." },
+      { level: "ml", label: "In ML", setup: "RAG retrieves passages for a query embedding. What score ranks them?", payoff: "Cosine similarity between query and passage embeddings — meaning over magnitude." },
+      { level: "real-world", label: "Real-world", setup: "A recommender compares users by what they rate, not how much. Which measure fits?", payoff: "Cosine — a heavy rater and a light rater with the same tastes still point the same way." },
+    ],
+    missionChallenge: {
+      scenario: "Your semantic search keeps ranking long documents above short, exact matches.",
+      task: "Likely cause?",
+      options: [
+        { label: "You're ranking by Euclidean distance / raw dot product; use cosine to remove the length bias", correct: true, explanation: "Longer documents have larger vectors, so magnitude-sensitive scores favor them; cosine compares direction only and fixes it." },
+        { label: "The embeddings are too small", correct: false, explanation: "Dimension size isn't the issue — the score is length-biased." },
+        { label: "You simply need more search results", correct: false, explanation: "Returning more results won't correct the ranking bias." },
+      ],
+    },
   }),
   L({
     slug: "mahalanobis-distance", title: "Mahalanobis Distance", emoji: "🎯", subdomainName: "Similarity & Distance",
@@ -88,6 +176,28 @@ const LESSONS: TopicLesson[] = [
     example: "2.0 m tall and 55 kg are each plausible, but that combination is far from the height–weight cloud — Mahalanobis flags it where Euclidean wouldn't.",
     whereUsed: "Anomaly and fraud detection, and Gaussian models — it's the exponent inside a multivariate normal, i.e. how 'surprising' a point is.",
     viz: "distance", focus: "mahalanobis", interactPrompt: "How can a point be a Mahalanobis outlier even though each coordinate looks normal on its own?",
+    context: { hook: "6-foot-tall and 100 pounds are each perfectly ordinary. Together they'd stop a doctor cold.", question: "How do you measure 'unusual' for a whole cloud of correlated data, not one axis at a time?" },
+    visualizeIntro: "Watch how distance stretches along the data's spread — points off the correlation's grain are 'far' even when nearby in raw units.",
+    predict: {
+      question: "Mahalanobis distance differs from Euclidean because it accounts for…",
+      options: ["The data's spread and correlations (covariance)", "Only the mean", "The number of points", "Nothing — it's identical"],
+      correctIndex: 0,
+      reveal: "It divides by the covariance, reshaping space so 'far' means far along the directions the data actually varies — Euclidean distance on whitened data.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Height 2.0m and weight 55kg — each plausible. Should you flag it?", payoff: "Yes — Mahalanobis flags the combination as far from the height–weight cloud, though each number alone is fine." },
+      { level: "ml", label: "In ML", setup: "You model normal behavior as a Gaussian and score anomalies. What's the score?", payoff: "Mahalanobis distance from the mean — it's literally the exponent inside a multivariate normal." },
+      { level: "real-world", label: "Real-world", setup: "Two features are strongly correlated; a point breaks that correlation and Euclidean misses it. Why?", payoff: "Euclidean ignores the correlation; Mahalanobis rescales by covariance and catches the off-trend point." },
+    ],
+    missionChallenge: {
+      scenario: "Your anomaly detector uses Euclidean distance and misses fraud that breaks the usual relationship between two correlated features.",
+      task: "Best fix?",
+      options: [
+        { label: "Use Mahalanobis distance so correlations between features are accounted for", correct: true, explanation: "By dividing out the covariance it measures how unusual a point is for the data's actual shape, catching off-correlation points Euclidean treats as normal." },
+        { label: "Increase the Euclidean threshold", correct: false, explanation: "A higher threshold just misses more anomalies; it doesn't add correlation awareness." },
+        { label: "Drop one of the correlated features", correct: false, explanation: "That discards the very relationship whose violation signals the fraud." },
+      ],
+    },
   }),
 
   // ————————————————————————————— Linear Algebra —————————————————————————————
@@ -318,6 +428,28 @@ const LESSONS: TopicLesson[] = [
     example: "The chance of rain is one number; the chance of rain given dark clouds is higher — the condition changes the estimate.",
     whereUsed: "Every predictive model estimates P(label | features); it's the backbone of classification and language modeling.",
     viz: "probability", focus: "conditional", interactPrompt: "Why can P(A|B) be very different from P(B|A)?",
+    context: { hook: "'Chance of rain: 20%.' Then you see black clouds roll in. That number just changed — how?", question: "How does learning one fact rewrite the probability of another?" },
+    visualizeIntro: "Restrict to the world where B happened, then re-measure A's share inside it — that's the conditional.",
+    predict: {
+      question: "P(rain | dark clouds) versus P(dark clouds | rain) — are they the same?",
+      options: ["No, they can be very different", "Yes, always equal", "Only in summer", "They must sum to 1"],
+      correctIndex: 0,
+      reveal: "Conditioning isn't symmetric: dark clouds almost always accompany rain, but plenty of dark-cloud days stay dry — so P(A|B) ≠ P(B|A) in general.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "You drew a red card. Now, chance it's a heart?", payoff: "P(heart | red) = 1/2 — the condition shrank the deck to 26 red cards, half of them hearts." },
+      { level: "ml", label: "In ML", setup: "A classifier outputs P(spam | words). What kind of quantity is that?", payoff: "A conditional probability — the label's chance given the observed features." },
+      { level: "real-world", label: "Real-world", setup: "A test comes back positive. Chance you're actually sick?", payoff: "P(sick | positive) — and it depends heavily on how common the disease is, not just the test's accuracy." },
+    ],
+    missionChallenge: {
+      scenario: "A rare disease (1% of people) has a test that's positive for 90% of sick people and 10% of healthy people. A patient tests positive.",
+      task: "Roughly how likely are they to be sick?",
+      options: [
+        { label: "Under 10% — most positives come from the large healthy group", correct: true, explanation: "Out of 1000 people, ~9 true positives vs ~99 false positives, so P(sick | positive) ≈ 9/108 — well under 10%." },
+        { label: "About 90% — that's the test's accuracy", correct: false, explanation: "90% is P(positive | sick); the base rate flips the answer via conditioning." },
+        { label: "Exactly 50%", correct: false, explanation: "Nothing here forces symmetry; the low base rate dominates." },
+      ],
+    },
   }),
   L({
     slug: "bayes-theorem", title: "Bayes Theorem", emoji: "🔄", subdomainName: "Probability",
@@ -327,6 +459,28 @@ const LESSONS: TopicLesson[] = [
     example: "A 99%-accurate test for a rare disease still yields a low chance of actually being sick — the low base rate dominates (try it in the viz).",
     whereUsed: "Spam filters, medical diagnosis, A/B testing, and any system that updates beliefs as data arrives.",
     viz: "probability", focus: "bayes", interactPrompt: "With a rare base rate, why does even a very accurate test leave the posterior low?",
+    context: { hook: "A test is 99% accurate and you test positive for a rare disease. Most people guess you're almost certainly sick. Most people are wrong.", question: "How should a single piece of evidence actually update what you believe?" },
+    visualizeIntro: "Set the base rate and test accuracy, then read the posterior — watch a rare prior keep it low despite a strong test.",
+    predict: {
+      question: "For a very rare disease, a positive result from a 99%-accurate test makes you…",
+      options: ["Still probably healthy", "Almost certainly sick", "Exactly 99% likely sick", "Impossible to say"],
+      correctIndex: 0,
+      reveal: "With a tiny base rate, the many false positives from the huge healthy group swamp the few true positives — Bayes shows the posterior stays low.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "You believe a coin is fair, then see 8 heads in 8 flips. Now?", payoff: "Bayes shifts your belief strongly toward 'biased' — enough evidence overturns a mild prior." },
+      { level: "ml", label: "In ML", setup: "A naive Bayes spam filter sees the word 'lottery'. What does it update?", payoff: "P(spam | words) via Bayes — the prior spam rate times how spam-typical those words are." },
+      { level: "real-world", label: "Real-world", setup: "Two hypotheses fit the data equally well; one was far more plausible beforehand. Which wins?", payoff: "The one with the higher prior — Bayes weights the likelihood by the prior." },
+    ],
+    missionChallenge: {
+      scenario: "Your rare-event classifier has 99% accuracy, but its positive predictions are usually wrong in production.",
+      task: "What's the explanation?",
+      options: [
+        { label: "The base rate is tiny, so false positives dominate the true ones — low precision despite high accuracy", correct: true, explanation: "When positives are rare, even a small false-positive rate produces more false than true positives, so precision collapses." },
+        { label: "The model is underfitting", correct: false, explanation: "The metric mismatch is about base rates, not model capacity." },
+        { label: "Accuracy and precision are the same thing", correct: false, explanation: "They diverge sharply under class imbalance — that's the whole point here." },
+      ],
+    },
   }),
   L({
     slug: "likelihood", title: "Likelihood", emoji: "🎚️", subdomainName: "Probability",
@@ -336,6 +490,28 @@ const LESSONS: TopicLesson[] = [
     example: "Flipped 7 heads in 10 tosses: a coin with p=0.7 has higher likelihood of that outcome than a fair p=0.5 coin.",
     whereUsed: "The scoring function behind fitting almost every statistical model, and the log-likelihood is what most training objectives maximize.",
     viz: "probability", focus: "likelihood", interactPrompt: "What's the difference between the probability of the data and the likelihood of a model?",
+    context: { hook: "You flipped 7 heads in 10 tries. Which coin — fair, or biased — most plausibly did that?", question: "Given data you've already seen, how do you score which model produced it?" },
+    visualizeIntro: "Slide the model's parameter and watch how well it 'explains' the fixed data — the peak is the most likely setting.",
+    predict: {
+      question: "You saw 7 heads in 10 flips. Which coin gives that outcome the highest likelihood?",
+      options: ["p = 0.7", "p = 0.5", "p = 0.1", "p = 1.0"],
+      correctIndex: 0,
+      reveal: "Likelihood peaks at p = 7/10 = 0.7 — the parameter under which the exact data you observed is most probable.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A friend swears a coin is fair; it landed heads 9 of 10 times. The fair-coin likelihood?", payoff: "Low — a fair coin rarely produces 9 heads, so that model poorly explains the data." },
+      { level: "ml", label: "In ML", setup: "Training maximizes log-likelihood. What is it comparing?", payoff: "How probable the observed labels are under the current model — higher means a better fit." },
+      { level: "real-world", label: "Real-world", setup: "Two candidate distributions for your data. How do you choose?", payoff: "Compute each one's likelihood on the data; the higher-likelihood model fits better." },
+    ],
+    missionChallenge: {
+      scenario: "You must choose between two fitted models for the same dataset.",
+      task: "What's a principled score?",
+      options: [
+        { label: "The (log-)likelihood of the data under each model — higher is a better fit", correct: true, explanation: "Likelihood measures how well each model would have generated exactly the data you saw, the standard basis for comparison." },
+        { label: "Whichever has more parameters", correct: false, explanation: "More parameters can overfit; parameter count isn't a fit score." },
+        { label: "Whichever was trained for longer", correct: false, explanation: "Training time says nothing about how well the model explains the data." },
+      ],
+    },
   }),
   L({
     slug: "maximum-likelihood-estimation", title: "Maximum Likelihood Estimation", emoji: "📈", subdomainName: "Probability",
@@ -345,6 +521,28 @@ const LESSONS: TopicLesson[] = [
     example: "Estimating a coin's bias as (heads / total) is the MLE; it's the setting under which your exact observed flips are most probable.",
     whereUsed: "Fitting distributions, logistic/linear regression, and neural nets — minimizing cross-entropy is maximizing likelihood.",
     viz: "probability", focus: "mle", interactPrompt: "Why is minimizing cross-entropy loss the same as maximum likelihood estimation?",
+    context: { hook: "Every trained model is really answering one question: which settings make what we saw least surprising?", question: "How do you turn 'fit the data' into a precise objective to optimize?" },
+    visualizeIntro: "Adjust the parameter to climb the likelihood curve — its peak is the maximum-likelihood estimate.",
+    predict: {
+      question: "You flip a coin 10 times and get 6 heads. The MLE of the heads probability is…",
+      options: ["0.6", "0.5", "1.0", "0.06"],
+      correctIndex: 0,
+      reveal: "MLE picks the parameter that maximizes the data's likelihood — for a coin that's just heads/total = 6/10 = 0.6.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Estimate a die's bias from 100 rolls. Simplest estimate?", payoff: "The observed frequency of each face — that's the MLE." },
+      { level: "ml", label: "In ML", setup: "Minimizing cross-entropy loss is secretly doing what?", payoff: "Maximum likelihood — cross-entropy's minimum is exactly the maximum-likelihood fit." },
+      { level: "real-world", label: "Real-world", setup: "You fit a Gaussian to sensor readings. What does MLE give for the mean?", payoff: "The sample mean (and the sample variance for σ²) — the settings that best explain the data." },
+    ],
+    missionChallenge: {
+      scenario: "With only 3 data points, your MLE gives an extreme, overconfident estimate.",
+      task: "What's the issue, and a fix?",
+      options: [
+        { label: "MLE overfits tiny samples; add a prior (MAP) or regularize", correct: true, explanation: "With little data the likelihood peak lands on an extreme value; a prior pulls it back toward something sensible." },
+        { label: "MLE is broken and should never be used", correct: false, explanation: "MLE is fine with enough data; the problem here is sample size." },
+        { label: "Collect fewer data points", correct: false, explanation: "Less data makes overfitting worse, not better." },
+      ],
+    },
   }),
   L({
     slug: "maximum-a-posteriori", title: "Maximum A Posteriori Estimation", emoji: "🧭", subdomainName: "Probability",
@@ -354,6 +552,28 @@ const LESSONS: TopicLesson[] = [
     example: "One flip lands heads: MLE says p=1.0 (always heads); MAP with a 'coins are usually fair' prior returns something closer to 0.5.",
     whereUsed: "Regularized regression (L2 = Gaussian prior, L1 = Laplace prior), and any small-data estimate you want to keep sane.",
     viz: "probability", focus: "map", interactPrompt: "How does adding a prior (MAP) protect against overfitting when data is scarce?",
+    context: { hook: "One coin flip lands heads. Pure data insists: this coin ALWAYS lands heads. Your common sense objects.", question: "How do you blend hard evidence with what you already sensibly believe?" },
+    visualizeIntro: "Add a prior and watch the estimate get tugged away from the raw data toward what you believed beforehand.",
+    predict: {
+      question: "One flip, one head. MLE says p=1.0. MAP with a 'coins are usually fair' prior says…",
+      options: ["Something between 0.5 and 1.0", "Exactly 1.0", "Exactly 0.0", "Exactly 0.5 always"],
+      correctIndex: 0,
+      reveal: "MAP pulls the extreme MLE toward the prior's center, landing between fair (0.5) and the data (1.0) — a sane estimate when data is scarce.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Rating a restaurant off a single 5-star review. Trust it fully?", payoff: "MAP shrinks it toward the average rating until more reviews arrive — a sensible prior." },
+      { level: "ml", label: "In ML", setup: "L2 regularization equals MAP with which prior?", payoff: "A Gaussian prior on the weights (L1 corresponds to a Laplace prior)." },
+      { level: "real-world", label: "Real-world", setup: "Cold start: a brand-new user with no history. What do you predict?", payoff: "Lean on the prior (the population average) — MAP until their own data accumulates." },
+    ],
+    missionChallenge: {
+      scenario: "Your model overfits when data is scarce, producing wild parameter values.",
+      task: "Which principled fix matches MAP?",
+      options: [
+        { label: "Add a regularizing prior on the parameters (e.g. L2 = Gaussian prior)", correct: true, explanation: "A prior tugs the estimate toward sensible values, which is exactly what regularization does — MAP is MLE plus that prior." },
+        { label: "Remove all priors and trust the data", correct: false, explanation: "That's pure MLE, the very thing overfitting the small sample." },
+        { label: "Increase the learning rate", correct: false, explanation: "Step size doesn't address an overconfident estimate from too little data." },
+      ],
+    },
   }),
   L({
     slug: "bayesian-inference", title: "Bayesian Inference", emoji: "♻️", subdomainName: "Probability",
@@ -363,6 +583,28 @@ const LESSONS: TopicLesson[] = [
     example: "An email filter's confidence that a sender is spam updates message by message as new evidence arrives.",
     whereUsed: "Online learning, A/B testing, Bayesian optimization of hyperparameters, and probabilistic programming.",
     viz: "probability", focus: "inference", interactPrompt: "Why does today's posterior become tomorrow's prior in Bayesian inference?",
+    context: { hook: "Belief isn't set once and frozen — good reasoners revise with every new fact, forever.", question: "How does learning become a loop instead of a single one-shot fit?" },
+    visualizeIntro: "Feed evidence step by step; each posterior becomes the next round's prior, sharpening the belief.",
+    predict: {
+      question: "In Bayesian inference, once you compute a posterior and new data arrives, that posterior becomes the…",
+      options: ["Prior for the next update", "Final answer forever", "Likelihood", "Discarded"],
+      correctIndex: 0,
+      reveal: "The cycle repeats: today's posterior is tomorrow's prior, so beliefs keep tightening as evidence accumulates.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A weather app refines tomorrow's forecast hour by hour. What's it doing?", payoff: "Bayesian updating — each new observation revises the posterior forecast." },
+      { level: "ml", label: "In ML", setup: "Bayesian A/B testing updates as visitors arrive. Benefit over a fixed test?", payoff: "You watch belief sharpen and can stop early once confident — sequential updating." },
+      { level: "real-world", label: "Real-world", setup: "A spam filter grows more confident about a sender over many emails. Mechanism?", payoff: "Each message's posterior seeds the next — Bayesian inference in a loop." },
+    ],
+    missionChallenge: {
+      scenario: "You want a system that keeps improving its estimate as data streams in, without retraining from scratch.",
+      task: "Which framework fits?",
+      options: [
+        { label: "Bayesian inference — carry the posterior forward as the new prior", correct: true, explanation: "The posterior-becomes-prior loop is exactly online, incremental updating without refitting on all past data." },
+        { label: "A single MLE fit on the first batch", correct: false, explanation: "A one-shot fit can't absorb new data as it arrives." },
+        { label: "Ignore old data on each update", correct: false, explanation: "Discarding history throws away the accumulated evidence the loop is meant to keep." },
+      ],
+    },
   }),
   L({
     slug: "posterior-distribution", title: "Posterior Distribution", emoji: "📊", subdomainName: "Probability",
@@ -372,6 +614,28 @@ const LESSONS: TopicLesson[] = [
     example: "After a few clinical trials, the posterior over a drug's effect might peak at 'mildly effective' but still spread into 'no effect.'",
     whereUsed: "Uncertainty-aware predictions, credible intervals, and deciding when you have enough data to act.",
     viz: "probability", focus: "posterior", interactPrompt: "What does the width of the posterior tell you that a single point estimate hides?",
+    context: { hook: "A single 'best guess' hides how sure you are. 'Mildly effective, probably' is a different bet than 'mildly effective, definitely.'", question: "Why keep a whole distribution of belief instead of one number?" },
+    visualizeIntro: "Watch the posterior's shape — where its mass sits is your belief, how wide it is is your remaining doubt.",
+    predict: {
+      question: "A narrow posterior versus a wide one means…",
+      options: ["Narrow = more certain", "Wide = more certain", "Width means nothing", "Narrow = less data"],
+      correctIndex: 0,
+      reveal: "The posterior's width is your uncertainty: narrow means confident, wide means you still don't know — information a single point estimate throws away.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Two polls both say 52%, but one asked 50 people and the other 50,000. Same belief?", payoff: "No — the big poll's posterior is far narrower, so you should trust its 52% much more." },
+      { level: "ml", label: "In ML", setup: "A model gives a prediction plus a wide posterior. What should you do?", payoff: "Treat it cautiously or gather more data — the width flags low confidence." },
+      { level: "real-world", label: "Real-world", setup: "A drug trial's posterior peaks at 'effective' but spreads into 'no effect'. Approve?", payoff: "Not yet — the spread says the evidence isn't conclusive; run more trials." },
+    ],
+    missionChallenge: {
+      scenario: "Your system must not only predict but also know when it's unsure.",
+      task: "What should it output?",
+      options: [
+        { label: "A posterior distribution, using its width as an uncertainty estimate", correct: true, explanation: "The full distribution carries both the best guess (its peak) and the confidence (its width) — a point estimate can't." },
+        { label: "Only the single most likely value", correct: false, explanation: "That discards the uncertainty the task explicitly needs." },
+        { label: "The prior, ignoring the data", correct: false, explanation: "Ignoring the evidence defeats the purpose of inference." },
+      ],
+    },
   }),
   L({
     slug: "prior-distribution", title: "Prior Distribution", emoji: "🌱", subdomainName: "Probability",
@@ -381,6 +645,28 @@ const LESSONS: TopicLesson[] = [
     example: "Before testing a brand-new coin, 'it's probably roughly fair' is a reasonable prior centered near 0.5.",
     whereUsed: "Regularization, cold-start recommendations, and injecting domain expertise where data is thin.",
     viz: "probability", focus: "prior", interactPrompt: "How does the strength of the prior change how much a single piece of evidence moves your belief?",
+    context: { hook: "Before a single data point arrives, you already believe something. That belief quietly shapes every conclusion.", question: "How do you encode what you knew beforehand — and how much should it resist new data?" },
+    visualizeIntro: "Set a strong or weak prior, then add evidence — a strong prior barely budges; a flat one lets the data lead.",
+    predict: {
+      question: "A strong (narrow) prior compared to a weak (flat) one will…",
+      options: ["Resist being moved by new data", "Be overturned instantly", "Ignore the data forever", "Have no effect at all"],
+      correctIndex: 0,
+      reveal: "A strong prior needs strong evidence to shift; a flat prior lets even a little data dominate. Prior strength sets how much each observation moves you.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A brand-new coin: what's a reasonable prior?", payoff: "Centered near 0.5 ('probably roughly fair') but not too strong, so a few flips can still move it." },
+      { level: "ml", label: "In ML", setup: "Regularization strength λ plays the role of what?", payoff: "A prior's strength — a bigger λ is a stronger prior pulling weights toward zero." },
+      { level: "real-world", label: "Real-world", setup: "A cold-start recommender has no history for a user. What does it lean on?", payoff: "A prior — the population average — until the user's own data accumulates." },
+    ],
+    missionChallenge: {
+      scenario: "Your estimator ignores sensible domain knowledge and swings wildly on small samples.",
+      task: "What could inject that knowledge?",
+      options: [
+        { label: "An informative prior that encodes the domain expectation", correct: true, explanation: "A prior bakes in what you already know, anchoring estimates until the data is strong enough to override it." },
+        { label: "A completely flat prior", correct: false, explanation: "A flat prior adds no knowledge and leaves small samples free to swing." },
+        { label: "Removing the likelihood term", correct: false, explanation: "Dropping the likelihood would ignore the data entirely — the opposite of what you want." },
+      ],
+    },
   }),
   L({
     slug: "probabilistic-graphical-models", title: "Probabilistic Graphical Models", emoji: "🕸️", subdomainName: "Probability",
@@ -390,6 +676,28 @@ const LESSONS: TopicLesson[] = [
     example: "A medical Bayesian network links symptoms, diseases and risk factors, then infers the most probable diagnosis from observed symptoms.",
     whereUsed: "Bayesian networks, hidden Markov models, and diagnosis/causal-reasoning systems.",
     viz: "probability", focus: "pgm", interactPrompt: "How does a graph of dependencies make a huge joint distribution manageable?",
+    context: { hook: "Ten yes/no variables have over a thousand joint combinations. Fifty have more than the atoms in your body.", question: "How do you ever compute with a joint distribution that huge?" },
+    visualizeIntro: "See variables as nodes and dependencies as edges — the missing edges are the independences that shrink the problem.",
+    predict: {
+      question: "A PGM makes a huge joint distribution tractable mainly by exploiting…",
+      options: ["Conditional independence between variables", "Faster computers", "Rounding probabilities", "Deleting variables"],
+      correctIndex: 0,
+      reveal: "Each node depends only on its parents, so the joint factors into small local pieces — independence, not brute force, is what makes it tractable.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Sprinkler, rain, wet grass. Given wet grass, are sprinkler and rain related?", payoff: "They become dependent once you observe the effect — a PGM captures this 'explaining away'." },
+      { level: "ml", label: "In ML", setup: "A hidden Markov model tags words in a sentence. What's its graph?", payoff: "A chain: each hidden state depends only on the previous one — a simple PGM." },
+      { level: "real-world", label: "Real-world", setup: "A medical diagnosis network links symptoms and diseases. What does it infer?", payoff: "The most probable disease given observed symptoms, using the graph's factorization." },
+    ],
+    missionChallenge: {
+      scenario: "You need to reason over 40 interdependent variables, but the full joint table is astronomically large.",
+      task: "Best approach?",
+      options: [
+        { label: "Model the conditional independences as a graphical model and factor the joint", correct: true, explanation: "Factoring the joint into per-node conditionals turns an impossible table into a product of small, manageable ones." },
+        { label: "Enumerate the full joint table anyway", correct: false, explanation: "Astronomically large means computationally impossible — the whole point of a PGM is to avoid it." },
+        { label: "Assume all variables are fully independent", correct: false, explanation: "That discards the real dependencies you need to reason about." },
+      ],
+    },
   }),
 
   // ————————————————————————————— Information Theory —————————————————————————————
@@ -401,6 +709,28 @@ const LESSONS: TopicLesson[] = [
     example: "A fair coin has 1 bit of entropy; a coin that lands heads 99% of the time has almost 0 — you can nearly always guess it.",
     whereUsed: "The theoretical limit of lossless compression, decision-tree splitting, and the foundation for cross-entropy loss.",
     viz: "infotheory", focus: "entropy", interactPrompt: "Which shape of distribution p maximizes entropy, and which minimizes it?",
+    context: { hook: "A fair coin and a two-headed coin both flip. One tells you something; one tells you nothing. Can you measure the difference?", question: "How do you put a single number on how unpredictable a distribution is?" },
+    visualizeIntro: "Slide the probabilities — entropy peaks when outcomes are equally likely and drops toward zero as one dominates.",
+    predict: {
+      question: "Which coin has the highest entropy?",
+      options: ["A fair 50/50 coin", "A 90/10 coin", "A 99/1 coin", "A two-headed coin"],
+      correctIndex: 0,
+      reveal: "Entropy is maximal at 50/50 (1 bit) — maximum uncertainty. The more lopsided the odds, the more predictable, so the lower the entropy.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Guessing an outcome: a fair die vs a loaded one that always lands 6. Which is harder?", payoff: "The fair die — higher entropy means more uncertainty and harder guessing." },
+      { level: "ml", label: "In ML", setup: "A decision tree picks splits to reduce what?", payoff: "Entropy — it favors the split that makes the resulting groups most pure (lowest entropy)." },
+      { level: "real-world", label: "Real-world", setup: "You compress a file of nearly-random bytes. How well does it shrink?", payoff: "Barely — high entropy sets a hard floor on lossless compression." },
+    ],
+    missionChallenge: {
+      scenario: "You must estimate the theoretical minimum number of bits to store a stream of symbols.",
+      task: "What sets that floor?",
+      options: [
+        { label: "The entropy of the symbol distribution", correct: true, explanation: "Shannon's source-coding theorem makes entropy the exact lower bound on average bits per symbol for lossless coding." },
+        { label: "The number of distinct symbols alone", correct: false, explanation: "Symbol count ignores how skewed the frequencies are, which is what actually drives the bound." },
+        { label: "The file's current size", correct: false, explanation: "The current encoding may be wasteful; the floor is set by entropy, not the status quo." },
+      ],
+    },
   }),
   L({
     slug: "cross-entropy", title: "Cross Entropy", emoji: "🎯", subdomainName: "Information Theory",
@@ -410,6 +740,28 @@ const LESSONS: TopicLesson[] = [
     example: "A classifier that says '99% cat' on a dog pays a huge cross-entropy penalty; being wrong and confident is punished hardest.",
     whereUsed: "The standard classification loss in essentially every deep-learning framework.",
     viz: "infotheory", focus: "cross-entropy", interactPrompt: "Why does a confident wrong prediction cost far more cross-entropy than a hesitant one?",
+    context: { hook: "Being wrong is bad. Being wrong and loudly confident is far worse — and there's a loss function that agrees.", question: "How do you score predictions so that confident mistakes hurt the most?" },
+    visualizeIntro: "Shift the model's predicted distribution away from reality and watch the cross-entropy penalty climb.",
+    predict: {
+      question: "A classifier says '99% dog' but the true answer is cat. Its cross-entropy loss is…",
+      options: ["Very high", "Near zero", "Exactly 1", "Negative"],
+      correctIndex: 0,
+      reveal: "Cross-entropy uses −log(q for the true class); a confident-but-wrong 0.01 gives −log(0.01) ≈ 6.6 — a big penalty. Confident and correct pays almost nothing.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Two weather apps: one says 60% rain, one says 99%, and it stays dry. Who looks worse?", payoff: "The 99% one — cross-entropy punishes confident wrongness far more." },
+      { level: "ml", label: "In ML", setup: "What's the standard loss for multi-class classification?", payoff: "Cross-entropy between the true label and the predicted softmax distribution." },
+      { level: "real-world", label: "Real-world", setup: "A calibrated model hedges appropriately on genuinely hard cases. Effect on loss?", payoff: "Lower cross-entropy than an overconfident model that occasionally blunders loudly." },
+    ],
+    missionChallenge: {
+      scenario: "Your classifier is accurate but its cross-entropy loss is surprisingly high.",
+      task: "Most likely reason?",
+      options: [
+        { label: "It's overconfident — right often, but its wrong predictions are made with high confidence", correct: true, explanation: "Cross-entropy penalizes confident errors heavily, so a few loud mistakes inflate the loss even at high accuracy." },
+        { label: "Cross-entropy can't be used with accurate models", correct: false, explanation: "It's the standard loss regardless of accuracy; the issue is calibration." },
+        { label: "It has too few parameters", correct: false, explanation: "Capacity isn't the issue — the confident errors are." },
+      ],
+    },
   }),
   L({
     slug: "kl-divergence", title: "KL Divergence", emoji: "↔️", subdomainName: "Information Theory",
@@ -419,6 +771,28 @@ const LESSONS: TopicLesson[] = [
     example: "If a hard exam costs everyone 10 marks but your own mistakes cost 8 extra, those 8 are the 'KL' — the penalty beyond the unavoidable difficulty.",
     whereUsed: "VAEs, distillation, RLHF (keeping a policy close to a reference), and variational inference.",
     viz: "infotheory", focus: "kl-divergence", interactPrompt: "Why is KL(p‖q) generally not equal to KL(q‖p)?",
+    context: { hook: "Reality already costs you some bits. Your imperfect model makes you pay extra. That surcharge has a name.", question: "How much do you waste by coding for the wrong distribution?" },
+    visualizeIntro: "Compare model q against truth p — KL is the extra bits beyond p's own entropy, zero only when they match.",
+    predict: {
+      question: "KL divergence KL(p‖q) equals zero exactly when…",
+      options: ["q = p", "q is uniform", "p is uniform", "never"],
+      correctIndex: 0,
+      reveal: "KL measures the extra bits from using q instead of p; it's zero only when the model matches reality, and strictly positive otherwise.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A hard exam costs everyone 10 marks; your own errors cost 8 more. What are the 8?", payoff: "The 'KL' part — the avoidable penalty beyond the unavoidable difficulty." },
+      { level: "ml", label: "In ML", setup: "RLHF keeps a fine-tuned policy close to the base model. With what term?", payoff: "A KL penalty against the reference policy — punishing drift." },
+      { level: "real-world", label: "Real-world", setup: "A VAE regularizes its latent code toward a standard normal. How?", payoff: "A KL term between the encoder's distribution and the prior." },
+    ],
+    missionChallenge: {
+      scenario: "You compare two distributions and KL gives a different answer depending on which one you put first.",
+      task: "Why, and what helps?",
+      options: [
+        { label: "KL is asymmetric; use Jensen-Shannon for a symmetric measure", correct: true, explanation: "KL(p‖q) weights errors by p, KL(q‖p) by q, so they differ; JS averages both against the mixture and is symmetric." },
+        { label: "KL should always be symmetric — it's a bug", correct: false, explanation: "Asymmetry is inherent to KL, not a bug." },
+        { label: "Swap to Euclidean distance on the probabilities", correct: false, explanation: "Euclidean ignores the information-theoretic meaning; JS is the principled symmetric choice." },
+      ],
+    },
   }),
   L({
     slug: "jensen-shannon-divergence", title: "Jensen-Shannon Divergence", emoji: "⚖️", subdomainName: "Information Theory",
@@ -428,6 +802,28 @@ const LESSONS: TopicLesson[] = [
     example: "The original GAN objective effectively minimizes the JS divergence between real and generated data distributions.",
     whereUsed: "GAN training analysis, comparing corpora/embeddings, and clustering distributions.",
     viz: "infotheory", focus: "jensen-shannon-divergence", interactPrompt: "Why is a symmetric, bounded divergence like JS sometimes preferable to KL?",
+    context: { hook: "KL divergence can shoot to infinity and won't even agree with itself when you swap the inputs. Sometimes you want something better behaved.", question: "Can you compare two distributions symmetrically, with a value that never blows up?" },
+    visualizeIntro: "Both distributions are compared against their average — the result is symmetric and stays bounded.",
+    predict: {
+      question: "Unlike KL, Jensen-Shannon divergence is…",
+      options: ["Symmetric and bounded", "Always infinite", "Only defined for coins", "Negative"],
+      correctIndex: 0,
+      reveal: "JS compares each distribution to their mixture, so JS(p,q)=JS(q,p) and it stays finite (0 to 1 bit) — a friendlier, symmetric cousin of KL.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "You want a single 'how different' score for two playlists, order-independent. Which family?", payoff: "A symmetric divergence like JS — swapping the two playlists gives the same number." },
+      { level: "ml", label: "In ML", setup: "The original GAN objective effectively minimizes what between real and fake data?", payoff: "The Jensen-Shannon divergence between the two distributions." },
+      { level: "real-world", label: "Real-world", setup: "Two text corpora barely overlap, so KL is infinite. What's still usable?", payoff: "JS stays finite even with non-overlapping support, so it still gives a meaningful score." },
+    ],
+    missionChallenge: {
+      scenario: "Comparing distributions with non-overlapping support, KL returns infinity and is useless.",
+      task: "Better choice?",
+      options: [
+        { label: "Jensen-Shannon divergence — bounded and symmetric even without overlap", correct: true, explanation: "Because JS compares to the mixture m=(p+q)/2, it never divides by a zero probability, so it stays finite." },
+        { label: "Just use KL and cap it at 1000", correct: false, explanation: "An arbitrary cap hides the problem rather than measuring the difference meaningfully." },
+        { label: "Assume the distributions are identical", correct: false, explanation: "That ignores the real difference you're trying to quantify." },
+      ],
+    },
   }),
   L({
     slug: "mutual-information", title: "Mutual Information", emoji: "🤝", subdomainName: "Information Theory",
@@ -437,6 +833,28 @@ const LESSONS: TopicLesson[] = [
     example: "Rain and umbrellas share high mutual information; rain and your shirt colour share almost none.",
     whereUsed: "Feature selection, representation learning (InfoNCE / contrastive learning), and measuring dependency.",
     viz: "infotheory", focus: "entropy", interactPrompt: "How is mutual information different from ordinary correlation?",
+    context: { hook: "Correlation misses a U-shaped relationship entirely. Something needs to catch dependence that isn't a straight line.", question: "How much does knowing one variable actually tell you about another?" },
+    visualizeIntro: "Think of it as the drop in one variable's entropy once the other is known — zero only if they're independent.",
+    predict: {
+      question: "Mutual information between X and Y is zero exactly when…",
+      options: ["X and Y are independent", "X equals Y", "Y is uniform", "X is constant"],
+      correctIndex: 0,
+      reveal: "I(X;Y) = H(Y) − H(Y|X): if knowing X doesn't reduce Y's uncertainty at all, they're independent and MI is zero. Unlike correlation, it also catches non-linear links.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Rain and umbrellas vs rain and shirt colour — which pair shares more information?", payoff: "Rain and umbrellas — high mutual information; shirt colour, almost none." },
+      { level: "ml", label: "In ML", setup: "You want features that genuinely inform the label. What do you rank by?", payoff: "Mutual information with the target — it captures non-linear dependence that correlation misses." },
+      { level: "real-world", label: "Real-world", setup: "Two variables have zero linear correlation but a clear V-shape. Their MI?", payoff: "Positive — MI detects the dependence even though correlation reads zero." },
+    ],
+    missionChallenge: {
+      scenario: "You drop a feature because its correlation with the label is ~0, but the model gets worse.",
+      task: "What went wrong?",
+      options: [
+        { label: "The feature had a non-linear relationship; mutual information would have flagged it", correct: true, explanation: "Correlation only sees linear association, so a strong non-linear dependence looks like zero to it but not to MI." },
+        { label: "Correlation always equals importance", correct: false, explanation: "That's exactly the false assumption that caused the mistake." },
+        { label: "The label was shuffled", correct: false, explanation: "Nothing suggests a data bug; the issue is the correlation-only screen." },
+      ],
+    },
   }),
   L({
     slug: "information-gain", title: "Information Gain", emoji: "✂️", subdomainName: "Information Theory",
@@ -446,6 +864,28 @@ const LESSONS: TopicLesson[] = [
     example: "A decision tree picks the feature to split on by whichever yields the highest information gain — the most decisive question first.",
     whereUsed: "Decision trees and random forests (ID3/C4.5), and feature ranking.",
     viz: "infotheory", focus: "entropy", interactPrompt: "Why does a decision tree choose the split with the highest information gain first?",
+    context: { hook: "Twenty Questions works because a good question halves the possibilities. A decision tree plays the same game.", question: "Which question removes the most uncertainty about the answer?" },
+    visualizeIntro: "Compare entropy before and after a split — the biggest drop is the most informative question.",
+    predict: {
+      question: "A decision tree picks the split that gives the highest…",
+      options: ["Information gain", "Number of leaves", "Alphabetical feature", "Tree depth"],
+      correctIndex: 0,
+      reveal: "Information gain = entropy before − entropy after. The tree greedily asks the most decisive question first — the one that purifies the groups most.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Guessing an animal: 'Does it fly?' vs 'Is its name long?' Which helps more?", payoff: "'Does it fly?' — it splits the space far more evenly, higher information gain." },
+      { level: "ml", label: "In ML", setup: "ID3 and C4.5 build trees by repeatedly choosing what?", payoff: "The feature with the highest information gain at each node." },
+      { level: "real-world", label: "Real-world", setup: "A medical triage form orders questions to reach a diagnosis fast. Principle?", payoff: "Ask the highest-information-gain questions first to cut uncertainty quickest." },
+    ],
+    missionChallenge: {
+      scenario: "Your decision tree splits on a near-useless feature first and performs poorly.",
+      task: "What criterion should drive the split?",
+      options: [
+        { label: "Choose the split with the greatest information gain (entropy reduction)", correct: true, explanation: "Splitting on the most uncertainty-reducing feature builds a shallower, more accurate tree." },
+        { label: "Choose the feature with the most unique values", correct: false, explanation: "High-cardinality features can inflate naive gain but often overfit — that's the trap, not the goal." },
+        { label: "Split on features in file order", correct: false, explanation: "Order is arbitrary and ignores how informative each feature is." },
+      ],
+    },
   }),
   L({
     slug: "compression-theory", title: "Compression Theory", emoji: "🗜️", subdomainName: "Information Theory",
@@ -455,6 +895,28 @@ const LESSONS: TopicLesson[] = [
     example: "A page of 'aaaaaa…' compresses to almost nothing; random noise (max entropy) barely compresses at all.",
     whereUsed: "ZIP/PNG, model quantization, and the deep tie between 'compressing well' and 'predicting well' (a good language model is a good compressor).",
     viz: "infotheory", focus: "entropy", interactPrompt: "Why can't you losslessly compress data below its entropy?",
+    context: { hook: "A page of 'aaaaaa…' zips to almost nothing; a page of random noise won't shrink at all. There's a hard law behind that.", question: "What decides how small data can possibly get without losing anything?" },
+    visualizeIntro: "Lower a distribution's entropy and see how much more room there is to compress — flat means no room at all.",
+    predict: {
+      question: "You can losslessly compress data down to about…",
+      options: ["Its entropy, no lower", "Zero bits always", "Half its size always", "Any size you want"],
+      correctIndex: 0,
+      reveal: "Shannon's source-coding theorem: entropy is the floor. Predictable data (low entropy) compresses well; near-random data (high entropy) barely compresses.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Why does a text file zip far better than an already-compressed JPEG?", payoff: "Text has redundancy (lower entropy); the JPEG is already near its entropy floor." },
+      { level: "ml", label: "In ML", setup: "Why is a great language model also a great compressor?", payoff: "Better prediction = lower effective entropy = fewer bits to encode the next token." },
+      { level: "real-world", label: "Real-world", setup: "A stream is pure random noise. Best possible compression?", payoff: "Essentially none — maximum entropy leaves nothing to exploit." },
+    ],
+    missionChallenge: {
+      scenario: "A vendor claims their tool losslessly compresses any file by 50%, guaranteed.",
+      task: "Why is that impossible?",
+      options: [
+        { label: "No lossless method can beat the data's entropy; random data can't be shrunk", correct: true, explanation: "A guaranteed shrink on every file contradicts the counting/entropy bound — some inputs must get larger." },
+        { label: "It's fine — compression has no limits", correct: false, explanation: "Shannon's theorem sets a hard limit; unlimited lossless compression is impossible." },
+        { label: "Only if the file is text", correct: false, explanation: "The impossibility holds for all data, not just text." },
+      ],
+    },
   }),
   L({
     slug: "channel-capacity", title: "Channel Capacity", emoji: "📡", subdomainName: "Information Theory",
@@ -464,6 +926,28 @@ const LESSONS: TopicLesson[] = [
     example: "Your Wi-Fi speed drops as you move away from the router — more noise lowers the channel's usable capacity.",
     whereUsed: "Codec and modem design, error-correcting codes, and reasoning about information bottlenecks in networks (and neural nets).",
     viz: "infotheory", focus: "entropy", interactPrompt: "How does noise in a channel limit how much information it can reliably carry?",
+    context: { hook: "Move away from the Wi-Fi router and your speed collapses. Noise just stole your bandwidth.", question: "How fast can you send information over a noisy line and still recover it perfectly?" },
+    visualizeIntro: "As noise rises, the reliable information the channel carries shrinks — capacity is that ceiling.",
+    predict: {
+      question: "As a channel gets noisier, its capacity (reliable bits per use)…",
+      options: ["Falls", "Rises", "Stays fixed", "Becomes infinite"],
+      correctIndex: 0,
+      reveal: "Capacity C = max I(X;Y). More noise means input and output share less mutual information, so the reliable rate drops.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A bad phone line garbles words. How do you still get through?", payoff: "Slow down and repeat (redundancy) — trading rate for reliability under low capacity." },
+      { level: "ml", label: "In ML", setup: "An information bottleneck limits what a layer can pass on. Analogy?", payoff: "A channel with limited capacity — it forces the network to keep only the useful bits." },
+      { level: "real-world", label: "Real-world", setup: "5G packs more data than 3G on similar spectrum. How?", payoff: "Better coding and modulation push closer to the channel's capacity limit." },
+    ],
+    missionChallenge: {
+      scenario: "You need higher throughput on a fixed, noisy link.",
+      task: "What's the fundamental limit you're up against?",
+      options: [
+        { label: "The channel capacity — set by bandwidth and noise; you can approach but not exceed it", correct: true, explanation: "Shannon's channel-coding theorem caps reliable throughput at capacity; beyond it, errors are unavoidable." },
+        { label: "There is no limit with a good enough code", correct: false, explanation: "Codes can approach capacity but never surpass it." },
+        { label: "Only the sender's CPU speed", correct: false, explanation: "The binding limit is information-theoretic, not compute." },
+      ],
+    },
   }),
   L({
     slug: "bits-and-encoding", title: "Bits and Encoding", emoji: "🔢", subdomainName: "Information Theory",
@@ -473,6 +957,28 @@ const LESSONS: TopicLesson[] = [
     example: "Huffman coding gives common letters short codes and rare ones long codes, matching Shannon's ideal length.",
     whereUsed: "Text/file compression, tokenization budgets, and how models represent and cost their vocabularies.",
     viz: "infotheory", focus: "entropy", interactPrompt: "Why should a frequent symbol get a shorter code than a rare one?",
+    context: { hook: "Morse code gives 'E' a single dot and 'Q' a long dash-dash-dot-dash. That wasn't an accident.", question: "How should you assign bit-strings to symbols so messages come out as short as possible?" },
+    visualizeIntro: "Frequent symbols deserve short codes — the ideal length of a symbol tracks its −log₂ probability.",
+    predict: {
+      question: "For an efficient code, a symbol that appears very often should get a…",
+      options: ["Short code", "Long code", "Random code", "Fixed-length code"],
+      correctIndex: 0,
+      reveal: "Optimal length ≈ −log₂ p: common symbols get short codes, rare ones long — that's what minimizes the average message length (Huffman/Shannon coding).",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Why is 'the' worth abbreviating but 'zyzzyva' isn't?", payoff: "Frequent words save the most when shortened — the core idea of efficient encoding." },
+      { level: "ml", label: "In ML", setup: "A tokenizer gives common subwords single tokens. Why?", payoff: "Frequent pieces get 'short codes' (one token), keeping sequences short — an encoding budget." },
+      { level: "real-world", label: "Real-world", setup: "Huffman coding assigns code lengths how?", payoff: "By frequency — shorter codes for common symbols, matching Shannon's −log₂ p ideal." },
+    ],
+    missionChallenge: {
+      scenario: "Your fixed-length encoding wastes space on a very skewed symbol distribution.",
+      task: "Best remedy?",
+      options: [
+        { label: "Use a variable-length code (e.g. Huffman) giving frequent symbols shorter codes", correct: true, explanation: "Matching code length to frequency drives the average length down toward the entropy floor." },
+        { label: "Make every code even longer", correct: false, explanation: "Longer codes only increase the message size." },
+        { label: "Assign codes alphabetically", correct: false, explanation: "Alphabetical order ignores frequency, the very thing that determines efficiency." },
+      ],
+    },
   }),
   L({
     slug: "shannon-information", title: "Shannon Information", emoji: "💡", subdomainName: "Information Theory",
@@ -482,6 +988,28 @@ const LESSONS: TopicLesson[] = [
     example: "A 1-in-1000 event carries ~10 bits of information; a coin flip carries 1 bit.",
     whereUsed: "The atom of information theory — entropy, cross-entropy and KL are all averages of Shannon surprise.",
     viz: "infotheory", focus: "entropy", interactPrompt: "Why does a less probable event carry more information?",
+    context: { hook: "'The sun rose today' tells you nothing. 'It snowed in the Sahara' tells you a lot. Surprise is measurable.", question: "How many bits does a single event actually carry?" },
+    visualizeIntro: "Rarer events sit higher on the surprise curve — information is −log₂ of the event's probability.",
+    predict: {
+      question: "Compared to a common event, a rare event carries…",
+      options: ["More information", "Less information", "The same amount", "No information"],
+      correctIndex: 0,
+      reveal: "I(x) = −log₂ p(x): the rarer the event, the bigger the surprise and the more bits it carries. Entropy is just the average of this surprise.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Being told a coin came up heads vs a 1-in-1000 lottery number — which is more informative?", payoff: "The lottery result — about 10 bits vs the coin's 1 bit." },
+      { level: "ml", label: "In ML", setup: "Why does a model's loss spike on a surprising, low-probability token?", payoff: "Surprise is −log p; a low predicted probability means high information and high loss." },
+      { level: "real-world", label: "Real-world", setup: "A sensor that always reads the same value. Information per reading?", payoff: "About 0 bits — a certain event carries no information." },
+    ],
+    missionChallenge: {
+      scenario: "You must weight events by how 'newsworthy' each one is.",
+      task: "What's the natural measure of one event's information?",
+      options: [
+        { label: "−log₂ of its probability — rarer means more bits", correct: true, explanation: "Shannon information rises as probability falls, exactly matching the intuition that rarer events are more surprising." },
+        { label: "Its probability directly — commoner means more bits", correct: false, explanation: "That's backwards; common events are unsurprising and carry little information." },
+        { label: "The total number of events", correct: false, explanation: "Information content is per-event and depends on that event's probability, not the count." },
+      ],
+    },
   }),
 
   // ————————————————————————————— Calculus —————————————————————————————
@@ -493,6 +1021,28 @@ const LESSONS: TopicLesson[] = [
     example: "On a loss surface, −∇f is the direction that reduces error fastest — exactly the step gradient descent takes.",
     whereUsed: "The core signal in every gradient-based optimizer; backprop exists to compute it efficiently.",
     viz: "calculus", focus: "gradient", interactPrompt: "Why does the gradient point uphill, and why do optimizers move in the opposite direction?",
+    context: { hook: "Blindfolded on a hillside, you can still find the fastest way down by feeling which way tilts steepest.", question: "In many dimensions at once, which direction increases a function the most?" },
+    visualizeIntro: "The arrow points uphill toward steepest increase; its length is the steepness — training walks the opposite way.",
+    predict: {
+      question: "The gradient ∇f points in the direction of…",
+      options: ["Steepest increase", "Steepest decrease", "No change", "The origin"],
+      correctIndex: 0,
+      reveal: "The gradient points uphill (steepest ascent); that's why optimizers step along −∇f to go downhill toward lower loss.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Water on a hill flows which way relative to the gradient?", payoff: "Opposite it — downhill, along −∇f, exactly like gradient descent." },
+      { level: "ml", label: "In ML", setup: "What signal does every gradient-based optimizer consume each step?", payoff: "The gradient of the loss w.r.t. the parameters — backprop computes it efficiently." },
+      { level: "real-world", label: "Real-world", setup: "A flat region has a near-zero gradient. Effect on training?", payoff: "Tiny steps — progress stalls where the gradient vanishes (plateaus)." },
+    ],
+    missionChallenge: {
+      scenario: "Your optimizer keeps increasing the loss instead of decreasing it.",
+      task: "A likely sign error — what should the update be?",
+      options: [
+        { label: "Step along the negative gradient: θ ← θ − η∇L", correct: true, explanation: "The gradient points uphill, so subtracting it moves toward lower loss." },
+        { label: "Step along the positive gradient: θ ← θ + η∇L", correct: false, explanation: "That's ascent — it climbs the loss, exactly the bug described." },
+        { label: "Ignore the gradient and step randomly", correct: false, explanation: "Random steps discard the direction information the gradient provides." },
+      ],
+    },
   }),
   L({
     slug: "chain-rule", title: "Chain Rule", emoji: "⛓️", subdomainName: "Calculus",
@@ -502,6 +1052,28 @@ const LESSONS: TopicLesson[] = [
     example: "Backpropagation is the chain rule run backward through a network, multiplying local gradients layer by layer.",
     whereUsed: "The mathematical engine of backprop and every autograd system.",
     viz: "calculus", focus: "gradient", interactPrompt: "How does the chain rule let backprop reuse each layer's local derivative?",
+    context: { hook: "Turn one hidden dial and the effect ripples through five others before it reaches the output. How do you trace it back?", question: "How do you differentiate a function built from many nested functions?" },
+    visualizeIntro: "Sensitivities multiply link by link — the whole cascade's slope is the product of each stage's slope.",
+    predict: {
+      question: "To differentiate f(g(x)), the chain rule tells you to…",
+      options: ["Multiply f′(g(x)) by g′(x)", "Add f′ and g′", "Take the larger of the two", "Ignore g′"],
+      correctIndex: 0,
+      reveal: "d/dx f(g(x)) = f′(g(x))·g′(x): multiply the outer function's slope by the inner function's slope — the rule that makes backprop possible.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "More sugar → sweeter → tastier. How does taste change with sugar?", payoff: "Multiply each link's sensitivity — the chain rule in plain life." },
+      { level: "ml", label: "In ML", setup: "What is backpropagation, mathematically?", payoff: "The chain rule applied backward through the network, multiplying local gradients layer by layer." },
+      { level: "real-world", label: "Real-world", setup: "A deep stack of layers; layer 1's gradient depends on all later layers. How combined?", payoff: "As a product of each layer's local derivative — the chain rule." },
+    ],
+    missionChallenge: {
+      scenario: "In a very deep network the early-layer gradients shrink to almost nothing.",
+      task: "How does the chain rule explain this?",
+      options: [
+        { label: "Many local derivatives < 1 multiply together, vanishing the product — the vanishing-gradient problem", correct: true, explanation: "The chain rule multiplies per-layer slopes, so a long product of sub-unit factors decays toward zero." },
+        { label: "The chain rule adds the derivatives, so they cancel", correct: false, explanation: "It multiplies, not adds — that's why the effect compounds." },
+        { label: "Early layers have no gradient by definition", correct: false, explanation: "They do have gradients; those gradients just become tiny." },
+      ],
+    },
   }),
   L({
     slug: "jacobian-matrix", title: "Jacobian Matrix", emoji: "🔲", subdomainName: "Calculus",
@@ -511,6 +1083,28 @@ const LESSONS: TopicLesson[] = [
     example: "Backprop through a layer multiplies by that layer's Jacobian to pass gradients from outputs back to inputs.",
     whereUsed: "Vector-valued backprop, robotics/kinematics, and change-of-variables in normalizing flows.",
     viz: "calculus", focus: "gradient", interactPrompt: "What does one row of the Jacobian tell you, versus one column?",
+    context: { hook: "One output has a gradient. But a layer has hundreds of outputs, each depending on hundreds of inputs. You need a table.", question: "How do you capture how every output of a vector function responds to every input?" },
+    visualizeIntro: "Picture the full grid of ∂outputᵢ/∂inputⱼ — the local linear map of the whole transformation.",
+    predict: {
+      question: "The Jacobian of a function with m outputs and n inputs is a matrix of size…",
+      options: ["m × n", "n × n always", "1 × 1", "m × m always"],
+      correctIndex: 0,
+      reveal: "Jᵢⱼ = ∂fᵢ/∂xⱼ, so it has one row per output (m) and one column per input (n) — an m×n table of partial derivatives.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A robot arm: each joint angle affects the hand's x, y, z. What relates them?", payoff: "The Jacobian — how each output coordinate changes with each joint angle." },
+      { level: "ml", label: "In ML", setup: "Backprop through a vector-valued layer multiplies the gradient by what?", payoff: "That layer's Jacobian (usually via a Jacobian-vector product, never formed fully)." },
+      { level: "real-world", label: "Real-world", setup: "Normalizing flows need the volume change of a transform. Where from?", payoff: "The determinant of the Jacobian — how the map stretches or shrinks space." },
+    ],
+    missionChallenge: {
+      scenario: "You must backpropagate through a layer mapping 512 inputs to 512 outputs but can't afford the full 512×512 Jacobian.",
+      task: "Standard trick?",
+      options: [
+        { label: "Compute a Jacobian-vector product instead of forming the whole matrix", correct: true, explanation: "Autograd propagates gradients as J·v (or vᵀ·J) without ever materializing the dense Jacobian." },
+        { label: "Round the Jacobian to integers", correct: false, explanation: "Rounding corrupts gradients and doesn't address the size problem." },
+        { label: "Skip the layer's gradient entirely", correct: false, explanation: "Dropping the gradient breaks training through that layer." },
+      ],
+    },
   }),
   L({
     slug: "hessian-matrix", title: "Hessian Matrix", emoji: "🥣", subdomainName: "Calculus",
@@ -520,6 +1114,28 @@ const LESSONS: TopicLesson[] = [
     example: "Newton's method uses the Hessian to take smarter, curvature-aware steps than plain gradient descent.",
     whereUsed: "Second-order optimization, saddle-point detection, and analyzing loss-landscape sharpness (which affects generalization).",
     viz: "calculus", focus: "hessian", interactPrompt: "How does curvature (the second derivative) distinguish a minimum from a saddle point?",
+    context: { hook: "The slope tells you which way is downhill. But is the ground curving into a bowl, a dome, or a mountain pass?", question: "How do you measure not just the slope, but how the slope itself is bending?" },
+    visualizeIntro: "Curvature is the second derivative — watch how it distinguishes a bowl (minimum) from a saddle.",
+    predict: {
+      question: "A point where the gradient is zero and the Hessian is positive-definite (a bowl) is a…",
+      options: ["Local minimum", "Local maximum", "Saddle point", "Inflection only"],
+      correctIndex: 0,
+      reveal: "Zero gradient plus upward curvature in every direction (positive-definite Hessian) means a local minimum; mixed-sign curvature means a saddle.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A ball rests where the ground is flat. Bowl or hilltop — how to tell?", payoff: "By curvature: curving up = stable bowl (min), curving down = hilltop (max)." },
+      { level: "ml", label: "In ML", setup: "Newton's method steps using the gradient and the…", payoff: "Hessian — curvature-aware steps that can converge far faster than plain gradient descent." },
+      { level: "real-world", label: "Real-world", setup: "'Sharp' vs 'flat' minima affect generalization. What quantifies sharpness?", payoff: "The Hessian's eigenvalues — large ones mean a sharp, sensitive minimum." },
+    ],
+    missionChallenge: {
+      scenario: "Gradient descent stalls at a flat point that isn't actually a minimum.",
+      task: "How would the Hessian diagnose it?",
+      options: [
+        { label: "A Hessian with both positive and negative eigenvalues reveals a saddle point", correct: true, explanation: "Mixed-sign curvature means up in some directions, down in others — the signature of a saddle, not a minimum." },
+        { label: "A positive-definite Hessian proves it's a saddle", correct: false, explanation: "Positive-definite means a minimum, the opposite of a saddle." },
+        { label: "The Hessian can't tell minima from saddles", correct: false, explanation: "Distinguishing them by curvature signs is exactly what the Hessian is for." },
+      ],
+    },
   }),
   L({
     slug: "vector-calculus", title: "Vector Calculus", emoji: "🌐", subdomainName: "Calculus",
@@ -529,6 +1145,28 @@ const LESSONS: TopicLesson[] = [
     example: "Gradient descent, backprop, and diffusion models are all vector calculus operating on high-dimensional fields.",
     whereUsed: "The mathematical backbone of optimization, physics-informed ML, and continuous generative models.",
     viz: "calculus", focus: "gradient", interactPrompt: "Why do we need vector calculus once a function has many inputs instead of one?",
+    context: { hook: "One-variable calculus runs out of room the moment your function has a million inputs. It needs to grow up.", question: "What's the toolkit for how multivariable and vector quantities change across space?" },
+    visualizeIntro: "Gradient, divergence, curl — the operators that describe how fields change; the gradient is the one training rides.",
+    predict: {
+      question: "Which operator gives the direction of steepest increase of a scalar field?",
+      options: ["Gradient (∇f)", "Divergence (∇·F)", "Curl (∇×F)", "None of these"],
+      correctIndex: 0,
+      reveal: "The gradient turns a scalar field into the vector of steepest ascent; divergence and curl act on vector fields. All three are the vector-calculus toolkit.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Heat spreads across a metal plate from hot to cold. Which operator sets the flow direction?", payoff: "The (negative) gradient of temperature — heat flows down the gradient." },
+      { level: "ml", label: "In ML", setup: "Backprop, gradient descent, and diffusion models all rest on what math?", payoff: "Vector calculus over high-dimensional fields." },
+      { level: "real-world", label: "Real-world", setup: "A diffusion model learns to reverse noise using a 'score'. What is the score?", payoff: "The gradient of the log-density — vector calculus at the core of generation." },
+    ],
+    missionChallenge: {
+      scenario: "You move from tuning one hyperparameter to jointly optimizing millions of weights.",
+      task: "Which math scales to that?",
+      options: [
+        { label: "Vector calculus — gradients and derivatives over many variables at once", correct: true, explanation: "It generalizes the single-variable derivative to the high-dimensional gradients optimization needs." },
+        { label: "Single-variable calculus applied one weight at a time, forever", correct: false, explanation: "Treating millions of coupled weights independently is intractable and ignores their interactions." },
+        { label: "Basic arithmetic suffices", correct: false, explanation: "Optimization needs derivatives of multivariable functions, not just arithmetic." },
+      ],
+    },
   }),
   L({
     slug: "taylor-series", title: "Taylor Series", emoji: "〰️", subdomainName: "Calculus",
@@ -538,6 +1176,28 @@ const LESSONS: TopicLesson[] = [
     example: "Linear approximation (first-order Taylor) is how tiny gradient steps assume the loss is locally straight.",
     whereUsed: "Optimization steps, numerical methods, and error analysis; second-order Taylor underlies Newton's method.",
     viz: "calculus", focus: "taylor-series", interactPrompt: "Raise the Taylor order — where does the approximation match, and where does it drift?",
+    context: { hook: "Zoom in on any smooth curve and it looks straight. Zoom a little less and it looks like a parabola. That's a superpower.", question: "How do you approximate a complicated function using only simple polynomial pieces near a point?" },
+    visualizeIntro: "Raise the Taylor order and watch the polynomial hug the true curve over a wider and wider range.",
+    predict: {
+      question: "A first-order (linear) Taylor approximation of a curve near a point is…",
+      options: ["The tangent line", "The exact curve", "A vertical line", "Always flat"],
+      correctIndex: 0,
+      reveal: "First-order Taylor is the tangent line — the local straight-line approximation. Adding higher-order terms bends it to match curvature and beyond.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Estimating √4.1 quickly in your head. Trick?", payoff: "Linearize around √4=2 — a first-order Taylor step gives ≈2.025." },
+      { level: "ml", label: "In ML", setup: "A small gradient step assumes the loss is locally…", payoff: "Linear (first-order Taylor) — valid only for small steps." },
+      { level: "real-world", label: "Real-world", setup: "Newton's method models the function locally as what?", payoff: "A parabola (second-order Taylor), then jumps to its minimum." },
+    ],
+    missionChallenge: {
+      scenario: "Your linear approximation of a function is accurate up close but wildly wrong far away.",
+      task: "How do you extend its valid range?",
+      options: [
+        { label: "Add higher-order Taylor terms (quadratic, cubic, …)", correct: true, explanation: "Higher-order terms capture curvature and beyond, so the polynomial tracks the true curve over a wider interval." },
+        { label: "Use a smaller value of the function", correct: false, explanation: "Scaling the output doesn't improve the approximation's reach." },
+        { label: "Linear approximations are exact everywhere — recheck the code", correct: false, explanation: "They're only exact for truly linear functions; curvature causes the drift." },
+      ],
+    },
   }),
   L({
     slug: "multivariable-optimization", title: "Multivariable Optimization", emoji: "🎛️", subdomainName: "Calculus",
@@ -547,6 +1207,28 @@ const LESSONS: TopicLesson[] = [
     example: "Training a network is multivariable optimization over millions of weights against the loss.",
     whereUsed: "All model training, hyperparameter tuning, and resource allocation problems.",
     viz: "calculus", focus: "gradient", interactPrompt: "At a minimum of a multivariable function, what must be true of the gradient?",
+    context: { hook: "One dial is easy to tune. Now tune a million at once, all pulling on the same result.", question: "How do you minimize an objective that depends on thousands of inputs simultaneously?" },
+    visualizeIntro: "Follow the gradient over a high-dimensional surface toward the lowest point — many dials turning together.",
+    predict: {
+      question: "At a smooth interior minimum of a multivariable function, the gradient is…",
+      options: ["Zero (all partials vanish)", "Largest", "Undefined", "Negative"],
+      correctIndex: 0,
+      reveal: "At an interior optimum every partial derivative is zero, so ∇f = 0 — flat in all directions. It's the multivariable version of 'slope = 0'.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Balancing salt, sugar, and acid in a sauce all at once. What are you doing?", payoff: "Multivariable optimization — adjusting several inputs together toward the best taste." },
+      { level: "ml", label: "In ML", setup: "Training a network minimizes the loss over how many variables?", payoff: "All its weights at once — often millions — via gradient-based multivariable optimization." },
+      { level: "real-world", label: "Real-world", setup: "Allocating a fixed budget across channels for maximum return. Framework?", payoff: "Constrained multivariable optimization." },
+    ],
+    missionChallenge: {
+      scenario: "You optimize each parameter one at a time, holding the others fixed, and it converges painfully slowly.",
+      task: "Better approach for coupled parameters?",
+      options: [
+        { label: "Update all parameters together along the full gradient", correct: true, explanation: "The gradient accounts for how the parameters interact, so joint steps converge far faster than one-at-a-time." },
+        { label: "Keep optimizing strictly one variable at a time", correct: false, explanation: "Coordinate-at-a-time ignores interactions and stalls on coupled objectives." },
+        { label: "Randomize all parameters each step", correct: false, explanation: "Random resets discard progress instead of descending." },
+      ],
+    },
   }),
   L({
     slug: "directional-derivatives", title: "Directional Derivatives", emoji: "🏹", subdomainName: "Calculus",
@@ -556,6 +1238,28 @@ const LESSONS: TopicLesson[] = [
     example: "Walking along a hillside (not straight up) has a gentler slope — that gentler number is the directional derivative.",
     whereUsed: "Understanding why the gradient is optimal, line-search methods, and sensitivity analysis.",
     viz: "calculus", focus: "gradient", interactPrompt: "Which direction gives the largest directional derivative, and why?",
+    context: { hook: "Straight up the hill is brutally steep. Angle across the slope and the climb eases. Same hill, different number.", question: "What's the slope of a function if you head in a direction you choose, not straight uphill?" },
+    visualizeIntro: "Pick a direction and project the gradient onto it — that projection is the slope you'd feel heading that way.",
+    predict: {
+      question: "The directional derivative is largest when you move in the direction of…",
+      options: ["The gradient itself", "Perpendicular to the gradient", "The negative gradient", "Any random direction"],
+      correctIndex: 0,
+      reveal: "D_u f = ∇f · û is maximized when û aligns with ∇f — which is exactly why the gradient is the direction of steepest ascent.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Walking along a hillside instead of straight up. The slope you feel?", payoff: "A gentler directional derivative — the gradient projected onto your path." },
+      { level: "ml", label: "In ML", setup: "Why is stepping along −∇f optimal for a small step?", payoff: "It's the direction of the most negative directional derivative — fastest local decrease." },
+      { level: "real-world", label: "Real-world", setup: "Perpendicular to the gradient, the directional derivative is…", payoff: "Zero — you're walking a level contour, so height doesn't change." },
+    ],
+    missionChallenge: {
+      scenario: "You want the steepest possible descent direction at a point.",
+      task: "Which direction, and why?",
+      options: [
+        { label: "The negative gradient — it minimizes the directional derivative", correct: true, explanation: "Descent is fastest opposite the gradient, where ∇f·û is most negative." },
+        { label: "Perpendicular to the gradient — the slope is zero there", correct: false, explanation: "Perpendicular means no change, not fastest descent." },
+        { label: "Any direction works equally", correct: false, explanation: "The rate of change depends strongly on direction via ∇f·û." },
+      ],
+    },
   }),
   L({
     slug: "gradient-flow", title: "Gradient Flow", emoji: "💧", subdomainName: "Calculus",
@@ -565,6 +1269,28 @@ const LESSONS: TopicLesson[] = [
     example: "Analyzing training as gradient flow explains implicit regularization and why very small learning rates behave predictably.",
     whereUsed: "Optimization theory, diffusion models, and continuous-time analyses of training dynamics.",
     viz: "optimization", focus: "gradient-descent", interactPrompt: "How does shrinking the learning rate make discrete gradient descent look like continuous gradient flow?",
+    context: { hook: "Shrink gradient descent's step size toward zero and the jagged staircase melts into a smooth glide downhill.", question: "What does gradient descent become in the limit of infinitely small steps?" },
+    visualizeIntro: "Lower the learning rate and watch the discrete jumps smooth into a continuous path — that limit is gradient flow.",
+    predict: {
+      question: "As the learning rate shrinks toward zero, discrete gradient descent approaches…",
+      options: ["A smooth continuous path (gradient flow)", "A random walk", "A straight line", "No motion ever"],
+      correctIndex: 0,
+      reveal: "In the tiny-step limit, θ ← θ − η∇f becomes the ODE dx/dt = −∇f(x): a continuous trajectory rolling downhill — gradient flow.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A ball rolling continuously down a valley vs hopping in discrete jumps. Which is gradient flow?", payoff: "The continuous roll — the ideal that small-step descent approximates." },
+      { level: "ml", label: "In ML", setup: "Why analyze training as gradient flow?", payoff: "It reveals implicit regularization and clean convergence behavior that discrete noise obscures." },
+      { level: "real-world", label: "Real-world", setup: "Diffusion models move samples along a continuous field. Related idea?", payoff: "Continuous-time flows — the same continuous-dynamics lens." },
+    ],
+    missionChallenge: {
+      scenario: "Your discrete optimizer oscillates and overshoots; the theory would be cleaner in continuous time.",
+      task: "What continuous object models it?",
+      options: [
+        { label: "Gradient flow, the ODE dx/dt = −∇f, the small-step limit of descent", correct: true, explanation: "It's the continuous idealization discrete descent approximates, with no step-size oscillation." },
+        { label: "A random walk with no drift", correct: false, explanation: "Gradient flow has a definite downhill drift, not undirected noise." },
+        { label: "A constant function", correct: false, explanation: "The trajectory moves along the negative gradient; it isn't constant." },
+      ],
+    },
   }),
 
   // ————————————————————————————— Optimization —————————————————————————————
@@ -576,6 +1302,28 @@ const LESSONS: TopicLesson[] = [
     example: "On a million-row dataset, full-batch gradient descent is one slow step; SGD takes a million quick, jittery ones.",
     whereUsed: "The workhorse of deep learning; every modern optimizer is a refinement of SGD.",
     viz: "optimization", focus: "stochastic-gradient-descent", interactPrompt: "How can the noise in SGD's gradient estimate actually be helpful?",
+    context: { hook: "Computing the exact gradient over a million examples for one step is agony. What if a single random example is good enough?", question: "Can a noisy, cheap gradient beat a perfect, expensive one?" },
+    visualizeIntro: "Watch the path jitter — each step uses one sample, so it's noisy, but you take far more of them.",
+    predict: {
+      question: "Compared to full-batch descent, SGD's per-step gradient is…",
+      options: ["Noisier but much cheaper", "Exact and cheaper", "Exact but slower", "Identical"],
+      correctIndex: 0,
+      reveal: "One random sample gives a noisy estimate of the true gradient — cheap enough to take many steps, and the noise can even help escape shallow traps.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Polling 5 random people vs the whole city to gauge opinion. SGD is like which?", payoff: "The 5 random people — a noisy but fast estimate you can repeat often." },
+      { level: "ml", label: "In ML", setup: "Why is full-batch descent impractical on huge datasets?", payoff: "One step needs a pass over all the data; SGD takes many quick steps instead." },
+      { level: "real-world", label: "Real-world", setup: "SGD's noise occasionally kicks it out of a shallow dip. Good or bad?", payoff: "Often good — it can escape poor local minima that full-batch would settle into." },
+    ],
+    missionChallenge: {
+      scenario: "Full-batch training is far too slow on your 10M-row dataset.",
+      task: "First thing to try?",
+      options: [
+        { label: "Switch to stochastic / mini-batch gradients for many cheap steps", correct: true, explanation: "Estimating the gradient from a small sample gives frequent updates at a fraction of the cost per step." },
+        { label: "Use an even larger batch (the whole dataset twice)", correct: false, explanation: "Bigger batches make each step slower, worsening the problem." },
+        { label: "Train on a single fixed example", correct: false, explanation: "One fixed example isn't representative and won't learn the dataset." },
+      ],
+    },
   }),
   L({
     slug: "mini-batch-gradient-descent", title: "Mini-batch Gradient Descent", emoji: "📦", subdomainName: "Optimization",
@@ -585,6 +1333,28 @@ const LESSONS: TopicLesson[] = [
     example: "GPUs love batches: a batch of 256 runs almost as fast as one sample but gives a far smoother gradient.",
     whereUsed: "The default training regime for essentially all neural networks.",
     viz: "optimization", focus: "mini-batch-gradient-descent", interactPrompt: "What are you trading off when you make the mini-batch bigger or smaller?",
+    context: { hook: "One example is too jumpy; a million is too slow. The sweet spot is somewhere in between — and your GPU has opinions.", question: "How big should each gradient step's sample be?" },
+    visualizeIntro: "Change the batch size: bigger smooths the path but costs more per step; smaller is jumpier but faster.",
+    predict: {
+      question: "Increasing the mini-batch size generally makes the gradient estimate…",
+      options: ["Smoother (less noisy)", "Noisier", "Always worse", "Unchanged"],
+      correctIndex: 0,
+      reveal: "Averaging over more samples reduces variance, so bigger batches give smoother gradients — at higher compute and memory per step.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Averaging 32 reviews vs 1 to judge a restaurant. Which is steadier?", payoff: "32 — more samples, less noise, the mini-batch idea." },
+      { level: "ml", label: "In ML", setup: "Why is batch size 256 common rather than 1?", payoff: "GPUs process a batch almost as fast as one sample while giving a much smoother gradient." },
+      { level: "real-world", label: "Real-world", setup: "You hit out-of-memory errors during training. What batch change helps?", payoff: "Shrink the mini-batch (or use gradient accumulation)." },
+    ],
+    missionChallenge: {
+      scenario: "Training is stable but each epoch is slow, and your GPU sits underutilized.",
+      task: "Likely tuning fix?",
+      options: [
+        { label: "Increase the mini-batch size to use the hardware and smooth gradients", correct: true, explanation: "Larger batches parallelize better on the GPU and reduce gradient noise, up to memory limits." },
+        { label: "Drop to batch size 1", correct: false, explanation: "That underuses the GPU and makes gradients noisier — the opposite of what's needed." },
+        { label: "Remove the optimizer", correct: false, explanation: "Training needs an optimizer; this doesn't address throughput." },
+      ],
+    },
   }),
   L({
     slug: "momentum", title: "Momentum", emoji: "🏂", subdomainName: "Optimization",
@@ -594,6 +1364,28 @@ const LESSONS: TopicLesson[] = [
     example: "In a long thin valley, plain SGD bounces off the walls; momentum builds speed along the valley floor.",
     whereUsed: "SGD-with-momentum, and a component inside Adam. Try raising momentum in the viz to see overshoot.",
     viz: "optimization", focus: "momentum", interactPrompt: "Why does momentum help in a narrow valley but cause overshoot if set too high?",
+    context: { hook: "A ball rolling downhill doesn't stop at every pebble — it builds speed. Plain SGD stops at every pebble.", question: "How can an optimizer carry speed through noise and narrow valleys?" },
+    visualizeIntro: "Turn up momentum and watch the path stop zig-zagging and build speed along the valley — too much and it overshoots.",
+    predict: {
+      question: "Momentum helps most in a long narrow valley by…",
+      options: ["Damping side-to-side zig-zag and building speed forward", "Increasing the noise", "Stopping all motion", "Rotating the axes"],
+      correctIndex: 0,
+      reveal: "By averaging recent gradients, momentum cancels the oscillation across the valley and accumulates speed along it — faster, smoother descent.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A cyclist keeps rolling over small bumps without re-pedaling. Analogy?", payoff: "Momentum — accumulated velocity carries through minor obstacles." },
+      { level: "ml", label: "In ML", setup: "Plain SGD bounces off the walls of a ravine. What smooths it?", payoff: "Momentum — it damps the perpendicular bounce and speeds the along-valley move." },
+      { level: "real-world", label: "Real-world", setup: "Momentum set very high near a minimum. Risk?", payoff: "Overshoot — it flies past and oscillates before settling." },
+    ],
+    missionChallenge: {
+      scenario: "SGD zig-zags badly and crawls down a narrow ravine.",
+      task: "Best fix?",
+      options: [
+        { label: "Add momentum to damp the oscillation and accelerate along the valley", correct: true, explanation: "Accumulating past gradients cancels the cross-valley bounce and builds speed down the floor." },
+        { label: "Lower the batch size", correct: false, explanation: "Batch size doesn't address the ravine geometry causing the zig-zag." },
+        { label: "Remove the gradient term", correct: false, explanation: "Without the gradient there's no descent at all." },
+      ],
+    },
   }),
   L({
     slug: "nesterov-momentum", title: "Nesterov Momentum", emoji: "🔭", subdomainName: "Optimization",
@@ -603,6 +1395,28 @@ const LESSONS: TopicLesson[] = [
     example: "Approaching a minimum, Nesterov 'sees' the upcoming wall and slows sooner than classical momentum.",
     whereUsed: "Nesterov-accelerated SGD, and a variant baked into some Adam implementations (NAdam).",
     viz: "optimization", focus: "momentum", interactPrompt: "Why does evaluating the gradient at the look-ahead point reduce overshoot?",
+    context: { hook: "Classical momentum checks the slope where you are. But you're about to be somewhere else. Why not look ahead?", question: "Can peeking at where momentum is about to carry you produce a smarter step?" },
+    visualizeIntro: "Nesterov evaluates the gradient at the look-ahead point, so it brakes earlier before overshooting.",
+    predict: {
+      question: "Nesterov momentum evaluates the gradient at…",
+      options: ["The look-ahead point (where momentum is heading)", "The current point only", "A random point", "The origin"],
+      correctIndex: 0,
+      reveal: "It first jumps by the momentum term, then measures the gradient there — so it 'sees' an upcoming wall and corrects sooner than classical momentum.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A driver braking based on where the car will be, not where it is. Analogy?", payoff: "Nesterov's look-ahead — anticipating rather than reacting." },
+      { level: "ml", label: "In ML", setup: "Why can Nesterov overshoot less than plain momentum?", payoff: "It corrects using the look-ahead gradient, braking before it flies past." },
+      { level: "real-world", label: "Real-world", setup: "NAdam combines Adam with what?", payoff: "Nesterov-style look-ahead momentum." },
+    ],
+    missionChallenge: {
+      scenario: "Momentum keeps overshooting the minimum and takes a while to settle.",
+      task: "A refinement that anticipates the overshoot?",
+      options: [
+        { label: "Nesterov momentum — take the gradient at the look-ahead position", correct: true, explanation: "Measuring the slope where the step is heading lets it brake before overshooting." },
+        { label: "Increase momentum further", correct: false, explanation: "More momentum worsens overshoot." },
+        { label: "Switch off momentum entirely and accept the zig-zag", correct: false, explanation: "That throws away momentum's speed benefit instead of refining it." },
+      ],
+    },
   }),
   L({
     slug: "rmsprop", title: "RMSProp", emoji: "🎚️", subdomainName: "Optimization",
@@ -612,6 +1426,28 @@ const LESSONS: TopicLesson[] = [
     example: "It tamed training of recurrent nets and early deep RL (Deep Q-Networks) where raw gradients varied wildly per weight.",
     whereUsed: "RNNs, reinforcement learning, and as the adaptive half of Adam.",
     viz: "optimization", focus: "rmsprop", interactPrompt: "Why should a parameter with consistently large gradients get a smaller learning rate?",
+    context: { hook: "One weight sees huge gradients, another barely flickers. Should they really share the same step size?", question: "How can each parameter get a step size tuned to its own gradient history?" },
+    visualizeIntro: "Steep, noisy directions get scaled down; flat ones get scaled up — per-parameter learning rates, automatically.",
+    predict: {
+      question: "RMSProp gives a parameter with consistently large gradients a…",
+      options: ["Smaller effective step", "Larger effective step", "Zero step", "Random step"],
+      correctIndex: 0,
+      reveal: "It divides by a running average of the gradient's magnitude, so big-gradient directions take smaller, steadier steps and flat ones speed up — balancing progress.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Turning a touchy dial gently but a stiff dial firmly. Analogy?", payoff: "Per-parameter step sizes — RMSProp scales each by its own sensitivity." },
+      { level: "ml", label: "In ML", setup: "RNN gradients vary wildly across weights. What tamed training?", payoff: "RMSProp's per-parameter scaling." },
+      { level: "real-world", label: "Real-world", setup: "Deep Q-Networks used which adaptive optimizer early on?", payoff: "RMSProp — stabilizing noisy RL gradients." },
+    ],
+    missionChallenge: {
+      scenario: "A few parameters have huge gradients that force a tiny global learning rate, starving the rest.",
+      task: "What decouples their step sizes?",
+      options: [
+        { label: "RMSProp — scale each parameter's step by its own gradient magnitude", correct: true, explanation: "Per-parameter scaling shrinks steps only where gradients are large, freeing the rest to move." },
+        { label: "One shared, even smaller learning rate", correct: false, explanation: "A smaller global rate starves every parameter, not just the loud ones." },
+        { label: "Freeze all but the large-gradient parameters", correct: false, explanation: "Freezing most weights halts learning; the goal is balanced steps." },
+      ],
+    },
   }),
   L({
     slug: "adam", title: "Adam", emoji: "⭐", subdomainName: "Optimization",
@@ -621,6 +1457,28 @@ const LESSONS: TopicLesson[] = [
     example: "The default for GPTs, T5s, Llamas, and Vision Transformers — it 'just works' for most architectures.",
     whereUsed: "The go-to optimizer across deep learning; strong default, though sometimes generalizes slightly worse than tuned SGD.",
     viz: "optimization", focus: "adam", interactPrompt: "What does Adam borrow from momentum, and what does it borrow from RMSProp?",
+    context: { hook: "Momentum knows which way to go. RMSProp knows how big a step to take. What if one optimizer did both?", question: "Can you combine directional momentum with per-parameter step sizes into one robust default?" },
+    visualizeIntro: "Adam tracks a running mean of gradients (direction) and of their squares (scale), then steps — robust out of the box.",
+    predict: {
+      question: "Adam combines ideas from momentum and…",
+      options: ["RMSProp (per-parameter adaptive scaling)", "SVD", "Dropout", "Batch norm"],
+      correctIndex: 0,
+      reveal: "Adam = momentum (running mean of gradients) + RMSProp (running mean of squared gradients), both bias-corrected — direction and step size together.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A car with both cruise control (speed) and adaptive steering. Analogy?", payoff: "Adam — momentum for direction, adaptive scaling for step size." },
+      { level: "ml", label: "In ML", setup: "Why is Adam the default for training GPTs and ViTs?", payoff: "It 'just works' across architectures with little tuning." },
+      { level: "real-world", label: "Real-world", setup: "Adam sometimes generalizes slightly worse than tuned SGD. Tradeoff?", payoff: "Convenience and speed vs a possible small generalization gap." },
+    ],
+    missionChallenge: {
+      scenario: "You need a strong optimizer for a new architecture with minimal tuning.",
+      task: "Sensible default?",
+      options: [
+        { label: "Adam (or AdamW) — momentum plus adaptive per-parameter steps", correct: true, explanation: "Its combined momentum and adaptive scaling make it robust with little hyperparameter tuning." },
+        { label: "Plain SGD with a guessed fixed learning rate", correct: false, explanation: "Un-tuned SGD is fragile; Adam is the safer default." },
+        { label: "No optimizer; update weights by hand", correct: false, explanation: "Manual updates don't scale to real models." },
+      ],
+    },
   }),
   L({
     slug: "adamw", title: "AdamW", emoji: "🧷", subdomainName: "Optimization",
@@ -630,6 +1488,28 @@ const LESSONS: TopicLesson[] = [
     example: "AdamW is the standard for training transformers, giving more stable training and better test accuracy than Adam.",
     whereUsed: "The default optimizer for modern LLM and vision-transformer training.",
     viz: "optimization", focus: "adam", interactPrompt: "Why does decoupling weight decay from the adaptive step improve generalization?",
+    context: { hook: "Adam's weight decay quietly got tangled up in its adaptive scaling — and stopped regularizing properly. AdamW untangles it.", question: "How should weight decay be applied so it actually helps generalization?" },
+    visualizeIntro: "AdamW decays the weights directly, separate from the adaptive gradient step — restoring the regularizing effect.",
+    predict: {
+      question: "AdamW improves on Adam by…",
+      options: ["Decoupling weight decay from the adaptive step", "Removing momentum", "Using a bigger learning rate", "Dropping the second moment"],
+      correctIndex: 0,
+      reveal: "In plain Adam, L2 decay got scaled by the adaptive term and weakened. AdamW applies decay straight to the weights, so regularization works as intended — better generalization.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Two chores done separately vs tangled together, one weakening the other. AdamW's fix?", payoff: "Separate them — decouple decay from the gradient step." },
+      { level: "ml", label: "In ML", setup: "What's the standard optimizer for training transformers today?", payoff: "AdamW — more stable and better-generalizing than plain Adam." },
+      { level: "real-world", label: "Real-world", setup: "You want proper L2 regularization with an adaptive optimizer. Which one?", payoff: "AdamW, where weight decay is decoupled and effective." },
+    ],
+    missionChallenge: {
+      scenario: "Your transformer trains fine with Adam but generalizes worse than expected despite weight decay.",
+      task: "Likely fix?",
+      options: [
+        { label: "Switch to AdamW so weight decay is decoupled and actually regularizes", correct: true, explanation: "Decoupling applies decay directly to the weights instead of letting the adaptive term dilute it." },
+        { label: "Turn weight decay off entirely", correct: false, explanation: "Removing regularization usually hurts generalization further." },
+        { label: "Increase the learning rate 10×", correct: false, explanation: "A larger step size doesn't fix how decay is applied and risks instability." },
+      ],
+    },
   }),
   L({
     slug: "learning-rate-scheduling", title: "Learning Rate Scheduling", emoji: "📉", subdomainName: "Optimization",
@@ -639,6 +1519,28 @@ const LESSONS: TopicLesson[] = [
     example: "Cosine decay (often after a warmup) is the most popular modern schedule for training large models.",
     whereUsed: "Nearly all large-scale training; the schedule is a top hyperparameter to tune.",
     viz: "optimization", focus: "learning-rate-scheduling", interactPrompt: "Why start with a large learning rate and shrink it, rather than using a small one throughout?",
+    context: { hook: "Sprint to cover ground, then tiptoe to land precisely. A single fixed pace does neither well.", question: "Should the learning rate stay constant the whole way, or change as training proceeds?" },
+    visualizeIntro: "Watch a schedule take big early steps to cover ground, then shrink to settle precisely into the minimum.",
+    predict: {
+      question: "A common schedule uses a learning rate that is…",
+      options: ["High early, then decaying", "Low early, then rising forever", "Constant always", "Random each step"],
+      correctIndex: 0,
+      reveal: "Big steps early explore fast; shrinking them later settles precisely into the minimum instead of bouncing — cosine decay (often after warmup) is the modern favorite.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "Parking a car: fast approach, then inch into the spot. Analogy?", payoff: "A decaying learning rate — big then small." },
+      { level: "ml", label: "In ML", setup: "Why not just use a tiny constant learning rate throughout?", payoff: "It'd be needlessly slow early; scheduling covers ground first, then fine-tunes." },
+      { level: "real-world", label: "Real-world", setup: "The most popular modern schedule for large models?", payoff: "Cosine decay, usually after a short warmup." },
+    ],
+    missionChallenge: {
+      scenario: "Training bounces around the minimum late and never quite settles.",
+      task: "Schedule fix?",
+      options: [
+        { label: "Decay the learning rate over time so late steps are small", correct: true, explanation: "Smaller late-stage steps let the optimizer settle into the minimum instead of overshooting it repeatedly." },
+        { label: "Increase the learning rate near the end", correct: false, explanation: "Bigger late steps worsen the bouncing." },
+        { label: "Keep it constant and train longer", correct: false, explanation: "A constant large rate keeps oscillating no matter how long you train." },
+      ],
+    },
   }),
   L({
     slug: "warmup-strategies", title: "Warmup Strategies", emoji: "🌡️", subdomainName: "Optimization",
@@ -648,6 +1550,28 @@ const LESSONS: TopicLesson[] = [
     example: "Transformer training almost always uses a few hundred–thousand warmup steps before cosine decay.",
     whereUsed: "Standard in transformer and large-batch training, where early gradients are especially volatile.",
     viz: "optimization", focus: "warmup-strategies", interactPrompt: "Why are the very first optimization steps the most dangerous for stability?",
+    context: { hook: "Fresh random weights spit out enormous, erratic gradients. Take a full-size first step and training can explode on step one.", question: "How do you survive the volatile opening steps of training?" },
+    visualizeIntro: "Ramp the learning rate up from near zero over the first steps — easing in before full speed.",
+    predict: {
+      question: "Warmup ramps the learning rate…",
+      options: ["Up from near zero over the first steps", "Down to zero immediately", "To its maximum instantly", "Randomly"],
+      correctIndex: 0,
+      reveal: "Early gradients from random weights are huge and noisy; starting small and ramping up prevents those first steps from blowing training up.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A new hire gets simple tasks before the hard ones. Analogy?", payoff: "Warmup — ease in before taking full-size steps." },
+      { level: "ml", label: "In ML", setup: "Why does transformer training almost always use warmup?", payoff: "Its early gradients are especially volatile; warmup stabilizes the opening." },
+      { level: "real-world", label: "Real-world", setup: "Large-batch training is prone to early divergence. What helps?", payoff: "A warmup phase before the main schedule." },
+    ],
+    missionChallenge: {
+      scenario: "Your transformer's loss explodes in the very first few hundred steps.",
+      task: "Standard remedy?",
+      options: [
+        { label: "Add a learning-rate warmup that ramps up from near zero", correct: true, explanation: "Small initial steps keep the volatile early gradients from destabilizing training." },
+        { label: "Start at the maximum learning rate immediately", correct: false, explanation: "That's exactly what causes the early explosion." },
+        { label: "Disable the optimizer for those steps", correct: false, explanation: "No updates means no learning; warmup keeps learning but gently." },
+      ],
+    },
   }),
   L({
     slug: "convex-optimization", title: "Convex Optimization", emoji: "🥣", subdomainName: "Optimization",
@@ -657,6 +1581,28 @@ const LESSONS: TopicLesson[] = [
     example: "Linear/logistic regression and SVMs are convex — a big reason they're reliable and well understood.",
     whereUsed: "Classical ML, and a lens for understanding when optimization is 'easy.'",
     viz: "optimization", focus: "convex-optimization", interactPrompt: "Why does convexity guarantee gradient descent reaches the global minimum?",
+    context: { hook: "Some landscapes have exactly one valley. Wherever downhill points, it leads to THE bottom. No traps.", question: "When is finding the best solution guaranteed rather than merely hoped for?" },
+    visualizeIntro: "On the convex bowl, every downhill path reaches the single global minimum — try any starting point.",
+    predict: {
+      question: "In a convex problem, any local minimum is…",
+      options: ["The global minimum", "Just one of many", "Never the best", "A saddle point"],
+      correctIndex: 0,
+      reveal: "Convexity means a single bowl: any local minimum is the global one, so gradient descent is guaranteed to find the best answer.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A single smooth bowl vs a mountain range. Where can't you get stuck?", payoff: "The bowl — convex, with one bottom." },
+      { level: "ml", label: "In ML", setup: "Which classic models have convex objectives?", payoff: "Linear/logistic regression and SVMs — a big reason they're reliable." },
+      { level: "real-world", label: "Real-world", setup: "Why do practitioners trust convex solvers?", payoff: "Guaranteed global optimum and well-understood convergence." },
+    ],
+    missionChallenge: {
+      scenario: "A colleague worries their logistic-regression fit might be stuck in a bad local minimum.",
+      task: "What can you reassure them?",
+      options: [
+        { label: "Logistic regression is convex, so its local minimum is the global one", correct: true, explanation: "A convex objective has a single minimum, so there's no bad local minimum to be trapped in." },
+        { label: "It's non-convex, so restart many times", correct: false, explanation: "Logistic regression is convex; multiple restarts aren't needed." },
+        { label: "Convex problems have no minimum", correct: false, explanation: "They have exactly one — the global minimum." },
+      ],
+    },
   }),
   L({
     slug: "non-convex-optimization", title: "Non-Convex Optimization", emoji: "🏔️", subdomainName: "Optimization",
@@ -666,6 +1612,28 @@ const LESSONS: TopicLesson[] = [
     example: "Training a deep network, GANs, and LLMs are all non-convex; different random seeds land in different-but-comparable minima.",
     whereUsed: "All of deep learning; motivates SGD noise, momentum and good initialization.",
     viz: "optimization", focus: "non-convex-optimization", interactPrompt: "Try the non-convex curve: how can the starting point change which minimum you reach?",
+    context: { hook: "Deep networks live in a landscape of countless hills, valleys, and passes — with no promise you'll ever find the deepest point. And yet they work.", question: "How do you optimize when there's no guarantee of reaching the global minimum?" },
+    visualizeIntro: "On the bumpy curve, try different starting points — where you begin can change which minimum you reach.",
+    predict: {
+      question: "In a non-convex landscape, gradient descent…",
+      options: ["May land in different minima depending on the start", "Always finds the global minimum", "Never converges", "Has exactly one minimum"],
+      correctIndex: 0,
+      reveal: "Multiple minima mean the starting point (and noise) shape where you end up — but in deep nets most minima turn out nearly as good as the best.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A hilly terrain with many dips. Does the starting point matter?", payoff: "Yes — different starts roll into different valleys, the non-convex reality." },
+      { level: "ml", label: "In ML", setup: "Why do different random seeds give similar-but-different trained models?", payoff: "The non-convex loss — each seed lands in a different, comparable minimum." },
+      { level: "real-world", label: "Real-world", setup: "Why is SGD's noise seen as helpful here?", payoff: "It helps escape poor minima and saddles in the non-convex landscape." },
+    ],
+    missionChallenge: {
+      scenario: "Two training runs with different seeds reach slightly different final losses.",
+      task: "Best explanation?",
+      options: [
+        { label: "The loss is non-convex, so seeds land in different but comparable minima", correct: true, explanation: "Non-convex surfaces have many minima; initialization and noise decide which one each run finds." },
+        { label: "One run is simply buggy", correct: false, explanation: "Seed-dependent variation is expected, not a bug." },
+        { label: "Neural-net losses are convex, so this shouldn't happen", correct: false, explanation: "Deep-net losses are non-convex, which is exactly why it happens." },
+      ],
+    },
   }),
   L({
     slug: "local-minima", title: "Local Minima", emoji: "🕳️", subdomainName: "Optimization",
@@ -675,6 +1643,28 @@ const LESSONS: TopicLesson[] = [
     example: "A ball can settle in a roadside ditch instead of rolling to the valley floor — a local vs global minimum.",
     whereUsed: "Understanding training outcomes; in high dimensions bad local minima are rarer than saddle points.",
     viz: "optimization", focus: "local-minima", interactPrompt: "On the non-convex curve, start the ball so it lands in the shallower minimum — what would help it escape?",
+    context: { hook: "A ball can settle in a roadside ditch and never see the valley floor far below. Optimizers do this too.", question: "What is a point that looks like the bottom locally but isn't the true lowest?" },
+    visualizeIntro: "Start the ball in the shallower dip — notice it stops there, lower than nearby but not the deepest.",
+    predict: {
+      question: "Gradient descent stops at a local minimum because there…",
+      options: ["The gradient is zero and it curves up", "The gradient is largest", "The function is undefined", "The step size is zero"],
+      correctIndex: 0,
+      reveal: "At a local minimum the slope is flat (∇f=0) and curving upward, so descent has nowhere lower to step nearby — even if a deeper valley exists elsewhere.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A ball in a ditch beside a deeper valley. What could free it?", payoff: "A push — like optimizer noise or momentum kicking it over the rim." },
+      { level: "ml", label: "In ML", setup: "Do bad local minima plague deep nets?", payoff: "Surprisingly rarely — most minima are near-equally good; saddle points matter more." },
+      { level: "real-world", label: "Real-world", setup: "Restarting from several initializations. Purpose?", payoff: "To avoid settling in one poor local minimum." },
+    ],
+    missionChallenge: {
+      scenario: "Your optimizer keeps settling in a shallow, suboptimal dip.",
+      task: "What could help it escape?",
+      options: [
+        { label: "Add noise / momentum or restart from different initializations", correct: true, explanation: "Extra energy or a fresh start can carry the search over the rim toward a deeper minimum." },
+        { label: "Reduce the learning rate to zero", correct: false, explanation: "A zero step size freezes it exactly where it's stuck." },
+        { label: "Remove the loss function", correct: false, explanation: "Without a loss there's nothing to optimize." },
+      ],
+    },
   }),
   L({
     slug: "global-minima", title: "Global Minima", emoji: "🏁", subdomainName: "Optimization",
@@ -684,6 +1674,28 @@ const LESSONS: TopicLesson[] = [
     example: "For linear regression the global minimum is the exact least-squares fit; for a deep net you rarely prove you've hit the global one.",
     whereUsed: "The ideal every optimizer chases; the gap to it is what generalization studies probe.",
     viz: "optimization", focus: "global-minima", interactPrompt: "Why is reaching the exact global minimum guaranteed for convex problems but not for deep networks?",
+    context: { hook: "There is one true lowest point of the loss. For some problems you can prove you reached it — for others you never will.", question: "What's the best-possible solution, and when can you actually guarantee it?" },
+    visualizeIntro: "The global minimum is the single lowest point overall — convex bowls reach it; bumpy landscapes may only get close.",
+    predict: {
+      question: "Reaching the exact global minimum is guaranteed for…",
+      options: ["Convex problems", "All deep networks", "Any random function", "Nothing ever"],
+      correctIndex: 0,
+      reveal: "Convex problems have one minimum, so descent provably reaches the global one; non-convex deep nets usually settle for a good-enough local minimum instead.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "The absolute lowest point of an entire mountain range. Easy to be sure you found it?", payoff: "Hard in rough terrain — like non-convex optimization, where the global min is elusive." },
+      { level: "ml", label: "In ML", setup: "For linear regression, what is the global minimum?", payoff: "The exact least-squares fit — reachable in closed form." },
+      { level: "real-world", label: "Real-world", setup: "For a deep net, do we prove we hit the global minimum?", payoff: "Almost never — we accept a strong local minimum that generalizes well." },
+    ],
+    missionChallenge: {
+      scenario: "Someone claims their deep-net training reached the provable global minimum.",
+      task: "Most accurate response?",
+      options: [
+        { label: "For non-convex nets that's generally unprovable; it's likely a good local minimum", correct: true, explanation: "Non-convex landscapes offer no guarantee of global optimality, so 'provably global' overstates it." },
+        { label: "Deep nets always reach the global minimum", correct: false, explanation: "Non-convexity means there's no such guarantee." },
+        { label: "Global minima don't exist for neural nets", correct: false, explanation: "A global minimum exists; we just can't usually prove we reached it." },
+      ],
+    },
   }),
   L({
     slug: "saddle-points", title: "Saddle Points", emoji: "🐴", subdomainName: "Optimization",
@@ -693,6 +1705,28 @@ const LESSONS: TopicLesson[] = [
     example: "In high-dimensional loss surfaces, saddle points (not bad local minima) are the main thing that slows training.",
     whereUsed: "Motivates momentum and second-order methods that push through the flat directions.",
     viz: "optimization", focus: "saddle-points", interactPrompt: "Why can a saddle point trap plain gradient descent even though it isn't a minimum?",
+    context: { hook: "A mountain pass slopes up front-to-back and down side-to-side. Stand exactly at the center and every direction feels flat.", question: "What kind of flat point isn't a minimum at all — and can still stall an optimizer?" },
+    visualizeIntro: "At the saddle the gradient vanishes, yet it's a minimum one way and a maximum another — naive descent can stall.",
+    predict: {
+      question: "A saddle point has a zero gradient but…",
+      options: ["Curves up in some directions and down in others", "Curves up in every direction", "Curves down in every direction", "Is undefined"],
+      correctIndex: 0,
+      reveal: "Mixed curvature (a Hessian with both signs) makes it a min along some axes and a max along others — flat gradient, but not a true minimum.",
+    },
+    applyScenarios: [
+      { level: "toy", label: "Everyday", setup: "A horse's saddle: which way is up, which is down?", payoff: "Up front-to-back, down side-to-side — the shape a saddle point is named for." },
+      { level: "ml", label: "In ML", setup: "In high-dimensional loss surfaces, what slows training most?", payoff: "Saddle points — far more common than bad local minima." },
+      { level: "real-world", label: "Real-world", setup: "What pushes an optimizer off a saddle's flat plateau?", payoff: "Momentum, noise (SGD), or second-order methods sensing the down direction." },
+    ],
+    missionChallenge: {
+      scenario: "Training plateaus with a near-zero gradient, but it isn't a good solution.",
+      task: "Likely culprit and remedy in high dimensions?",
+      options: [
+        { label: "A saddle point — momentum, SGD noise, or second-order info can push through", correct: true, explanation: "Saddles have descent directions the flat gradient hides; extra energy or curvature info finds them." },
+        { label: "A perfect global minimum — stop training", correct: false, explanation: "A poor solution with a flat gradient is more likely a saddle than the global minimum." },
+        { label: "A vertical asymptote in the loss", correct: false, explanation: "That's unrelated to a vanishing gradient on a plateau." },
+      ],
+    },
   }),
 ];
 
