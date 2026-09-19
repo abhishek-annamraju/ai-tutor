@@ -482,6 +482,7 @@ function smoothPath(points: P[]): string {
 type BuildingData = {
   sub: Subdomain;
   kind: BuildingKind;
+  label: string;
   pos: { x: number; y: number; scale: number };
   parts: number[];
   built: number;
@@ -500,11 +501,11 @@ export function NivaraColony() {
   const layout = buildingLayout(subs.length);
 
   const buildings: BuildingData[] = subs.map((sub, i) => {
-    const { kind } = buildingStyle(sub, i);
+    const { kind, label } = buildingStyle(sub, i);
     const parts = sub.topics.map((t) => (mounted ? masteryBuckets(concepts[t.slug]).learn / 100 : 0));
     const built = parts.filter((p) => p >= 0.999).length;
     const nextTopic = sub.topics.find((t, idx) => t.hasLesson && parts[idx] < 0.999);
-    return { sub, kind, pos: layout[i], parts, built, total: sub.topics.length, nextSlug: nextTopic?.slug };
+    return { sub, kind, label, pos: layout[i], parts, built, total: sub.topics.length, nextSlug: nextTopic?.slug };
   });
 
   const totalParts = buildings.reduce((s, b) => s + b.total, 0);
@@ -634,14 +635,10 @@ export function NivaraColony() {
                     {done ? "✓ done" : `${b.built}/${b.total}`}
                   </span>
                 </span>
-                <span
-                  className="pointer-events-none mt-1 max-w-[130px] rounded-md bg-[#04121d]/85 px-1.5 py-0.5 text-center text-[10px] font-medium leading-tight opacity-0 shadow-sm backdrop-blur-sm transition-opacity group-hover:opacity-100"
-                  style={{ color: "#eaf4f7" }}
-                >
-                  {b.sub.name}
-                  <span className="block" style={{ color: "#9db6c4" }}>
-                    {done ? "fully built" : `${b.built}/${b.total} parts built`}
-                  </span>
+                {/* Always-visible label naming what the structure is (the subdomain + its archetype). */}
+                <span className="pointer-events-none mt-1 max-w-[150px] rounded-md border border-[#7adcf2]/25 bg-[#04121d]/85 px-2 py-0.5 text-center leading-tight shadow-sm backdrop-blur-sm">
+                  <span className="block text-[11px] font-semibold text-frost">{b.sub.name}</span>
+                  <span className="block text-[9px] uppercase tracking-[0.12em] text-[#8fb6c6]">{b.label}</span>
                 </span>
               </Link>
             );
