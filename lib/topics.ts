@@ -23,8 +23,6 @@ export type Subdomain = {
 };
 
 const T = (id: number, title: string, slug: string): SubTopic => ({ id, title, slug, hasLesson: true });
-/** A topic that's activated in the structure/district but whose lesson is still being authored. */
-const TX = (id: number, title: string, slug: string): SubTopic => ({ id, title, slug, hasLesson: false });
 
 const TRACK = "Mathematics for ML & DL";
 const CML = "Classical Machine Learning";
@@ -285,16 +283,16 @@ export const SUBDOMAINS: Subdomain[] = [
     slug: "modern-ml",
     track: CML,
     topics: [
-      TX(151, "Causal Inference", "causal-inference"),
-      TX(152, "Counterfactual Analysis", "counterfactual-analysis"),
-      TX(153, "Uplift Modeling", "uplift-modeling"),
-      TX(154, "Time Series Forecasting", "time-series-forecasting"),
-      TX(155, "Prophet", "prophet"),
-      TX(156, "Chronos", "chronos"),
-      TX(157, "TimeGPT", "timegpt"),
-      TX(158, "TabPFN", "tabpfn"),
-      TX(159, "AutoML", "automl"),
-      TX(160, "Data-Centric AI", "data-centric-ai"),
+      T(151, "Causal Inference", "causal-inference"),
+      T(152, "Counterfactual Analysis", "counterfactual-analysis"),
+      T(153, "Uplift Modeling", "uplift-modeling"),
+      T(154, "Time Series Forecasting", "time-series-forecasting"),
+      T(155, "Prophet", "prophet"),
+      T(156, "Chronos", "chronos"),
+      T(157, "TimeGPT", "timegpt"),
+      T(158, "TabPFN", "tabpfn"),
+      T(159, "AutoML", "automl"),
+      T(160, "Data-Centric AI", "data-centric-ai"),
     ],
   },
 ];
