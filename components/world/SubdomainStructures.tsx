@@ -10,7 +10,7 @@ import { useHasMounted } from "@/lib/useHasMounted";
  * topic (a part = a topic; it lights when that topic's Learn bucket hits 100). This is the Part-B
  * model from docs/STRUCTURE_SCALING.md, scoped to whichever subdomains are activated so far.
  */
-export function SubdomainStructures({ track }: { track: string }) {
+export function SubdomainStructures({ track, hideIntro = false }: { track: string; hideIntro?: boolean }) {
   const mounted = useHasMounted();
   const concepts = useMasteryStore((s) => s.concepts);
   const subs = subdomainsForTrack(track);
@@ -20,10 +20,12 @@ export function SubdomainStructures({ track }: { track: string }) {
 
   return (
     <div>
-      <p className="mb-4 text-sm text-muted">
-        Each subdomain is a structure; every topic you master raises one of its parts. Click a lit or
-        ready part to build it.
-      </p>
+      {!hideIntro && (
+        <p className="mb-4 text-sm text-muted">
+          Each subdomain is a structure; every topic you master raises one of its parts. Click a lit or
+          ready part to build it.
+        </p>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         {subs.map((s) => {
           const built = builtCount(s);
