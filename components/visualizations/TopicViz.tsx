@@ -19,6 +19,8 @@ import Network from "./Network";
 import Activation from "./Activation";
 import Conv from "./Conv";
 import Pooling from "./Pooling";
+import Tokenize from "./Tokenize";
+import NLPStats from "./NLPStats";
 
 export type TopicVizKind =
   | "distance"
@@ -39,7 +41,9 @@ export type TopicVizKind =
   | "network"
   | "activation"
   | "conv"
-  | "pooling";
+  | "pooling"
+  | "tokenize"
+  | "nlp";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -82,6 +86,10 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <Conv focus={focus} />;
     case "pooling":
       return <Pooling focus={focus} />;
+    case "tokenize":
+      return <Tokenize focus={focus} />;
+    case "nlp":
+      return <NLPStats focus={focus} />;
     default:
       return null;
   }
