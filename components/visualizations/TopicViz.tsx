@@ -21,6 +21,8 @@ import Conv from "./Conv";
 import Pooling from "./Pooling";
 import Tokenize from "./Tokenize";
 import NLPStats from "./NLPStats";
+import LLMSampling from "./LLMSampling";
+import DataPipeline from "./DataPipeline";
 
 export type TopicVizKind =
   | "distance"
@@ -43,7 +45,9 @@ export type TopicVizKind =
   | "conv"
   | "pooling"
   | "tokenize"
-  | "nlp";
+  | "nlp"
+  | "llm"
+  | "datapipeline";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -90,6 +94,10 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <Tokenize focus={focus} />;
     case "nlp":
       return <NLPStats focus={focus} />;
+    case "llm":
+      return <LLMSampling focus={focus} />;
+    case "datapipeline":
+      return <DataPipeline focus={focus} />;
     default:
       return null;
   }
