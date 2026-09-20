@@ -522,6 +522,7 @@ type BuildingData = {
   built: number;
   total: number;
   nextSlug?: string;
+  locked: boolean;
 };
 
 /**
@@ -637,15 +638,16 @@ export function NivaraColony() {
     const parts = sub.topics.map((t) => (mounted ? masteryBuckets(concepts[t.slug]).learn / 100 : 0));
     const built = parts.filter((p) => p >= 0.999).length;
     const nextTopic = sub.topics.find((t, idx) => t.hasLesson && parts[idx] < 0.999);
-    return { sub, kind, label, pos: layout[i], parts, built, total: sub.topics.length, nextSlug: nextTopic?.slug };
+    return { sub, kind, label, pos: layout[i], parts, built, total: sub.topics.length, nextSlug: nextTopic?.slug, locked: !!sub.locked };
   });
 
-  const totalParts = buildings.reduce((s, b) => s + b.total, 0);
-  const builtParts = buildings.reduce((s, b) => s + b.built, 0);
+  // Locked subdomains don't count toward the area's "parts online" integrity readout.
+  const totalParts = buildings.reduce((s, b) => s + (b.locked ? 0 : b.total), 0);
+  const builtParts = buildings.reduce((s, b) => s + (b.locked ? 0 : b.built), 0);
   const integrity = totalParts ? Math.round((builtParts / totalParts) * 100) : 0;
 
-  // The next building to work on: the first with an unbuilt part (drives the ping + Veda hint).
-  const nextIdx = buildings.findIndex((b) => b.built < b.total);
+  // The next building to work on: the first unlocked one with an unbuilt part (drives the ping + Veda hint).
+  const nextIdx = buildings.findIndex((b) => !b.locked && b.built < b.total);
   const nextBuilding = nextIdx >= 0 ? buildings[nextIdx] : undefined;
 
   const pathPoints = buildings.map((b) => ({ x: b.pos.x, y: b.pos.y }));
@@ -742,11 +744,12 @@ export function NivaraColony() {
           {buildings.map((b) => {
             const isNext = nextBuilding?.sub.slug === b.sub.slug;
             const done = b.built >= b.total;
-            const href = b.nextSlug ? `/learn/${b.nextSlug}` : "/world";
+            const href = b.locked ? "/pricing" : b.nextSlug ? `/learn/${b.nextSlug}` : "/world";
             return (
               <Link
                 key={b.sub.slug}
                 href={href}
+                aria-label={b.locked ? `${b.sub.name} — locked. Subscribe to unlock.` : undefined}
                 className="group absolute z-10 flex -translate-x-1/2 -translate-y-full flex-col items-center"
                 style={{
                   left: `${(b.pos.x / VIEW_W) * 100}%`,
@@ -756,26 +759,28 @@ export function NivaraColony() {
                 }}
               >
                 <span className="relative">
-                  {isNext && <span className="absolute inset-0 -m-1 animate-ping rounded-full motion-reduce:animate-none" style={{ background: "rgba(93,224,230,0.5)" }} />}
+                  {isNext && !b.locked && <span className="absolute inset-0 -m-1 animate-ping rounded-full motion-reduce:animate-none" style={{ background: "rgba(93,224,230,0.5)" }} />}
                   <span
                     className="relative grid h-6 min-w-[2.4rem] place-items-center rounded-full border-2 px-1.5 text-[11px] font-bold shadow-md transition-transform group-hover:scale-110"
                     style={
-                      done
-                        ? { borderColor: "#eaf4f7", background: "#78bfa3", color: "#062430" }
-                        : isNext
-                          ? { borderColor: "#eaf4f7", background: "#5de0e6", color: "#062430" }
-                          : b.built > 0
-                            ? { borderColor: "rgba(234,244,247,0.7)", background: "#33505e", color: "#eaf4f7" }
-                            : { borderColor: "rgba(234,244,247,0.4)", background: "rgba(11,29,42,0.8)", color: "rgba(234,244,247,0.6)" }
+                      b.locked
+                        ? { borderColor: "rgba(234,244,247,0.35)", background: "rgba(11,29,42,0.85)", color: "rgba(234,244,247,0.7)" }
+                        : done
+                          ? { borderColor: "#eaf4f7", background: "#78bfa3", color: "#062430" }
+                          : isNext
+                            ? { borderColor: "#eaf4f7", background: "#5de0e6", color: "#062430" }
+                            : b.built > 0
+                              ? { borderColor: "rgba(234,244,247,0.7)", background: "#33505e", color: "#eaf4f7" }
+                              : { borderColor: "rgba(234,244,247,0.4)", background: "rgba(11,29,42,0.8)", color: "rgba(234,244,247,0.6)" }
                     }
                   >
-                    {done ? "✓ done" : `${b.built}/${b.total}`}
+                    {b.locked ? "🔒" : done ? "✓ done" : `${b.built}/${b.total}`}
                   </span>
                 </span>
                 {/* Always-visible label naming what the structure is (the subdomain + its archetype). */}
                 <span className="pointer-events-none mt-1 max-w-[150px] rounded-md border border-[#7adcf2]/25 bg-[#04121d]/85 px-2 py-0.5 text-center leading-tight shadow-sm backdrop-blur-sm">
                   <span className="block text-[11px] font-semibold text-frost">{b.sub.name}</span>
-                  <span className="block text-[9px] uppercase tracking-[0.12em] text-[#8fb6c6]">{b.label}</span>
+                  <span className="block text-[9px] uppercase tracking-[0.12em] text-[#8fb6c6]">{b.locked ? "Subscribe to unlock" : b.label}</span>
                 </span>
               </Link>
             );
@@ -812,6 +817,11 @@ export function NivaraColony() {
                 {nextBuilding ? (
                   <>
                     Finish a topic in <b className="font-semibold text-[#d8faff]">{nextBuilding.sub.name}</b> to raise the next part of its structure.
+                  </>
+                ) : buildings.some((b) => b.locked) ? (
+                  <>
+                    Every unlocked structure here is online.{" "}
+                    <Link href="/pricing" className="font-semibold text-[#d8faff] underline underline-offset-2">Subscribe to unlock</Link> the rest of {area}.
                   </>
                 ) : (
                   <>Every structure in <b className="font-semibold text-[#d8faff]">{area}</b> is online — this district is complete.</>

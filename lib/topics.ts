@@ -20,12 +20,17 @@ export type Subdomain = {
   /** the curriculum track this subdomain belongs to (its district on the World map). */
   track: string;
   topics: SubTopic[];
+  /** true for subdomains gated behind a subscription — shown but not learnable until unlocked. */
+  locked?: boolean;
 };
 
 const T = (id: number, title: string, slug: string): SubTopic => ({ id, title, slug, hasLesson: true });
+/** A topic inside a locked subdomain: shown in the structure but not yet learnable. */
+const LT = (id: number, title: string, slug: string): SubTopic => ({ id, title, slug, hasLesson: false });
 
 const TRACK = "Mathematics for ML & DL";
 const CML = "Classical Machine Learning";
+const DLF = "Deep Learning Foundations";
 
 export const SUBDOMAINS: Subdomain[] = [
   {
@@ -293,6 +298,186 @@ export const SUBDOMAINS: Subdomain[] = [
       T(158, "TabPFN", "tabpfn"),
       T(159, "AutoML", "automl"),
       T(160, "Data-Centric AI", "data-centric-ai"),
+    ],
+  },
+  // ————————————————————————————— Deep Learning Foundations —————————————————————————————
+  // First two subdomains are fully built; the rest are locked behind a subscription.
+  {
+    name: "Neural Network Basics",
+    slug: "neural-network-basics",
+    track: DLF,
+    topics: [
+      T(161, "Perceptron", "perceptron"),
+      T(162, "Multi-Layer Perceptron (MLP)", "multi-layer-perceptron"),
+      T(163, "Feed Forward Networks", "feed-forward-networks"),
+      T(164, "Universal Approximation Theorem", "universal-approximation"),
+      T(165, "Forward Propagation", "forward-propagation"),
+      T(166, "Backpropagation", "backpropagation"),
+      T(167, "Computational Graphs", "computational-graphs"),
+      T(168, "Chain Rule", "chain-rule"),
+      T(169, "Gradient Flow", "gradient-flow"),
+      T(170, "Loss Functions", "loss-functions"),
+    ],
+  },
+  {
+    name: "Activation Functions",
+    slug: "activation-functions",
+    track: DLF,
+    topics: [
+      T(171, "Sigmoid", "sigmoid"),
+      T(172, "Tanh", "tanh"),
+      T(173, "ReLU", "relu"),
+      T(174, "Leaky ReLU", "leaky-relu"),
+      T(175, "PReLU", "prelu"),
+      T(176, "ELU", "elu"),
+      T(177, "GELU", "gelu"),
+      T(178, "Swish", "swish"),
+      T(179, "Softplus", "softplus"),
+      T(180, "Softmax", "softmax"),
+    ],
+  },
+  {
+    name: "Optimization (DL)",
+    slug: "dl-optimization",
+    track: DLF,
+    locked: true,
+    topics: [
+      LT(181, "Gradient Descent", "dl-gradient-descent"),
+      LT(182, "Stochastic Gradient Descent", "stochastic-gradient-descent"),
+      LT(183, "Mini-Batch Gradient Descent", "mini-batch-gradient-descent"),
+      LT(184, "Momentum", "momentum"),
+      LT(185, "Nesterov Momentum", "nesterov-momentum"),
+      LT(186, "AdaGrad", "adagrad"),
+      LT(187, "RMSProp", "rmsprop"),
+      LT(188, "Adam", "adam"),
+      LT(189, "AdamW", "adamw"),
+      LT(190, "Learning Rate Scheduling", "learning-rate-scheduling"),
+    ],
+  },
+  {
+    name: "Training Dynamics",
+    slug: "training-dynamics",
+    track: DLF,
+    locked: true,
+    topics: [
+      LT(191, "Weight Initialization", "weight-initialization"),
+      LT(192, "Xavier Initialization", "xavier-initialization"),
+      LT(193, "He Initialization", "he-initialization"),
+      LT(194, "Vanishing Gradients", "vanishing-gradients"),
+      LT(195, "Exploding Gradients", "exploding-gradients"),
+      LT(196, "Gradient Clipping", "gradient-clipping"),
+      LT(197, "Batch Size Selection", "batch-size-selection"),
+      LT(198, "Epochs vs Iterations", "epochs-vs-iterations"),
+      LT(199, "Early Stopping", "early-stopping"),
+      LT(200, "Checkpointing", "checkpointing"),
+    ],
+  },
+  {
+    name: "Regularization",
+    slug: "regularization",
+    track: DLF,
+    locked: true,
+    topics: [
+      LT(201, "L1 Regularization", "l1-regularization"),
+      LT(202, "L2 Regularization", "l2-regularization"),
+      LT(203, "Weight Decay", "weight-decay"),
+      LT(204, "Dropout", "dropout"),
+      LT(205, "DropConnect", "dropconnect"),
+      LT(206, "Label Smoothing", "label-smoothing"),
+      LT(207, "Data Augmentation", "data-augmentation"),
+      LT(208, "Mixup", "mixup"),
+      LT(209, "CutMix", "cutmix"),
+      LT(210, "Stochastic Depth", "stochastic-depth"),
+    ],
+  },
+  {
+    name: "Normalization",
+    slug: "normalization",
+    track: DLF,
+    locked: true,
+    topics: [
+      LT(211, "Batch Normalization", "batch-normalization"),
+      LT(212, "Layer Normalization", "layer-normalization"),
+      LT(213, "Group Normalization", "group-normalization"),
+      LT(214, "Instance Normalization", "instance-normalization"),
+      LT(215, "Weight Normalization", "weight-normalization"),
+      LT(216, "Feature Standardization", "feature-standardization"),
+      LT(217, "Internal Covariate Shift", "internal-covariate-shift"),
+      LT(218, "Normalization Placement", "normalization-placement"),
+      LT(219, "Pre-Norm Networks", "pre-norm-networks"),
+      LT(220, "Post-Norm Networks", "post-norm-networks"),
+    ],
+  },
+  {
+    name: "Loss Functions (DL)",
+    slug: "dl-loss-functions",
+    track: DLF,
+    locked: true,
+    topics: [
+      LT(221, "Mean Squared Error", "mean-squared-error"),
+      LT(222, "Mean Absolute Error", "mean-absolute-error"),
+      LT(223, "Huber Loss", "huber-loss"),
+      LT(224, "Cross-Entropy Loss", "cross-entropy-loss"),
+      LT(225, "Binary Cross-Entropy", "binary-cross-entropy"),
+      LT(226, "Categorical Cross-Entropy", "categorical-cross-entropy"),
+      LT(227, "Focal Loss", "focal-loss"),
+      LT(228, "Hinge Loss", "hinge-loss-dl"),
+      LT(229, "KL Divergence Loss", "kl-divergence-loss"),
+      LT(230, "Contrastive Loss", "contrastive-loss"),
+    ],
+  },
+  {
+    name: "Representation Learning",
+    slug: "representation-learning",
+    track: DLF,
+    locked: true,
+    topics: [
+      LT(231, "Embeddings", "embeddings"),
+      LT(232, "Autoencoders", "autoencoders"),
+      LT(233, "Variational Autoencoders", "variational-autoencoders"),
+      LT(234, "Denoising Autoencoders", "denoising-autoencoders"),
+      LT(235, "Self-Supervised Learning", "self-supervised-learning"),
+      LT(236, "Contrastive Learning", "contrastive-learning"),
+      LT(237, "Transfer Learning", "transfer-learning"),
+      LT(238, "Fine-Tuning", "fine-tuning"),
+      LT(239, "Feature Extraction", "feature-extraction"),
+      LT(240, "Manifold Learning", "manifold-learning"),
+    ],
+  },
+  {
+    name: "Training Infrastructure",
+    slug: "training-infrastructure",
+    track: DLF,
+    locked: true,
+    topics: [
+      LT(241, "GPU Training", "gpu-training"),
+      LT(242, "Mixed Precision Training", "mixed-precision-training"),
+      LT(243, "Gradient Accumulation", "gradient-accumulation"),
+      LT(244, "Distributed Training", "distributed-training"),
+      LT(245, "Data Parallelism", "data-parallelism"),
+      LT(246, "Model Parallelism", "model-parallelism"),
+      LT(247, "Checkpoint Averaging", "checkpoint-averaging"),
+      LT(248, "Learning Rate Warmup", "learning-rate-warmup"),
+      LT(249, "Curriculum Learning", "curriculum-learning"),
+      LT(250, "Hyperparameter Tuning", "hyperparameter-tuning"),
+    ],
+  },
+  {
+    name: "Modern Deep Learning",
+    slug: "modern-deep-learning",
+    track: DLF,
+    locked: true,
+    topics: [
+      LT(251, "Residual Connections", "residual-connections"),
+      LT(252, "Skip Connections", "skip-connections"),
+      LT(253, "Attention Mechanisms", "attention-mechanisms"),
+      LT(254, "Layer Scaling", "layer-scaling"),
+      LT(255, "Stochastic Weight Averaging", "stochastic-weight-averaging"),
+      LT(256, "Ensemble Methods", "dl-ensemble-methods"),
+      LT(257, "Knowledge Distillation", "knowledge-distillation"),
+      LT(258, "Neural Architecture Search", "neural-architecture-search"),
+      LT(259, "Lottery Ticket Hypothesis", "lottery-ticket-hypothesis"),
+      LT(260, "Model Evaluation (DL)", "dl-model-evaluation"),
     ],
   },
 ];

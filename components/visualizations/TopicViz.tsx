@@ -15,6 +15,8 @@ import KNN from "./KNN";
 import SVM from "./SVM";
 import Cluster from "./Cluster";
 import Timeseries from "./Timeseries";
+import Network from "./Network";
+import Activation from "./Activation";
 
 export type TopicVizKind =
   | "distance"
@@ -31,7 +33,9 @@ export type TopicVizKind =
   | "knn"
   | "svm"
   | "cluster"
-  | "timeseries";
+  | "timeseries"
+  | "network"
+  | "activation";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -66,6 +70,10 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <Cluster focus={focus} />;
     case "timeseries":
       return <Timeseries focus={focus} />;
+    case "network":
+      return <Network focus={focus} />;
+    case "activation":
+      return <Activation focus={focus} />;
     default:
       return null;
   }

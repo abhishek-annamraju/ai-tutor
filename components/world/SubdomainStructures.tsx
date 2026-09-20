@@ -28,6 +28,7 @@ export function SubdomainStructures({ track, hideIntro = false }: { track: strin
       )}
       <div className="grid gap-4 sm:grid-cols-2">
         {subs.map((s) => {
+          if (s.locked) return <LockedSubdomain key={s.slug} name={s.name} count={s.topics.length} />;
           const built = builtCount(s);
           const total = s.topics.length;
           return (
@@ -80,6 +81,30 @@ export function SubdomainStructures({ track, hideIntro = false }: { track: strin
         })}
       </div>
     </div>
+  );
+}
+
+/** A subscription-gated subdomain: shown as a locked structure that links to pricing to unlock. */
+function LockedSubdomain({ name, count }: { name: string; count: number }) {
+  return (
+    <Link
+      href="/pricing"
+      className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-border bg-surface/40 p-4 transition-colors hover:border-accent/50"
+      aria-label={`${name} — locked. Subscribe to unlock.`}
+    >
+      <div className="grid size-12 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-xl" aria-hidden="true">
+        🔒
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-2">
+          <h3 className="truncate font-semibold text-muted">{name}</h3>
+          <span className="shrink-0 text-xs text-muted">{count} topics</span>
+        </div>
+        <p className="mt-1 text-xs text-muted">
+          <span className="font-semibold text-accent">Subscribe to unlock →</span> this structure and its topics.
+        </p>
+      </div>
+    </Link>
   );
 }
 
