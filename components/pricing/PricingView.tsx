@@ -1,31 +1,52 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { PLANS, applyCredits, bundleSavings, getPlan, type PlanId } from "@/lib/pricing";
 import { computeBalance, useCreditsStore } from "@/lib/credits";
+import { STRUCTURE_TRACKS } from "@/lib/topics";
 import { useHasMounted } from "@/lib/useHasMounted";
 
+type TrackInfo = { name: string; topics: number };
+
 /**
- * Pricing + checkout-ready UX. Discovery Credits auto-apply the maximum eligible discount (capped at
- * 50% of the price); the learner can dial the amount down. This is a preview — there is no payment
- * processing, and credits are never deducted here.
+ * Pricing + checkout-ready UX. Single Track and the 5-Track Bundle let the learner choose which tracks
+ * to unlock; All 18 includes everything. Discovery Credits auto-apply the maximum eligible discount
+ * (capped at 50% of the price), and the learner can dial the amount down. This is a preview — there is
+ * no payment processing and credits are never deducted here.
  */
-export function PricingView() {
+export function PricingView({ tracks }: { tracks: TrackInfo[] }) {
   const mounted = useHasMounted();
   const transactions = useCreditsStore((s) => s.transactions);
   const balance = mounted ? computeBalance(transactions) : 0;
 
   const [selected, setSelected] = useState<PlanId>("single");
-  // requestedCredits: undefined = auto-apply the max eligible
-  const [requested, setRequested] = useState<number | undefined>(undefined);
+  const [requested, setRequested] = useState<number | undefined>(undefined); // undefined = auto-max
+  const [chosenTracks, setChosenTracks] = useState<string[]>([]);
 
   const plan = getPlan(selected);
   const app = applyCredits(plan.priceRupees, balance, requested);
 
-  function pick(id: PlanId) {
+  // How many tracks this plan lets you choose (All 18 needs no choosing).
+  const choiceLimit = selected === "single" ? 1 : selected === "bundle" ? 5 : 0;
+  const needsChoice = choiceLimit > 0;
+  const enoughChosen = !needsChoice || chosenTracks.length === choiceLimit;
+
+  const liveTracks = useMemo(() => new Set(STRUCTURE_TRACKS), []);
+
+  function pickPlan(id: PlanId) {
     setSelected(id);
-    setRequested(undefined); // re-auto-apply for the new plan
+    setRequested(undefined);
+    setChosenTracks([]); // reset selection when the plan changes
+  }
+
+  function toggleTrack(name: string) {
+    setChosenTracks((prev) => {
+      if (prev.includes(name)) return prev.filter((t) => t !== name);
+      if (choiceLimit === 1) return [name]; // single: replace
+      if (prev.length >= choiceLimit) return prev; // bundle: cap at 5
+      return [...prev, name];
+    });
   }
 
   return (
@@ -45,7 +66,7 @@ export function PricingView() {
             <button
               key={p.id}
               type="button"
-              onClick={() => pick(p.id)}
+              onClick={() => pickPlan(p.id)}
               aria-pressed={on}
               className={`rounded-2xl border p-5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 on ? "border-accent bg-accent/5 shadow-[0_0_0_1px_var(--accent)]" : "border-border bg-surface/60 hover:border-accent/50"
@@ -67,9 +88,69 @@ export function PricingView() {
         })}
       </div>
 
+      {/* track picker (single / bundle only) */}
+      {needsChoice && (
+        <motion.div layout className="mt-6 rounded-2xl border border-border bg-surface/60 p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-semibold">
+              {selected === "single" ? "Choose your track" : "Choose 5 tracks"}
+            </h2>
+            <span className={`text-xs font-semibold ${enoughChosen ? "text-success" : "text-muted"}`}>
+              {chosenTracks.length}/{choiceLimit} selected
+            </span>
+          </div>
+          <div
+            role={selected === "single" ? "radiogroup" : "group"}
+            aria-label="Select tracks to unlock"
+            className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {tracks.map((t) => {
+              const on = chosenTracks.includes(t.name);
+              const full = !on && chosenTracks.length >= choiceLimit;
+              const live = liveTracks.has(t.name);
+              return (
+                <button
+                  key={t.name}
+                  type="button"
+                  role={selected === "single" ? "radio" : "checkbox"}
+                  aria-checked={on}
+                  disabled={full}
+                  onClick={() => toggleTrack(t.name)}
+                  className={`flex items-start gap-2 rounded-xl border p-3 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    on ? "border-accent bg-accent/10" : full ? "border-border opacity-40" : "border-border bg-surface hover:border-accent/50"
+                  }`}
+                >
+                  <span className={`mt-0.5 grid size-4 shrink-0 place-items-center border ${selected === "single" ? "rounded-full" : "rounded"} ${on ? "border-accent bg-accent text-[#062430]" : "border-muted"}`} aria-hidden="true">
+                    {on && <span className="text-[10px] font-bold leading-none">✓</span>}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-medium text-foreground">{t.name}</span>
+                    <span className="block text-[11px] text-muted">
+                      {t.topics} topics{live && <span className="ml-1 text-accent">· live</span>}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
+      )}
+
       {/* checkout summary */}
-      <motion.div layout className="mt-8 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <motion.div layout className="mt-6 rounded-2xl border border-border bg-surface p-5 sm:p-6">
         <h2 className="text-lg font-semibold">Checkout — {plan.name}</h2>
+
+        {/* selected tracks recap */}
+        {needsChoice && (
+          <p className="mt-1 text-sm text-muted">
+            {chosenTracks.length === 0 ? (
+              <>No tracks chosen yet — pick {choiceLimit === 1 ? "a track" : `${choiceLimit} tracks`} above.</>
+            ) : (
+              <>Unlocking: <span className="text-foreground">{chosenTracks.join(", ")}</span></>
+            )}
+          </p>
+        )}
+        {selected === "all" && <p className="mt-1 text-sm text-muted">Unlocking all {tracks.length} tracks.</p>}
 
         <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_260px]">
           <div>
@@ -107,9 +188,10 @@ export function PricingView() {
             <Row label="Payable" value={`₹${app.payableRupees}`} big />
             <button
               type="button"
-              className="mt-4 w-full rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-[#062430] transition-transform hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              disabled={!enoughChosen}
+              className="mt-4 w-full rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-[#062430] transition-transform hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
             >
-              Proceed to checkout
+              {enoughChosen ? "Proceed to checkout" : `Select ${choiceLimit - chosenTracks.length} more`}
             </button>
             <p className="mt-2 text-center text-[11px] text-muted">
               Demo preview — no payment is processed and your credits are not spent.
