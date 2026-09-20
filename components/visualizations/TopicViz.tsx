@@ -17,6 +17,8 @@ import Cluster from "./Cluster";
 import Timeseries from "./Timeseries";
 import Network from "./Network";
 import Activation from "./Activation";
+import Conv from "./Conv";
+import Pooling from "./Pooling";
 
 export type TopicVizKind =
   | "distance"
@@ -35,7 +37,9 @@ export type TopicVizKind =
   | "cluster"
   | "timeseries"
   | "network"
-  | "activation";
+  | "activation"
+  | "conv"
+  | "pooling";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -74,6 +78,10 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <Network focus={focus} />;
     case "activation":
       return <Activation focus={focus} />;
+    case "conv":
+      return <Conv focus={focus} />;
+    case "pooling":
+      return <Pooling focus={focus} />;
     default:
       return null;
   }
