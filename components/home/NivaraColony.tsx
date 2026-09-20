@@ -465,6 +465,40 @@ function drawBuilding(kind: BuildingKind, parts: number[]): ReactNode {
   }
 }
 
+/**
+ * The apex height (scene units above the ground anchor) of a building's ghost silhouette, so the marker
+ * label can float just above the structure. Mirrors the height math in the builder functions above
+ * (observatory / civic / skyscraper grow with topic count; habitat / solar / reactor are ~constant), so
+ * keep this in sync if those change.
+ */
+function apexZ(kind: BuildingKind, n: number): number {
+  const clampN = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+  switch (kind) {
+    case "observatory": {
+      const towers = Math.max(1, n - 3);
+      const seg = clampN(Math.round(72 / towers), 12, 24);
+      return 9 + towers * seg + 22; // + dome radius
+    }
+    case "civic": {
+      const body = Math.max(1, n - 4);
+      const seg = clampN(Math.round(58 / body), 8, 16);
+      return 9 + body * seg + 54; // + dome (z+16, r30) & flag (z+16, h38)
+    }
+    case "skyscraper": {
+      const floors = Math.max(1, n - 1);
+      const fh = clampN(Math.round(120 / floors), 5, 12);
+      return 8 + floors * fh + 22; // + spire/antenna
+    }
+    case "reactor":
+      return 59; // tank h50 on zBase 9
+    case "habitat":
+      return 42; // domes at zBase 16 + max radius 26
+    case "solar":
+    default:
+      return 38; // tank h30 on zBase 8
+  }
+}
+
 /** Catmull-Rom → cubic-bezier smooth path through the building ground points. */
 function smoothPath(points: P[]): string {
   if (points.length < 2) return "";
@@ -714,7 +748,12 @@ export function NivaraColony() {
                 key={b.sub.slug}
                 href={href}
                 className="group absolute z-10 flex -translate-x-1/2 -translate-y-full flex-col items-center"
-                style={{ left: `${(b.pos.x / VIEW_W) * 100}%`, top: `${(b.pos.y / VIEW_H) * 100}%` }}
+                style={{
+                  left: `${(b.pos.x / VIEW_W) * 100}%`,
+                  // Anchor above the structure's own apex (not its ground point) so the label clears the
+                  // building whatever its archetype/height. +6 scene units of breathing room.
+                  top: `${((b.pos.y - (apexZ(b.kind, b.total) * b.pos.scale + 6)) / VIEW_H) * 100}%`,
+                }}
               >
                 <span className="relative">
                   {isNext && <span className="absolute inset-0 -m-1 animate-ping rounded-full motion-reduce:animate-none" style={{ background: "rgba(93,224,230,0.5)" }} />}
