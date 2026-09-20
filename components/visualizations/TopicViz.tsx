@@ -23,6 +23,8 @@ import Tokenize from "./Tokenize";
 import NLPStats from "./NLPStats";
 import LLMSampling from "./LLMSampling";
 import DataPipeline from "./DataPipeline";
+import RAGRetrieval from "./RAGRetrieval";
+import DocProc from "./DocProc";
 
 export type TopicVizKind =
   | "distance"
@@ -47,7 +49,9 @@ export type TopicVizKind =
   | "tokenize"
   | "nlp"
   | "llm"
-  | "datapipeline";
+  | "datapipeline"
+  | "rag"
+  | "docproc";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -98,6 +102,10 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <LLMSampling focus={focus} />;
     case "datapipeline":
       return <DataPipeline focus={focus} />;
+    case "rag":
+      return <RAGRetrieval focus={focus} />;
+    case "docproc":
+      return <DocProc focus={focus} />;
     default:
       return null;
   }
