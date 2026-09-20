@@ -1,8 +1,8 @@
 "use client";
 
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { subdomainsForTrack, type Subdomain } from "@/lib/topics";
+import { STRUCTURE_TRACKS, subdomainsForTrack, type Subdomain } from "@/lib/topics";
 import { buildingLayout, buildingStyle, getActiveArea, type BuildingKind } from "@/lib/nivara";
 import { masteryBuckets, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
@@ -490,13 +490,111 @@ type BuildingData = {
   nextSlug?: string;
 };
 
+/**
+ * The "Current area" control in the colony's top-left. Shows the active track and, when more than one
+ * track is activated, lets the learner switch which area the colony scene renders — a dropdown listbox.
+ */
+function AreaSwitcher({ area, onPick }: { area: string; onPick: (track: string) => void }) {
+  const tracks = [...STRUCTURE_TRACKS];
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const glass = "rounded-lg border border-[#7adcf2]/25 bg-[#091826]/85 backdrop-blur";
+
+  // Only one activated track: keep the plain, non-interactive label.
+  if (tracks.length < 2) {
+    return (
+      <div className={`absolute left-3 top-3 z-10 ${glass} px-2.5 py-1.5`}>
+        <p className="text-[10px] uppercase tracking-[0.18em] text-[#7adcf2]">Current area</p>
+        <p className="text-xs font-semibold text-frost sm:text-sm">{area}</p>
+      </div>
+    );
+  }
+
+  return (
+    <div ref={ref} className={`absolute left-3 top-3 ${open ? "z-30" : "z-10"}`}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`Current area: ${area}. Change area`}
+        className={`flex items-center gap-2 ${glass} px-2.5 py-1.5 text-left transition-colors hover:border-[#7adcf2]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7adcf2]/70`}
+      >
+        <span>
+          <span className="block text-[10px] uppercase tracking-[0.18em] text-[#7adcf2]">Current area</span>
+          <span className="block text-xs font-semibold text-frost sm:text-sm">{area}</span>
+        </span>
+        <svg
+          viewBox="0 0 12 12"
+          aria-hidden="true"
+          className={`size-3 shrink-0 text-[#7adcf2] transition-transform ${open ? "rotate-180" : ""}`}
+        >
+          <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+
+      {open && (
+        <ul
+          role="listbox"
+          aria-label="Choose area"
+          className={`absolute left-0 top-[calc(100%+6px)] min-w-[200px] overflow-hidden ${glass} py-1 shadow-lg`}
+        >
+          {tracks.map((track) => {
+            const on = track === area;
+            return (
+              <li key={track} role="option" aria-selected={on}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onPick(track);
+                    setOpen(false);
+                  }}
+                  className={`flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors focus:outline-none focus-visible:bg-[#7adcf2]/15 ${
+                    on ? "text-frost" : "text-[#b9d4de] hover:bg-[#7adcf2]/10 hover:text-frost"
+                  }`}
+                >
+                  <svg viewBox="0 0 12 12" aria-hidden="true" className={`size-3 shrink-0 ${on ? "text-[#7adcf2]" : "text-transparent"}`}>
+                    <path d="M2.5 6.5 5 9l4.5-5.5" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span className="font-semibold">{track}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export function NivaraColony() {
   const mounted = useHasMounted();
   const concepts = useMasteryStore((s) => s.concepts);
   const lastSlug = useMasteryStore((s) => s.lastConceptSlug);
   const planet = useActivePlanet();
 
-  const area = getActiveArea(mounted ? lastSlug : undefined);
+  // The area follows the last-visited topic by default; a manual pick (via the switcher) overrides it
+  // for this Home visit. Navigating to a /learn page remounts the panel and clears the pick, so opening
+  // a topic still sets the persistent last-visited area.
+  const [picked, setPicked] = useState<string | null>(null);
+  const area = picked ?? getActiveArea(mounted ? lastSlug : undefined);
   const subs = subdomainsForTrack(area);
   const layout = buildingLayout(subs.length);
 
@@ -644,11 +742,8 @@ export function NivaraColony() {
             );
           })}
 
-          {/* area label */}
-          <div className="absolute left-3 top-3 z-10 rounded-lg border border-[#7adcf2]/25 bg-[#091826]/60 px-2.5 py-1.5 backdrop-blur">
-            <p className="text-[10px] uppercase tracking-[0.18em] text-[#7adcf2]">Current area</p>
-            <p className="text-xs font-semibold text-frost sm:text-sm">{area}</p>
-          </div>
+          {/* area switcher */}
+          <AreaSwitcher area={area} onPick={setPicked} />
 
           {/* parts readout */}
           <div className="absolute right-3 top-3 z-10 hidden items-center gap-2.5 rounded-xl border border-[#7adcf2]/25 bg-[#091826]/60 px-3 py-2 backdrop-blur sm:flex">
