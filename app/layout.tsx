@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import NavBar from "@/components/ui/NavBar";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { CelebrationToast } from "@/components/ui/CelebrationToast";
+import { CreditToast } from "@/components/credits/CreditToast";
 import { PlanetSync } from "@/components/ui/PlanetSync";
 import { PlanetGate } from "@/components/onboarding/PlanetGate";
 import "./globals.css";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PageTransition>{children}</PageTransition>
         </main>
         <CelebrationToast />
+        <CreditToast />
         <PlanetGate />
       </body>
     </html>

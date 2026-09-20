@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { CorrectBurst } from "@/components/ui/CorrectBurst";
 import { useMasteryStore } from "@/lib/mastery";
+import { useCreditsStore } from "@/lib/credits";
 import { useCelebration } from "@/lib/celebration";
 import { getConcept, CONCEPT_ORDER } from "@/lib/concepts";
 import type { InterviewQuiz, InterviewQuestion } from "@/lib/interview";
@@ -30,6 +31,7 @@ const DIMENSION_LABELS: Record<keyof EvaluationResult["scores"], string> = {
 export function InterviewSession({ quiz, deepDive }: { quiz: InterviewQuiz; deepDive?: InterviewQuestion }) {
   const concept = getConcept(quiz.conceptSlug)!;
   const bump = useMasteryStore((s) => s.bump);
+  const award = useCreditsStore((s) => s.award);
   const celebrate = useCelebration((s) => s.trigger);
 
   const [index, setIndex] = useState(0);
@@ -57,6 +59,7 @@ export function InterviewSession({ quiz, deepDive }: { quiz: InterviewQuiz; deep
     if (optionIdx === question.correctIndex) {
       setScore((s) => s + 1);
       setBurstKey((k) => k + 1);
+      award("interview", `interview-q:${quiz.conceptSlug}:${question.id}`, "Correct interview question");
     }
   }
 

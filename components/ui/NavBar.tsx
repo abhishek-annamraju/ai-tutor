@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { clsx } from "clsx";
 import { PlanetToggle } from "@/components/ui/PlanetToggle";
+import { CreditsIndicator } from "@/components/credits/CreditsIndicator";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -46,6 +47,7 @@ export default function NavBar() {
               );
             })}
           </nav>
+          <CreditsIndicator />
           <PlanetToggle />
         </div>
       </div>

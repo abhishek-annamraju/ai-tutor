@@ -5,11 +5,13 @@ import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { VisualizationFor } from "@/components/visualizations";
 import { useMasteryStore } from "@/lib/mastery";
+import { useCreditsStore } from "@/lib/credits";
 import type { Challenge } from "@/lib/challenges";
 
 export function ChallengeView({ challenge }: { challenge: Challenge }) {
   const [chosen, setChosen] = useState<string | null>(null);
   const bump = useMasteryStore((s) => s.bump);
+  const award = useCreditsStore((s) => s.award);
 
   const chosenOption = challenge.options.find((o) => o.id === chosen);
 
@@ -17,7 +19,10 @@ export function ChallengeView({ challenge }: { challenge: Challenge }) {
     if (chosen) return;
     setChosen(id);
     const opt = challenge.options.find((o) => o.id === id);
-    if (opt?.correct) bump(challenge.relatedConcept, { application: 80 });
+    if (opt?.correct) {
+      bump(challenge.relatedConcept, { application: 80 });
+      award("challenge", `challenge:${challenge.id}`, "Correct challenge answer");
+    }
   }
 
   return (

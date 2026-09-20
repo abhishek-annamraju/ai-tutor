@@ -9,9 +9,10 @@ import { ConceptExperience, type ExperienceContent } from "@/components/learn/Co
 import { UseItMission } from "@/components/learn/UseItMission";
 import { TopicViz } from "@/components/visualizations/TopicViz";
 import { masteryBuckets, useMasteryStore } from "@/lib/mastery";
+import { useCreditsStore } from "@/lib/credits";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useCelebration } from "@/lib/celebration";
-import { findSubTopic } from "@/lib/topics";
+import { findSubTopic, subdomainsForTrack } from "@/lib/topics";
 import { isFullLesson, type TopicLesson } from "@/lib/topicLessons";
 
 /**
@@ -24,6 +25,8 @@ export function ExpansionTopicView({ lesson }: { lesson: TopicLesson }) {
   const mounted = useHasMounted();
   const bump = useMasteryStore((s) => s.bump);
   const mastery = useMasteryStore((s) => s.concepts[lesson.slug]);
+  const completeSubdomain = useCreditsStore((s) => s.completeSubdomain);
+  const completeTrack = useCreditsStore((s) => s.completeTrack);
   const celebrate = useCelebration((s) => s.trigger);
   const learn = masteryBuckets(mounted ? mastery : undefined).learn;
   const done = learn >= 100;
@@ -37,13 +40,32 @@ export function ExpansionTopicView({ lesson }: { lesson: TopicLesson }) {
 
   const visualization = <TopicViz kind={lesson.viz} focus={lesson.focus} />;
 
+  // After a topic is learned, award sub-domain (+2) / track (+25) completion credits if this was the
+  // last remaining topic. Reads the live mastery map and treats the just-learned slug as done. All
+  // awards are idempotent in the credits store, so calling this repeatedly is safe.
+  function checkCompletionCredits() {
+    if (!found) return;
+    const concepts = useMasteryStore.getState().concepts;
+    const isDone = (slug: string) => slug === lesson.slug || masteryBuckets(concepts[slug]).learn >= 100;
+    const subDone = found.subdomain.topics.filter((t) => t.hasLesson).every((t) => isDone(t.slug));
+    if (subDone) {
+      completeSubdomain(found.subdomain.slug, found.subdomain.name);
+      const trackTopics = subdomainsForTrack(found.subdomain.track).flatMap((s) => s.topics.filter((t) => t.hasLesson));
+      if (trackTopics.length > 0 && trackTopics.every((t) => isDone(t.slug))) {
+        completeTrack(found.subdomain.track);
+      }
+    }
+  }
+
   function markLearned() {
     bump(lesson.slug, { understanding: 100, visualIntuition: 100, application: 100 });
     celebrate(`${lesson.emoji} ${lesson.title} — part raised on the ${lesson.subdomainName} structure.`, "concept");
+    checkCompletionCredits();
   }
   function handleMissionComplete() {
     bump(lesson.slug, { understanding: 100, visualIntuition: 100, application: 100 });
     celebrate(`${lesson.emoji} Mission complete — ${lesson.title} is yours.`, "concept");
+    checkCompletionCredits();
   }
 
   // Build the 5-beat experience content from the lesson's fields (no duplicate authoring).
