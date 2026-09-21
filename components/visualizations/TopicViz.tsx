@@ -31,6 +31,8 @@ import ModelRouting from "./ModelRouting";
 import PromptLab from "./PromptLab";
 import DriftRetrain from "./DriftRetrain";
 import DataValidation from "./DataValidation";
+import Roofline from "./Roofline";
+import CudaThreads from "./CudaThreads";
 
 export type TopicVizKind =
   | "distance"
@@ -63,7 +65,9 @@ export type TopicVizKind =
   | "llmops"
   | "promptmgmt"
   | "mlops"
-  | "dataeng";
+  | "dataeng"
+  | "roofline"
+  | "cuda";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -130,6 +134,10 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <DriftRetrain focus={focus} />;
     case "dataeng":
       return <DataValidation focus={focus} />;
+    case "roofline":
+      return <Roofline focus={focus} />;
+    case "cuda":
+      return <CudaThreads focus={focus} />;
     default:
       return null;
   }
