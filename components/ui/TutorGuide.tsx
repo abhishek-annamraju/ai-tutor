@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Niv } from "@/components/ui/Niv";
 import { TOUR_STEPS, useTour } from "@/lib/tour";
+import { useActivePlanet } from "@/lib/planet-store";
 
 type Rect = { top: number; left: number; width: number; height: number };
 
@@ -21,6 +22,7 @@ export function TutorGuide() {
   const stop = useTour((s) => s.stop);
   const pathname = usePathname();
   const router = useRouter();
+  const planet = useActivePlanet();
   const [rect, setRect] = useState<Rect | null>(null);
   const elRef = useRef<Element | null>(null);
 
@@ -128,7 +130,7 @@ export function TutorGuide() {
                 <p className="text-sm font-semibold text-foreground">{current.title}</p>
                 <span className="shrink-0 text-[11px] text-muted">{step + 1}/{TOUR_STEPS.length}</span>
               </div>
-              <p className="mt-1 text-sm leading-snug text-muted">{current.text}</p>
+              <p className="mt-1 text-sm leading-snug text-muted">{current.text.replace(/\{world\}/g, planet.name)}</p>
               <div className="mt-3 flex items-center justify-between gap-2">
                 <button
                   type="button"

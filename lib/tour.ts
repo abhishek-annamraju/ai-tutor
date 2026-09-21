@@ -23,7 +23,7 @@ export const TOUR_STEPS: TourStep[] = [
     path: "/",
     emotion: "greeting",
     title: "Hi, I'm Niv! 👋",
-    text: "Welcome to your colony on Nivara. I'll show you around in a few quick steps — ready?",
+    text: "Welcome to your colony on {world}. I'll show you around in a few quick steps — ready?",
     anchor: '[data-tour="hero"]',
   },
   {
@@ -93,7 +93,7 @@ export const TOUR_STEPS: TourStep[] = [
     path: "/",
     emotion: "celebrate",
     title: "You're all set! 🎉",
-    text: "That's the tour. Learn, earn credits, and bring Nivara to life. Go build something, Explorer!",
+    text: "That's the tour. Learn, earn credits, and bring {world} to life. Go build something, Explorer!",
   },
 ];
 
