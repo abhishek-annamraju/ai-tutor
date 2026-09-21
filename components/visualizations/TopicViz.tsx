@@ -27,6 +27,8 @@ import RAGRetrieval from "./RAGRetrieval";
 import DocProc from "./DocProc";
 import AgentLoop from "./AgentLoop";
 import ReasoningPaths from "./ReasoningPaths";
+import ModelRouting from "./ModelRouting";
+import PromptLab from "./PromptLab";
 
 export type TopicVizKind =
   | "distance"
@@ -55,7 +57,9 @@ export type TopicVizKind =
   | "rag"
   | "docproc"
   | "agentloop"
-  | "reasoning";
+  | "reasoning"
+  | "llmops"
+  | "promptmgmt";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -114,6 +118,10 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <AgentLoop focus={focus} />;
     case "reasoning":
       return <ReasoningPaths focus={focus} />;
+    case "llmops":
+      return <ModelRouting focus={focus} />;
+    case "promptmgmt":
+      return <PromptLab focus={focus} />;
     default:
       return null;
   }
