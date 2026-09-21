@@ -33,6 +33,10 @@ import DriftRetrain from "./DriftRetrain";
 import DataValidation from "./DataValidation";
 import Roofline from "./Roofline";
 import CudaThreads from "./CudaThreads";
+import JointEmbedding from "./JointEmbedding";
+import CLIPMatrix from "./CLIPMatrix";
+import ScalingLaws from "./ScalingLaws";
+import SparseFeatures from "./SparseFeatures";
 
 export type TopicVizKind =
   | "distance"
@@ -67,7 +71,11 @@ export type TopicVizKind =
   | "mlops"
   | "dataeng"
   | "roofline"
-  | "cuda";
+  | "cuda"
+  | "multimodal"
+  | "contrastive"
+  | "scaling"
+  | "interpret";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -138,6 +146,14 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <Roofline focus={focus} />;
     case "cuda":
       return <CudaThreads focus={focus} />;
+    case "multimodal":
+      return <JointEmbedding focus={focus} />;
+    case "contrastive":
+      return <CLIPMatrix focus={focus} />;
+    case "scaling":
+      return <ScalingLaws focus={focus} />;
+    case "interpret":
+      return <SparseFeatures focus={focus} />;
     default:
       return null;
   }
