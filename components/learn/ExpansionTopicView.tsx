@@ -87,7 +87,7 @@ export function ExpansionTopicView({ lesson }: { lesson: TopicLesson }) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="flex items-center gap-2 text-sm text-muted">
-        <Link href="/world" className="hover:text-foreground">World</Link>
+        <Link href="/" className="hover:text-foreground">Home</Link>
         <span>/</span>
         <span>{lesson.subdomainName}</span>
       </div>
@@ -187,8 +187,8 @@ export function ExpansionTopicView({ lesson }: { lesson: TopicLesson }) {
                   {siblings.findIndex((t) => t.slug === lesson.slug) + 1} of {found.subdomain.topics.length} topics
                 </p>
                 <p className="mt-2 text-xs text-muted">
-                  Each topic you master raises one part of this subdomain&apos;s structure on the{" "}
-                  <Link href="/world" className="text-accent hover:underline">World map</Link>.
+                  Each topic you master raises one part of this subdomain&apos;s structure in{" "}
+                  <Link href="/" className="text-accent hover:underline">your colony</Link>.
                 </p>
               </Card>
             )}

@@ -206,10 +206,8 @@ export default function HomePage() {
         <NivaraColony />
         <p className="mt-3 text-sm text-muted">
           This is your current area — one building per subdomain, and each building rises part by part as you master its
-          topics. Hover a building to see its progress, click to build the next part.{" "}
-          <Link href="/world" className="text-accent hover:underline">
-            Survey the whole world →
-          </Link>
+          topics. Hover a building to see its progress, click to build the next part. Use the area dropdown above to switch
+          tracks.
         </p>
       </motion.section>
 

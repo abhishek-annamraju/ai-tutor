@@ -40,11 +40,11 @@ export const TOUR_STEPS: TourStep[] = [
     anchor: '[data-tour="stats"]',
   },
   {
-    path: "/world",
-    emotion: "welcome",
-    title: "The whole world",
-    text: "Every track is a district here. Open one to see its topics — the core ones are live now, the rest unlock as you go.",
-    anchor: '[data-tour="world"]',
+    path: "/",
+    emotion: "teaching",
+    title: "Your colony",
+    text: "This is your colony for the current track — one building per subdomain. Use this dropdown to switch your area (track) anytime.",
+    anchor: '[data-tour="colony-area"]',
   },
   {
     path: "/learn/vectors",
@@ -52,6 +52,13 @@ export const TOUR_STEPS: TourStep[] = [
     title: "How a lesson works",
     text: "Each topic is a short journey: get curious, predict, play with a real visualization, understand, then apply it. I'll react as you go!",
     anchor: '[data-tour="lesson"]',
+  },
+  {
+    path: "/learn/vectors",
+    emotion: "investigate",
+    title: "Then: Use it",
+    text: "After you learn it, you put it to work here — three quick real-world scenarios, then a graded mission using the same tool you just played with.",
+    anchor: "#use",
   },
   {
     path: "/challenge",
@@ -68,10 +75,24 @@ export const TOUR_STEPS: TourStep[] = [
     anchor: '[data-tour="nav-interview"]',
   },
   {
+    path: "/pricing",
+    emotion: "love",
+    title: "Discovery Credits ◈",
+    text: "You earn Discovery Credits (up here) just by learning — challenges, sub-domains, and checkpoints all pay out.",
+    anchor: '[data-tour="credits"]',
+  },
+  {
+    path: "/pricing",
+    emotion: "idea",
+    title: "Unlock more",
+    text: "Redeem your credits for up to 50% off, or unlock more tracks here. Credits never make it free — but they help a lot.",
+    anchor: '[data-tour="pricing"]',
+  },
+  {
     path: "/",
     emotion: "celebrate",
     title: "You're all set! 🎉",
-    text: "That's the tour. Earn Discovery Credits as you learn and bring Nivara to life. Go build something, Explorer!",
+    text: "That's the tour. Learn, earn credits, and bring Nivara to life. Go build something, Explorer!",
   },
 ];
 

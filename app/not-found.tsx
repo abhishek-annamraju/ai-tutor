@@ -12,8 +12,8 @@ export default function NotFound() {
           <Link href="/" className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-[#062430] transition-transform hover:scale-[1.03]">
             Go home
           </Link>
-          <Link href="/world" className="rounded-full px-4 py-2 text-sm text-muted transition-colors hover:text-foreground">
-            Survey the world
+          <Link href="/library" className="rounded-full px-4 py-2 text-sm text-muted transition-colors hover:text-foreground">
+            Browse all topics
           </Link>
         </div>
       </div>

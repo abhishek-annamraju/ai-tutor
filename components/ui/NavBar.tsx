@@ -9,7 +9,6 @@ import { useTour } from "@/lib/tour";
 
 const LINKS = [
   { href: "/", label: "Home", tour: "nav-home" },
-  { href: "/world", label: "World", tour: "nav-world" },
   { href: "/challenge", label: "Challenges", tour: "nav-challenge" },
   { href: "/interview", label: "Interview-Prep", tour: "nav-interview" },
 ];

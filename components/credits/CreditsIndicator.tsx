@@ -47,7 +47,7 @@ export function CreditsIndicator() {
   const recent = [...transactions].slice(-6).reverse();
 
   return (
-    <div ref={ref} className="relative shrink-0">
+    <div ref={ref} data-tour="credits" className="relative shrink-0">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}

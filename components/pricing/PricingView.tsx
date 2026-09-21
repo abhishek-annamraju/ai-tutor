@@ -57,7 +57,7 @@ export function PricingView({ tracks }: { tracks: TrackInfo[] }) {
         <b className="text-foreground"> 50% off</b> any plan — you have <span className="font-semibold text-accent" suppressHydrationWarning>◈ {balance}</span> (≈ ₹{Math.floor(balance / 5)}).
       </p>
 
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <div data-tour="pricing" className="mt-8 grid gap-4 md:grid-cols-3">
         {PLANS.map((p) => {
           const on = p.id === selected;
           const savings = bundleSavings(p);

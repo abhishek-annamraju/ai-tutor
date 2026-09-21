@@ -568,6 +568,7 @@ function AreaSwitcher({ area, onPick }: { area: string; onPick: (track: string) 
     <div ref={ref} className={`absolute left-3 top-3 ${open ? "z-30" : "z-10"}`}>
       <button
         type="button"
+        data-tour="colony-area"
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -746,7 +747,7 @@ export function NivaraColony() {
           {buildings.map((b) => {
             const isNext = nextBuilding?.sub.slug === b.sub.slug;
             const done = b.built >= b.total;
-            const href = b.locked ? "/pricing" : b.nextSlug ? `/learn/${b.nextSlug}` : "/world";
+            const href = b.locked ? "/pricing" : b.nextSlug ? `/learn/${b.nextSlug}` : "/library";
             return (
               <Link
                 key={b.sub.slug}
