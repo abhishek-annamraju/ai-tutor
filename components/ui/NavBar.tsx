@@ -6,6 +6,7 @@ import { clsx } from "clsx";
 import { PlanetToggle } from "@/components/ui/PlanetToggle";
 import { CreditsIndicator } from "@/components/credits/CreditsIndicator";
 import { useTour } from "@/lib/tour";
+import { useHasMounted } from "@/lib/useHasMounted";
 
 const LINKS = [
   { href: "/", label: "Home", tour: "nav-home" },
@@ -16,6 +17,10 @@ const LINKS = [
 export default function NavBar() {
   const pathname = usePathname();
   const startTour = useTour((s) => s.start);
+  const dismissHint = useTour((s) => s.dismissHint);
+  const seen = useTour((s) => s.seen);
+  const mounted = useHasMounted();
+  const highlight = mounted && !seen; // first-run: draw attention to the tour
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
@@ -49,14 +54,46 @@ export default function NavBar() {
               );
             })}
           </nav>
-          <button
-            type="button"
-            onClick={startTour}
-            className="shrink-0 rounded-full border border-accent/40 px-3 py-1.5 text-sm font-medium text-accent transition-colors hover:bg-accent/10"
-            aria-label="Start the guided tour with Niv"
-          >
-            <span aria-hidden="true">🧭</span> <span className="hidden sm:inline">Tutorial</span>
-          </button>
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={startTour}
+              className={clsx(
+                "relative rounded-full border px-3 py-1.5 text-sm font-medium transition-colors",
+                highlight
+                  ? "border-accent bg-accent/15 text-accent nav-tour-pulse"
+                  : "border-accent/40 text-accent hover:bg-accent/10"
+              )}
+              aria-label="Start the guided tour with Niv"
+            >
+              <span aria-hidden="true">🧭</span> <span className="hidden sm:inline">Tutorial</span>
+            </button>
+            {highlight && (
+              <div className="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-accent/40 bg-surface p-3 text-left shadow-[0_16px_40px_-12px_rgba(3,8,14,0.8)]">
+                <span className="absolute -top-1.5 right-6 size-3 rotate-45 border-l border-t border-accent/40 bg-surface" aria-hidden="true" />
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-xs leading-snug text-foreground">
+                    <span aria-hidden="true">👋</span> New here? Take the quick tour with Niv.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={dismissHint}
+                    aria-label="Dismiss tour hint"
+                    className="-mr-1 -mt-1 shrink-0 rounded p-1 text-muted hover:text-foreground"
+                  >
+                    ✕
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={startTour}
+                  className="mt-2 w-full rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-[#062430] transition-transform hover:scale-[1.02]"
+                >
+                  Start tour →
+                </button>
+              </div>
+            )}
+          </div>
           <CreditsIndicator />
           <PlanetToggle />
         </div>

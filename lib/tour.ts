@@ -1,6 +1,7 @@
 "use client";
 
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 import type { NivEmotion } from "@/components/ui/Niv";
 
 /**
@@ -99,21 +100,32 @@ export const TOUR_STEPS: TourStep[] = [
 type TourState = {
   active: boolean;
   step: number;
+  /** Whether the learner has ever started or dismissed the tour (persisted; drives the first-run highlight). */
+  seen: boolean;
   start: () => void;
   next: () => void;
   prev: () => void;
   stop: () => void;
+  dismissHint: () => void;
 };
 
-export const useTour = create<TourState>((set, get) => ({
-  active: false,
-  step: 0,
-  start: () => set({ active: true, step: 0 }),
-  next: () => {
-    const { step } = get();
-    if (step >= TOUR_STEPS.length - 1) set({ active: false, step: 0 });
-    else set({ step: step + 1 });
-  },
-  prev: () => set((s) => ({ step: Math.max(0, s.step - 1) })),
-  stop: () => set({ active: false, step: 0 }),
-}));
+// Only `seen` is persisted; active/step are ephemeral so the tour never resumes mid-way on reload.
+export const useTour = create<TourState>()(
+  persist(
+    (set, get) => ({
+      active: false,
+      step: 0,
+      seen: false,
+      start: () => set({ active: true, step: 0, seen: true }),
+      next: () => {
+        const { step } = get();
+        if (step >= TOUR_STEPS.length - 1) set({ active: false, step: 0 });
+        else set({ step: step + 1 });
+      },
+      prev: () => set((s) => ({ step: Math.max(0, s.step - 1) })),
+      stop: () => set({ active: false, step: 0 }),
+      dismissHint: () => set({ seen: true }),
+    }),
+    { name: "niv-tour", partialize: (s) => ({ seen: s.seen }) }
+  )
+);

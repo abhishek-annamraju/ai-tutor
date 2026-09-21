@@ -2,6 +2,8 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { nivLine } from "@/lib/nivLines";
+import { usePlanetStore } from "@/lib/planet-store";
+import { useHasMounted } from "@/lib/useHasMounted";
 
 /**
  * Niv — the learning companion. A sprite avatar that shows the right expression for the moment
@@ -42,6 +44,11 @@ export function Niv({
   bob?: boolean;
 }) {
   const reduce = useReducedMotion();
+  // Niv is planet-themed: the warm Aeris frames live under /niv/aeris/, the icy Nivara set at /niv/.
+  // Mount-gated so SSR always renders the default set and only swaps after hydration.
+  const mounted = useHasMounted();
+  const planet = usePlanetStore((s) => s.planet);
+  const src = `/niv/${mounted && planet === "aeris" ? "aeris/" : ""}${emotion}.webp`;
 
   // The image is keyed on `emotion` so each change remounts and plays the entrance — that's the
   // highlight. A glow ring flashes behind it on the same key.
@@ -57,8 +64,8 @@ export function Niv({
         transition={{ duration: 0.55, ease: "easeOut" }}
       />
       <motion.img
-        key={`img-${emotion}`}
-        src={`/niv/${emotion}.webp`}
+        key={`img-${src}`}
+        src={src}
         width={size}
         height={size}
         alt={decorative ? "" : ALT[emotion]}

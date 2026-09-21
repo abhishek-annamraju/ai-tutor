@@ -176,3 +176,18 @@ body::before {
 .river-flow {
   animation: river-flow-move 2.4s linear infinite;
 }
+
+/* First-run attention pulse for the Tutorial button (static ring remains under reduced motion). */
+@keyframes nav-tour-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+.nav-tour-pulse {
+  animation: nav-tour-pulse 1.8s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-tour-pulse {
+    animation: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+}
