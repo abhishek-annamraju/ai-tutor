@@ -25,6 +25,8 @@ import LLMSampling from "./LLMSampling";
 import DataPipeline from "./DataPipeline";
 import RAGRetrieval from "./RAGRetrieval";
 import DocProc from "./DocProc";
+import AgentLoop from "./AgentLoop";
+import ReasoningPaths from "./ReasoningPaths";
 
 export type TopicVizKind =
   | "distance"
@@ -51,7 +53,9 @@ export type TopicVizKind =
   | "llm"
   | "datapipeline"
   | "rag"
-  | "docproc";
+  | "docproc"
+  | "agentloop"
+  | "reasoning";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -106,6 +110,10 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <RAGRetrieval focus={focus} />;
     case "docproc":
       return <DocProc focus={focus} />;
+    case "agentloop":
+      return <AgentLoop focus={focus} />;
+    case "reasoning":
+      return <ReasoningPaths focus={focus} />;
     default:
       return null;
   }
