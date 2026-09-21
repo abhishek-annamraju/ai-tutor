@@ -45,7 +45,7 @@ export function ChatPanel({ conceptSlug, suggestedQuestion }: { conceptSlug: str
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2 border-b border-border pb-2">
-        <Niv emotion={loading ? "thinking" : "happy"} size={36} bob={!loading} />
+        <Niv emotion={loading ? "thinking" : "happy"} size={52} bob={!loading} />
         <div className="leading-tight">
           <p className="text-sm font-semibold text-foreground">{TUTOR_NAME}</p>
           <p className="text-[11px] text-muted">your learning companion</p>

@@ -65,9 +65,9 @@ export function ChallengeView({ challenge }: { challenge: Challenge }) {
         <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-6">
           <Card className={chosenOption.correct ? "border-success/40" : "border-danger/40"}>
             <div className="flex items-start gap-3">
-              <Niv emotion={chosenOption.correct ? "correct" : "encourage"} size={52} />
+              <Niv emotion={chosenOption.correct ? "correct" : "encourage"} size={76} />
               <div>
-                <p className="text-sm font-semibold">{chosenOption.correct ? "Correct diagnosis" : "Not quite"}</p>
+                <p className="text-sm font-semibold">{chosenOption.correct ? "Nailed it! 🎯 Correct diagnosis" : "Not quite — that's how we learn."}</p>
                 <p className="mt-1 text-sm text-muted">{chosenOption.explanation}</p>
               </div>
             </div>

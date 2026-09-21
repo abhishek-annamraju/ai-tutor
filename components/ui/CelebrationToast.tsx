@@ -41,7 +41,7 @@ export function CelebrationToast() {
                 : "border-success/30 bg-success/10 text-foreground"
             }`}
           >
-            <Niv emotion={level === "course" ? "celebrate" : level === "cluster" ? "cheer" : "correct"} size={34} bob={false} />
+            <Niv emotion={level === "course" ? "celebrate" : level === "cluster" ? "cheer" : "correct"} size={46} bob={false} />
             {message}
           </motion.div>
         )}

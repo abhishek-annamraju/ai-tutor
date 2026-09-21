@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { Niv } from "@/components/ui/Niv";
+import { Niv, NivCoach } from "@/components/ui/Niv";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useMasteryStore } from "@/lib/mastery";
 import { useCreditsStore } from "@/lib/credits";
@@ -53,7 +53,12 @@ export function CheckpointView({ checkpoint }: { checkpoint: Checkpoint }) {
     const headline = pct >= 90 ? "🏆 Flawless run!" : pct >= 70 ? "🎉 Checkpoint cleared!" : "💪 Good attempt";
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center sm:px-6">
-        <Niv emotion={pct >= 70 ? "cheer" : "determined"} size={128} className="mx-auto mb-4" />
+        <NivCoach
+          emotion={pct >= 70 ? "cheer" : "determined"}
+          text={pct >= 90 ? "Flawless — you cleared it! 🎉" : pct >= 70 ? "You cleared it! On to the next." : "Good run — review and come back stronger."}
+          size={150}
+          className="mb-6 justify-center"
+        />
         <p className="text-lg font-semibold">{headline}</p>
         <p className="mt-2 text-5xl font-semibold">{pct}%</p>
         <p className="mt-2 text-muted">
@@ -114,7 +119,7 @@ export function CheckpointView({ checkpoint }: { checkpoint: Checkpoint }) {
 
             {selected !== null && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 flex items-start gap-3">
-                <Niv emotion={selected === question.correctIndex ? "correct" : "encourage"} size={44} />
+                <Niv emotion={selected === question.correctIndex ? "correct" : "encourage"} size={60} />
                 <div>
                   <p className={`text-sm font-semibold ${selected === question.correctIndex ? "text-success" : "text-foreground"}`}>
                     {selected === question.correctIndex ? "✅ Yes! Exactly right." : "❌ Not quite."}

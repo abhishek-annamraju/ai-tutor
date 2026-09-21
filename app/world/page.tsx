@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getDistricts } from "@/lib/districts";
 import { NivaraWorldMap } from "@/components/world/NivaraWorldMap";
-import { NivBubble } from "@/components/ui/Niv";
+import { NivCoach } from "@/components/ui/Niv";
 
 export const metadata = { title: "World — Nivara" };
 
@@ -17,9 +17,12 @@ export default function WorldPage() {
         becomes a full interactive lesson as the colony grows.
       </p>
 
-      <NivBubble emotion="welcome" size={72} className="mt-5">
-        Welcome back, Explorer — pick a district and let&apos;s bring it online.
-      </NivBubble>
+      <NivCoach
+        emotion="welcome"
+        text="Welcome back, Explorer — pick a district and let's bring it online."
+        size={104}
+        className="mt-5"
+      />
 
       <div className="mt-8">
         <NivaraWorldMap districts={districts} />

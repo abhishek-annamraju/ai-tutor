@@ -810,7 +810,7 @@ export function NivaraColony() {
 
           {/* Niv companion */}
           <div className="absolute bottom-3 left-3 z-10 flex max-w-[min(78%,440px)] items-center gap-3 rounded-xl border border-[#7adcf2]/25 bg-[#091826]/60 px-3 py-2.5 backdrop-blur">
-            <Niv emotion="greeting" size={44} className="shrink-0" />
+            <Niv emotion="greeting" size={60} className="shrink-0" />
             <div className="leading-snug">
               <p className="text-[10px] uppercase tracking-[0.22em] text-[#7adcf2]">{TUTOR_NAME}</p>
               <p className="text-xs text-frost sm:text-[13px]">
