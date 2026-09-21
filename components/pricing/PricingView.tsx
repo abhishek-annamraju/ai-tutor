@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
 import { PLANS, applyCredits, bundleSavings, getPlan, type PlanId } from "@/lib/pricing";
 import { computeBalance, useCreditsStore } from "@/lib/credits";
 import { STRUCTURE_TRACKS } from "@/lib/topics";
@@ -90,7 +89,7 @@ export function PricingView({ tracks }: { tracks: TrackInfo[] }) {
 
       {/* track picker (single / bundle only) */}
       {needsChoice && (
-        <motion.div layout className="mt-6 rounded-2xl border border-border bg-surface/60 p-5">
+        <div className="mt-6 rounded-2xl border border-border bg-surface/60 p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-semibold">
               {selected === "single" ? "Choose your track" : "Choose 5 tracks"}
@@ -133,11 +132,11 @@ export function PricingView({ tracks }: { tracks: TrackInfo[] }) {
               );
             })}
           </div>
-        </motion.div>
+        </div>
       )}
 
       {/* checkout summary */}
-      <motion.div layout className="mt-6 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <div className="mt-6 rounded-2xl border border-border bg-surface p-5 sm:p-6">
         <h2 className="text-lg font-semibold">Checkout — {plan.name}</h2>
 
         {/* selected tracks recap */}
@@ -198,7 +197,7 @@ export function PricingView({ tracks }: { tracks: TrackInfo[] }) {
             </p>
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
