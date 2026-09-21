@@ -29,6 +29,8 @@ import AgentLoop from "./AgentLoop";
 import ReasoningPaths from "./ReasoningPaths";
 import ModelRouting from "./ModelRouting";
 import PromptLab from "./PromptLab";
+import DriftRetrain from "./DriftRetrain";
+import DataValidation from "./DataValidation";
 
 export type TopicVizKind =
   | "distance"
@@ -59,7 +61,9 @@ export type TopicVizKind =
   | "agentloop"
   | "reasoning"
   | "llmops"
-  | "promptmgmt";
+  | "promptmgmt"
+  | "mlops"
+  | "dataeng";
 
 /** Mounts the right subdomain visualization for an expansion topic, foregrounding `focus`. */
 export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string }) {
@@ -122,6 +126,10 @@ export function TopicViz({ kind, focus }: { kind: TopicVizKind; focus: string })
       return <ModelRouting focus={focus} />;
     case "promptmgmt":
       return <PromptLab focus={focus} />;
+    case "mlops":
+      return <DriftRetrain focus={focus} />;
+    case "dataeng":
+      return <DataValidation focus={focus} />;
     default:
       return null;
   }
