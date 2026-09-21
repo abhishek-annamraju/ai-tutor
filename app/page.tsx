@@ -7,6 +7,7 @@ import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { MasteryRing } from "@/components/ui/ProgressBar";
 import { NivaraColony } from "@/components/home/NivaraColony";
+import { Niv } from "@/components/ui/Niv";
 import { PlanetBackdrop } from "@/components/ui/PlanetBackdrop";
 import { useActivePlanet } from "@/lib/planet-store";
 import { MASTERY_THRESHOLD, useMasteryStore } from "@/lib/mastery";
@@ -92,6 +93,7 @@ export default function HomePage() {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
+        data-tour="hero"
         className="relative overflow-hidden rounded-3xl p-8 text-white sm:p-12"
         style={{ background: "#071522" }}
       >
@@ -129,7 +131,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-4 text-lg text-white/90 text-balance">{planet.blurb}</p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <Link href={`/learn/${nextUp.slug}`}>
+              <Link href={`/learn/${nextUp.slug}`} data-tour="start-building">
                 <Button variant="light">
                   {lastConcept ? `Continue building: ${nextUp.shortLabel}` : `Start building: ${nextUp.shortLabel}`} →
                 </Button>
@@ -139,10 +141,18 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+
+          {/* Niv greets you into the world */}
+          <div className="hidden shrink-0 flex-col items-center lg:flex">
+            <span className="mb-2 rounded-2xl border border-accent/30 bg-black/40 px-3 py-1.5 text-sm text-white/90 backdrop-blur">
+              Hey Explorer! Ready for today&apos;s mission?
+            </span>
+            <Niv emotion="greeting" size={168} decorative={false} />
+          </div>
         </div>
 
         {/* Your stats — all in the header card, so progress lives with the primary CTA instead of a separate section */}
-        <div className="relative mt-8 grid grid-cols-2 gap-3 border-t border-white/20 pt-6 sm:grid-cols-3 lg:grid-cols-6">
+        <div data-tour="stats" className="relative mt-8 grid grid-cols-2 gap-3 border-t border-white/20 pt-6 sm:grid-cols-3 lg:grid-cols-6">
           <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-black/40 px-3 py-4 text-center backdrop-blur-sm">
             <MasteryRing value={overallMastery} size={48} />
             <p className="text-xs text-white/90">colony integrity</p>

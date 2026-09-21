@@ -5,6 +5,7 @@ import { PLANET_IDS, PLANETS } from "@/lib/planets";
 import { usePlanetStore } from "@/lib/planet-store";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { PlanetBackdrop } from "@/components/ui/PlanetBackdrop";
+import { Niv } from "@/components/ui/Niv";
 
 /**
  * First-run landing choice: "Where do you want to land?" Gates the app until the learner picks a
@@ -26,14 +27,22 @@ export function PlanetGate() {
       aria-label="Choose your planet"
     >
       <div className="w-full max-w-4xl">
-        <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-accent">Mission start</p>
+        <div className="flex flex-col items-center text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ type: "spring", stiffness: 180, damping: 15 }}
+          >
+            <Niv emotion="welcome" size={132} decorative={false} />
+          </motion.div>
+          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.28em] text-accent">Mission start</p>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             Where do you want to land?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-muted">
-            Every path teaches the same 12 AI &amp; ML concepts — pick the world you&apos;ll wake and rebuild.
-            You can switch anytime from the top bar.
+            Hi, I&apos;m <span className="font-semibold text-foreground">Niv</span> — your guide. Every path teaches the
+            same 12 AI &amp; ML concepts, so just pick the world you&apos;ll wake and rebuild. You can switch anytime
+            from the top bar.
           </p>
         </div>
 

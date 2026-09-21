@@ -24,7 +24,7 @@ export default function WorldPage() {
         className="mt-5"
       />
 
-      <div className="mt-8">
+      <div className="mt-8" data-tour="world">
         <NivaraWorldMap districts={districts} />
       </div>
 

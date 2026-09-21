@@ -72,7 +72,7 @@ export function ConceptExperience({ concept, accent, visualization }: { concept:
   }
 
   return (
-    <div>
+    <div data-tour="lesson">
       <NivCoach emotion={nivEmotion} text={nivText} size={92} className="mb-5" />
       <div className="mb-6 flex gap-1.5" aria-hidden="true">
         {PHASES.map((p, i) => (

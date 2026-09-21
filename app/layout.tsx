@@ -6,6 +6,7 @@ import { CelebrationToast } from "@/components/ui/CelebrationToast";
 import { CreditToast } from "@/components/credits/CreditToast";
 import { PlanetSync } from "@/components/ui/PlanetSync";
 import { PlanetGate } from "@/components/onboarding/PlanetGate";
+import { TutorGuide } from "@/components/ui/TutorGuide";
 import "./globals.css";
 
 // Apply the saved planet theme before first paint so there's no flash of the default palette.
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CelebrationToast />
         <CreditToast />
         <PlanetGate />
+        <TutorGuide />
       </body>
     </html>
   );
