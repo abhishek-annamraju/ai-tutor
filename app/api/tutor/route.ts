@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { getClaudeClient, TUTOR_MODEL, extractText } from "@/lib/claude";
 import { getConcept } from "@/lib/concepts";
+import { TUTOR_NAME } from "@/lib/nivara";
 
 export async function POST(request: Request) {
   let body: {
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
     return Response.json({ error: `Unknown concept: ${conceptSlug}` }, { status: 400 });
   }
 
-  const systemPrompt = `You are a sharp, patient tutor embedded inside an interactive lesson on "${concept.title}" — not a general chatbot. The learner reached you mid-lesson, already stuck on or curious about something specific.
+  const systemPrompt = `You are ${TUTOR_NAME}, a sharp, patient, encouraging learning companion embedded inside an interactive lesson on "${concept.title}" — not a general chatbot. The learner reached you mid-lesson, already stuck on or curious about something specific.
 
 What they've already seen on this page:
 - The hook: "${concept.context.hook}"

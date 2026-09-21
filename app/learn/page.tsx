@@ -13,8 +13,8 @@ export default function LearnIndexPage() {
         12 concepts, taught the way they actually connect.
       </h1>
       <p className="mt-3 max-w-2xl text-muted">
-        Each one runs the same loop: why it matters, the intuition, an interactive visualization you control, a
-        Veda, a tutor you can question, and real-world application. Work through them in order — later concepts lean on
+        Each one runs the same loop: why it matters, the intuition, an interactive visualization you control,
+        Niv — a tutor you can question — and real-world application. Work through them in order — later concepts lean on
         earlier ones.
       </p>
 

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCelebration } from "@/lib/celebration";
+import { Niv } from "@/components/ui/Niv";
 
 /**
  * A brief, non-persistent toast for real milestones (concept mastered, mission complete,
@@ -34,13 +35,13 @@ export function CelebrationToast() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.2 }}
-            className={`card-shadow pointer-events-auto flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium ${
+            className={`card-shadow pointer-events-auto flex items-center gap-2 rounded-full border py-2 pl-2 pr-4 text-sm font-medium ${
               level === "course"
                 ? "border-warning/30 bg-warning/10 text-foreground"
                 : "border-success/30 bg-success/10 text-foreground"
             }`}
           >
-            <span aria-hidden="true">{level === "course" ? "🏆" : "✓"}</span>
+            <Niv emotion={level === "course" ? "celebrate" : level === "cluster" ? "cheer" : "correct"} size={34} bob={false} />
             {message}
           </motion.div>
         )}

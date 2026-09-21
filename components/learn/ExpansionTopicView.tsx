@@ -175,7 +175,7 @@ export function ExpansionTopicView({ lesson }: { lesson: TopicLesson }) {
         <aside className="mt-4 lg:mt-0">
           <div className="space-y-4 lg:sticky lg:top-[72px]">
             <section>
-              <h2 className="mb-3 text-sm font-semibold">🙋 Stuck? Ask Veda</h2>
+              <h2 className="mb-3 text-sm font-semibold">🙋 Stuck? Ask Niv</h2>
               <Card>
                 <ChatPanel conceptSlug={lesson.slug} suggestedQuestion={lesson.interactPrompt} />
               </Card>

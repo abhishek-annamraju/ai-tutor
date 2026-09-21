@@ -7,6 +7,7 @@ import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { CorrectBurst } from "@/components/ui/CorrectBurst";
+import { Niv } from "@/components/ui/Niv";
 import { useMasteryStore } from "@/lib/mastery";
 import { useCreditsStore } from "@/lib/credits";
 import { useCelebration } from "@/lib/celebration";
@@ -117,6 +118,7 @@ export function InterviewSession({ quiz, deepDive }: { quiz: InterviewQuiz; deep
     const headline = mcqPct >= 90 ? "🏆 Flawless run!" : mcqPct >= 70 ? "🎉 Interview-ready!" : "💪 Good attempt";
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center sm:px-6">
+        <Niv emotion={mcqPct >= 70 ? "cheer" : "determined"} size={128} className="mx-auto mb-4" />
         <p className="text-lg font-semibold">{headline}</p>
         <p className="mt-2 text-5xl font-semibold">{mcqPct}%</p>
         <p className="mt-2 text-muted">
@@ -272,11 +274,14 @@ export function InterviewSession({ quiz, deepDive }: { quiz: InterviewQuiz; deep
             </div>
 
             {selected !== null && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4">
-                <p className={`text-sm font-semibold ${selected === question.correctIndex ? "text-success" : "text-foreground"}`}>
-                  {selected === question.correctIndex ? "✅ Yes! Exactly right." : "❌ Not quite."}
-                </p>
-                <p className="mt-1 text-sm text-muted">{question.explanation}</p>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 flex items-start gap-3">
+                <Niv emotion={selected === question.correctIndex ? "correct" : "encourage"} size={44} />
+                <div>
+                  <p className={`text-sm font-semibold ${selected === question.correctIndex ? "text-success" : "text-foreground"}`}>
+                    {selected === question.correctIndex ? "✅ Yes! Exactly right." : "❌ Not quite."}
+                  </p>
+                  <p className="mt-1 text-sm text-muted">{question.explanation}</p>
+                </div>
               </motion.div>
             )}
           </Card>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
+import { Niv } from "@/components/ui/Niv";
 import { VisualizationFor } from "@/components/visualizations";
 import { useMasteryStore } from "@/lib/mastery";
 import { useCreditsStore } from "@/lib/credits";
@@ -63,8 +64,13 @@ export function ChallengeView({ challenge }: { challenge: Challenge }) {
       {chosenOption && (
         <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-6">
           <Card className={chosenOption.correct ? "border-success/40" : "border-danger/40"}>
-            <p className="text-sm font-semibold">{chosenOption.correct ? "Correct diagnosis" : "Not quite"}</p>
-            <p className="mt-1 text-sm text-muted">{chosenOption.explanation}</p>
+            <div className="flex items-start gap-3">
+              <Niv emotion={chosenOption.correct ? "correct" : "encourage"} size={52} />
+              <div>
+                <p className="text-sm font-semibold">{chosenOption.correct ? "Correct diagnosis" : "Not quite"}</p>
+                <p className="mt-1 text-sm text-muted">{chosenOption.explanation}</p>
+              </div>
+            </div>
           </Card>
         </motion.div>
       )}

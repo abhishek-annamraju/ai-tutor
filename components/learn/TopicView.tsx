@@ -198,7 +198,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
         <aside className="mt-4 lg:mt-0">
           <div className="space-y-4 lg:sticky lg:top-[72px]">
             <section id="ask" className="scroll-mt-24">
-              <h2 className="mb-3 text-sm font-semibold">🙋 Stuck? Ask Veda</h2>
+              <h2 className="mb-3 text-sm font-semibold">🙋 Stuck? Ask Niv</h2>
               <Card>
                 <ChatPanel conceptSlug={concept.slug} suggestedQuestion={concept.interactPrompt} />
               </Card>

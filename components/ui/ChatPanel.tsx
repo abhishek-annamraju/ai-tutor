@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button";
+import { Niv } from "@/components/ui/Niv";
+import { TUTOR_NAME } from "@/lib/nivara";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -33,7 +35,7 @@ export function ChatPanel({ conceptSlug, suggestedQuestion }: { conceptSlug: str
       setError(
         e instanceof Error
           ? e.message
-          : "Couldn't reach Veda. Make sure ANTHROPIC_API_KEY is configured."
+          : `Couldn't reach ${TUTOR_NAME}. Make sure ANTHROPIC_API_KEY is configured.`
       );
     } finally {
       setLoading(false);
@@ -42,6 +44,14 @@ export function ChatPanel({ conceptSlug, suggestedQuestion }: { conceptSlug: str
 
   return (
     <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2 border-b border-border pb-2">
+        <Niv emotion={loading ? "thinking" : "happy"} size={36} bob={!loading} />
+        <div className="leading-tight">
+          <p className="text-sm font-semibold text-foreground">{TUTOR_NAME}</p>
+          <p className="text-[11px] text-muted">your learning companion</p>
+        </div>
+      </div>
+
       {messages.length === 0 && suggestedQuestion && (
         <button
           onClick={() => send(suggestedQuestion)}
@@ -94,7 +104,7 @@ export function ChatPanel({ conceptSlug, suggestedQuestion }: { conceptSlug: str
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask Veda about this concept…"
+          placeholder={`Ask ${TUTOR_NAME} about this concept…`}
           className="flex-1 rounded-full border border-border bg-background px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-accent"
         />
         <Button type="submit" disabled={loading || !input.trim()}>

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { CorrectBurst } from "@/components/ui/CorrectBurst";
+import { Niv, type NivEmotion } from "@/components/ui/Niv";
 import { ACCENT_CLASSES, type CardAccentKey } from "@/lib/theme";
 import type { ApplyScenario, MissionChallenge } from "@/lib/concepts";
 
@@ -58,8 +59,16 @@ export function UseItMission({
   const scenario = stage < MISSION_STAGE ? applyScenarios[stage] : null;
   const meta = stage < MISSION_STAGE ? SCENARIO_META[stage] : null;
 
+  const missionResolved = chosenOption !== null;
+  const nivEmotion: NivEmotion =
+    stage < MISSION_STAGE ? "thinking"
+      : missionResolved ? (missionChallenge.options[chosenOption].correct ? "celebrate" : "encourage") : "determined";
+
   return (
     <div>
+      <div className="mb-4 flex items-center justify-center gap-3">
+        <Niv emotion={nivEmotion} size={40} />
+      </div>
       <div className="mb-4 flex items-center justify-center gap-2">
         {STAGE_DOTS.map((label, i) => (
           <button

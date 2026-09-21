@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { CorrectBurst } from "@/components/ui/CorrectBurst";
+import { Niv, type NivEmotion } from "@/components/ui/Niv";
 import { useCelebration } from "@/lib/celebration";
 import { ACCENT_CLASSES, type CardAccentKey } from "@/lib/theme";
 import type { ConceptMeta } from "@/lib/concepts";
@@ -35,6 +36,15 @@ export function ConceptExperience({ concept, accent, visualization }: { concept:
   const revealed = selected !== null || skipped;
   const correct = selected === concept.predict.correctIndex;
 
+  // Niv reacts to the current beat — curious at the hook, thinking while predicting, a thumbs-up or a
+  // gentle nudge on the reveal, investigating during hands-on, delighted at the idea, teacherly at the math.
+  const nivEmotion: NivEmotion =
+    phase === "hook" ? "curious"
+      : phase === "predict" ? (revealed ? (selected === null ? "idea" : correct ? "correct" : "encourage") : "thinking")
+        : phase === "interact" ? "investigate"
+          : phase === "aha" ? "idea"
+            : "teaching";
+
   function choose(i: number) {
     if (revealed) return;
     setSelected(i);
@@ -54,15 +64,18 @@ export function ConceptExperience({ concept, accent, visualization }: { concept:
 
   return (
     <div>
-      <div className="mb-6 flex gap-1.5" aria-hidden="true">
-        {PHASES.map((p, i) => (
-          <div
-            key={p}
-            className={`h-1 flex-1 rounded-full transition-colors ${
-              PHASES.indexOf(phase) >= i ? colors.solid : "bg-surface-2"
-            }`}
-          />
-        ))}
+      <div className="mb-6 flex items-center gap-3">
+        <div className="flex flex-1 gap-1.5" aria-hidden="true">
+          {PHASES.map((p, i) => (
+            <div
+              key={p}
+              className={`h-1 flex-1 rounded-full transition-colors ${
+                PHASES.indexOf(phase) >= i ? colors.solid : "bg-surface-2"
+              }`}
+            />
+          ))}
+        </div>
+        <Niv emotion={nivEmotion} size={44} />
       </div>
 
       <AnimatePresence mode="wait">

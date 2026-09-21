@@ -2,7 +2,7 @@ import { STRUCTURE_TRACKS, findSubTopic, type Subdomain } from "@/lib/topics";
 
 /** The world's fiction: a planet the learner awakens by mastering AI/ML, guided by the colony AI. */
 export const WORLD_NAME = "Nivara";
-export const TUTOR_NAME = "Veda";
+export const TUTOR_NAME = "Niv";
 
 /**
  * The colony scene shows a single "area" — the track the learner is currently building. Each subdomain

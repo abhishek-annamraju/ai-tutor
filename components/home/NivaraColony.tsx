@@ -8,6 +8,8 @@ import { masteryBuckets, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useActivePlanet } from "@/lib/planet-store";
 import { PlanetBackdrop } from "@/components/ui/PlanetBackdrop";
+import { Niv } from "@/components/ui/Niv";
+import { TUTOR_NAME } from "@/lib/nivara";
 
 // The scene composites over a photoreal panorama (2000×667) as its base layer; the SVG viewBox matches
 // the image so building and path coordinates map 1:1.
@@ -806,13 +808,11 @@ export function NivaraColony() {
             </div>
           </div>
 
-          {/* Veda companion */}
+          {/* Niv companion */}
           <div className="absolute bottom-3 left-3 z-10 flex max-w-[min(78%,440px)] items-center gap-3 rounded-xl border border-[#7adcf2]/25 bg-[#091826]/60 px-3 py-2.5 backdrop-blur">
-            <span className="relative size-8 shrink-0 rounded-full" style={{ background: "radial-gradient(circle at 34% 32%, #eafcff, #7adcf2 42%, #1c6f86 100%)", boxShadow: "0 0 14px rgba(122,220,242,0.6)" }}>
-              <span className="nivara-orb absolute inset-[-4px] rounded-full border border-[#7adcf2]/40" />
-            </span>
+            <Niv emotion="greeting" size={44} className="shrink-0" />
             <div className="leading-snug">
-              <p className="text-[10px] uppercase tracking-[0.22em] text-[#7adcf2]">Veda</p>
+              <p className="text-[10px] uppercase tracking-[0.22em] text-[#7adcf2]">{TUTOR_NAME}</p>
               <p className="text-xs text-frost sm:text-[13px]">
                 {nextBuilding ? (
                   <>

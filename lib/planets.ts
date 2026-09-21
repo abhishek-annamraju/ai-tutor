@@ -1,7 +1,7 @@
 /**
  * The learner picks a world to land on. Each planet is a full theme: its palette lives in
  * globals.css under `:root[data-planet="<id>"]`, and its fiction + backdrop assets live here.
- * The AI tutor (Veda) is shared across worlds.
+ * The AI tutor (Niv) is shared across worlds.
  */
 export type PlanetId = "nivara" | "aeris";
 
@@ -32,7 +32,7 @@ export const PLANETS: Record<PlanetId, PlanetDef> = {
     name: "Nivara",
     kind: "an icy world",
     emoji: "❄️",
-    tutor: "Veda",
+    tutor: "Niv",
     tagline: "Frozen, silent, and waiting to be woken.",
     blurb:
       "A frozen, lifeless world — and the only way home is a working colony, every system of it running on AI & Machine Learning. Master 12 concepts, raise 12 structures, and bring Nivara to life.",
@@ -47,7 +47,7 @@ export const PLANETS: Record<PlanetId, PlanetDef> = {
     name: "Aeris",
     kind: "a rust-red desert world",
     emoji: "🔴",
-    tutor: "Veda",
+    tutor: "Niv",
     tagline: "Dust-red, sun-scorched, and yours to reclaim.",
     blurb:
       "A rust-red desert world under a pale sun — and the only way home is a working colony, every system of it running on AI & Machine Learning. Master 12 concepts, raise 12 structures, and bring Aeris to life.",
