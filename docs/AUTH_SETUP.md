@@ -43,12 +43,10 @@ JSON blob per user) and Row Level Security policies so each user can only read/w
 
 - **Email** — enable. Keep "Confirm email" on (recommended) or off for instant sign-up. The built-in
   **reset-password** email is on by default; leave it enabled.
-- **Google** — enable, then paste a Google OAuth **Client ID** and **Client secret**:
-  1. In [Google Cloud Console](https://console.cloud.google.com/) → APIs & Services → Credentials,
-     create an **OAuth client ID** (type: Web application).
-  2. Add the **Authorized redirect URI** that Supabase shows you on the Google provider page
-     (it looks like `https://<project-ref>.supabase.co/auth/v1/callback`).
-  3. Copy the client id/secret back into Supabase.
+
+The app uses **email + password** only (plus guest mode). Google/OAuth is intentionally not wired up.
+If you ever want it later, enable a provider here and add an OAuth button back on the login/signup pages
+— `app/auth/callback/route.ts` already handles the OAuth code exchange.
 
 **Authentication → URL Configuration:**
 
@@ -76,6 +74,6 @@ JSON blob per user) and Row Level Security policies so each user can only read/w
 2. **Email sign-up** — create an account; confirm via email if enabled; land signed in (avatar in nav).
 3. **Merge** — as a guest do a lesson, then sign in: the guest progress is present in the account.
 4. **Cross-device** — sign in on a second device/browser: the same progress appears.
-5. **Google** — "Continue with Google" completes and returns you signed in.
-6. **Reset** — "Forgot password?" → email → link → set a new password → sign in with it.
+5. **Reset** — "Forgot password?" → email → link → set a new password → sign in with it.
+6. **Guest** — "Continue as guest" on the login/signup page returns you to the app unauthenticated.
 7. **Sign out** — progress stays locally; nav shows "Sign in" again.
