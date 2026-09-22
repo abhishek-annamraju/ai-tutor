@@ -12,7 +12,9 @@ export function getClaudeClient(): Anthropic {
   return client;
 }
 
-export const TUTOR_MODEL = "claude-opus-5";
+// Sonnet 5: strong reasoning at ~2.5x lower cost than Opus — the right fit for short, grounded
+// tutor replies and answer grading. Shared by the tutor chat and the evaluate route.
+export const TUTOR_MODEL = "claude-sonnet-5";
 
 export function extractText(content: Anthropic.ContentBlock[]): string {
   return content
