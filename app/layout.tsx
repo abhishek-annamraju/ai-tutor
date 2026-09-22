@@ -7,6 +7,7 @@ import { CreditToast } from "@/components/credits/CreditToast";
 import { PlanetSync } from "@/components/ui/PlanetSync";
 import { PlanetGate } from "@/components/onboarding/PlanetGate";
 import { TutorGuide } from "@/components/ui/TutorGuide";
+import { SyncProvider } from "@/components/sync/SyncProvider";
 import "./globals.css";
 
 // Apply the saved planet theme before first paint so there's no flash of the default palette.
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased">
         <PlanetSync />
+        <SyncProvider />
         <NavBar />
         <main className="flex-1">
           <PageTransition>{children}</PageTransition>

@@ -1,7 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { persist, createJSONStorage } from "zustand/middleware";
 
 export type MasteryDimensions = {
   understanding: number;
@@ -49,7 +49,8 @@ export function masteryBuckets(m?: ConceptMastery): { learn: number; challenge: 
   return { learn, challenge: m.checkpoint, interview: m.interview };
 }
 
-function computeOverall(d: MasteryDimensions): number {
+/** The weighted 0–100 overall from the five dimensions. Exported so cloud-merge can recompute it. */
+export function computeOverall(d: MasteryDimensions): number {
   return Math.round(
     (Object.keys(WEIGHTS) as (keyof MasteryDimensions)[]).reduce(
       (sum, key) => sum + d[key] * WEIGHTS[key],
@@ -104,6 +105,10 @@ export const useMasteryStore = create<MasteryState>()(
         }),
       getMastery: (slug) => get().concepts[slug] ?? { ...EMPTY, overall: 0 },
     }),
-    { name: "learning-lab-mastery" }
+    {
+      name: "learning-lab-mastery",
+      // Safe under SSR/node (tests): no-op storage when window is absent.
+      storage: createJSONStorage(() => (typeof window !== "undefined" ? window.localStorage : undefined) as Storage),
+    }
   )
 );

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { clsx } from "clsx";
 import { PlanetToggle } from "@/components/ui/PlanetToggle";
 import { CreditsIndicator } from "@/components/credits/CreditsIndicator";
+import { AuthMenu } from "@/components/auth/AuthMenu";
 import { useTour } from "@/lib/tour";
 import { useHasMounted } from "@/lib/useHasMounted";
 
@@ -96,6 +97,7 @@ export default function NavBar() {
           </div>
           <CreditsIndicator />
           <PlanetToggle />
+          <AuthMenu />
         </div>
       </div>
     </header>
