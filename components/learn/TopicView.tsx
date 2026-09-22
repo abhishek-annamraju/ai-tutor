@@ -12,6 +12,7 @@ import { UseItMission } from "@/components/learn/UseItMission";
 import { UseItCode } from "@/components/learn/UseItCode";
 import { VisualizationFor } from "@/components/visualizations";
 import { MASTERY_THRESHOLD, masteryBuckets, useMasteryStore } from "@/lib/mastery";
+import { CREDIT_AMOUNTS, useCreditsStore } from "@/lib/credits";
 import { useTour } from "@/lib/tour";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useCelebration } from "@/lib/celebration";
@@ -24,6 +25,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
   const visit = useMasteryStore((s) => s.visit);
   const bump = useMasteryStore((s) => s.bump);
   const mastery = useMasteryStore((s) => s.concepts[concept.slug]);
+  const award = useCreditsStore((s) => s.award);
   const mounted = useHasMounted();
   const celebrate = useCelebration((s) => s.trigger);
 
@@ -35,13 +37,10 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
   // learners resume where they were: any recorded understanding reveals Use-it, any recorded application
   // reveals the finish steps — so the page never restarts from scratch.
   const [reachedUse, setReachedUse] = useState(false);
-  const [missionDone, setMissionDone] = useState(false);
   const startedFromMastery = mounted && (mastery?.understanding ?? 0) >= 40;
-  const missionFromMastery = mounted && (mastery?.application ?? 0) > 0;
   // Also reveal during the guided tour so its "Use it" step has something to spotlight.
   const tourActive = useTour((s) => s.active);
   const showUse = reachedUse || startedFromMastery || tourActive;
-  const finishReady = missionDone || missionFromMastery;
 
   function reachUse() {
     setReachedUse(true);
@@ -51,13 +50,14 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
 
   function markUnderstood() {
     bump(concept.slug, { understanding: 70, visualIntuition: 60, application: 45 });
+    // Finishing a topic earns Discovery Credits (once per topic); the credit toast confirms it.
+    award("lesson", `lesson:${concept.slug}`, `Understood ${concept.shortLabel}`);
     celebrate(`${concept.emoji} ${concept.shortLabel} — officially yours now.`, "concept");
     // Send the learner back to their colony to see what they just built, with a pointer to what's next.
     router.push(`/?built=${concept.slug}`);
   }
 
   function handleMissionComplete(correct: boolean) {
-    setMissionDone(true);
     bump(concept.slug, { application: correct ? 90 : 65 });
     celebrate(
       correct
@@ -105,7 +105,7 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
           </Pill>
           <Pill tone={DIFFICULTY_META[concept.difficulty].tone}>
             <span aria-hidden="true">{DIFFICULTY_META[concept.difficulty].emoji}</span>{" "}
-            {DIFFICULTY_META[concept.difficulty].label}
+            <span className="text-muted">Difficulty ·</span>&nbsp;{DIFFICULTY_META[concept.difficulty].label}
           </Pill>
         </div>
         <div className="flex items-center gap-3 sm:gap-4">
@@ -207,32 +207,29 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
               <Button onClick={markUnderstood} className="mt-3 w-full">
                 Mark as understood
               </Button>
-              {finishReady ? (
-                <div className="mt-3 space-y-2">
-                  <NextStep
-                    href={`/checkpoint/${concept.cluster}`}
-                    emoji="🎯"
-                    label="Challenge"
-                    sub={`${clusterLabel} assessment`}
-                    value={buckets.challenge}
-                    done={buckets.challenge >= MASTERY_THRESHOLD}
-                    tone="warning"
-                  />
-                  <NextStep
-                    href={`/interview/${concept.slug}`}
-                    emoji="🎤"
-                    label="Interview-Prep"
-                    sub="Explain it under pressure"
-                    value={buckets.interview}
-                    done={buckets.interview >= MASTERY_THRESHOLD}
-                    tone="accent-2"
-                  />
-                </div>
-              ) : (
-                <p className="mt-3 text-xs text-muted">
-                  Finish the “Use it” mission to unlock Challenge &amp; Interview-Prep.
-                </p>
-              )}
+              <p className="mt-2 text-center text-[11px] text-muted">
+                Earns <span className="font-semibold text-accent">◈ {CREDIT_AMOUNTS.lesson}</span> Discovery Credits
+              </p>
+              <div className="mt-3 space-y-2">
+                <NextStep
+                  href={`/checkpoint/${concept.cluster}`}
+                  emoji="🎯"
+                  label="Challenge"
+                  sub={`${clusterLabel} assessment`}
+                  value={buckets.challenge}
+                  done={buckets.challenge >= MASTERY_THRESHOLD}
+                  tone="warning"
+                />
+                <NextStep
+                  href={`/interview/${concept.slug}`}
+                  emoji="🎤"
+                  label="Interview-Prep"
+                  sub="Explain it under pressure"
+                  value={buckets.interview}
+                  done={buckets.interview >= MASTERY_THRESHOLD}
+                  tone="accent-2"
+                />
+              </div>
             </Card>
 
             <section id="ask" className="scroll-mt-24">

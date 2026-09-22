@@ -5,9 +5,9 @@ export const DIFFICULTY_META: Record<
   "mild" | "medium" | "spicy",
   { label: string; emoji: string; tone: "success" | "warning" | "danger" }
 > = {
-  mild: { label: "Mild", emoji: "🌶️", tone: "success" },
-  medium: { label: "Medium spice", emoji: "🌶️🌶️", tone: "warning" },
-  spicy: { label: "Brain-melter", emoji: "🌶️🌶️🌶️", tone: "danger" },
+  mild: { label: "Beginner", emoji: "🟢", tone: "success" },
+  medium: { label: "Intermediate", emoji: "🟡", tone: "warning" },
+  spicy: { label: "Advanced", emoji: "🔴", tone: "danger" },
 };
 
 export const ACCENT_CLASSES: Record<

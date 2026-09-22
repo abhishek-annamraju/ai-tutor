@@ -7,6 +7,7 @@ import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { MasteryRing } from "@/components/ui/ProgressBar";
 import { NivaraColony } from "@/components/home/NivaraColony";
+import { ColonyPanel } from "@/components/home/ColonyPanel";
 import { BuiltBanner } from "@/components/home/BuiltBanner";
 import { Niv } from "@/components/ui/Niv";
 import { PlanetBackdrop } from "@/components/ui/PlanetBackdrop";
@@ -212,7 +213,9 @@ export default function HomePage() {
             View all concepts →
           </Link>
         </div>
-        <NivaraColony />
+        <Suspense fallback={<NivaraColony />}>
+          <ColonyPanel />
+        </Suspense>
         <p className="mt-3 text-sm text-muted">
           This is your current area — one building per subdomain, and each building rises part by part as you master its
           topics. Hover a building to see its progress, click to build the next part. Use the area dropdown above to switch

@@ -622,7 +622,7 @@ function AreaSwitcher({ area, onPick }: { area: string; onPick: (track: string) 
   );
 }
 
-export function NivaraColony() {
+export function NivaraColony({ justBuilt }: { justBuilt?: string } = {}) {
   const mounted = useHasMounted();
   const concepts = useMasteryStore((s) => s.concepts);
   const lastSlug = useMasteryStore((s) => s.lastConceptSlug);
@@ -652,6 +652,9 @@ export function NivaraColony() {
   // The next building to work on: the first unlocked one with an unbuilt part (drives the ping + Veda hint).
   const nextIdx = buildings.findIndex((b) => !b.locked && b.built < b.total);
   const nextBuilding = nextIdx >= 0 ? buildings[nextIdx] : undefined;
+
+  // The building whose part was just raised (learner arrived here right after "Mark as understood").
+  const builtBuilding = justBuilt ? buildings.find((b) => b.sub.topics.some((t) => t.slug === justBuilt)) : undefined;
 
   const pathPoints = buildings.map((b) => ({ x: b.pos.x, y: b.pos.y }));
   const fullPath = smoothPath(pathPoints);
@@ -811,11 +814,22 @@ export function NivaraColony() {
 
           {/* Niv companion */}
           <div className="absolute bottom-3 left-3 z-10 flex max-w-[min(78%,440px)] items-center gap-3 rounded-xl border border-[#7adcf2]/25 bg-[#091826]/60 px-3 py-2.5 backdrop-blur">
-            <Niv emotion="greeting" size={60} className="shrink-0" />
+            <Niv emotion={builtBuilding ? "celebrate" : "greeting"} size={60} className="shrink-0" />
             <div className="leading-snug">
               <p className="text-[10px] uppercase tracking-[0.22em] text-[#7adcf2]">{TUTOR_NAME}</p>
               <p className="text-xs text-frost sm:text-[13px]">
-                {nextBuilding ? (
+                {builtBuilding ? (
+                  <>
+                    🎉 A new part of <b className="font-semibold text-[#d8faff]">{builtBuilding.sub.name}</b> just rose — {builtBuilding.built}/{builtBuilding.total} parts online.{" "}
+                    {nextBuilding && nextBuilding.sub.slug !== builtBuilding.sub.slug ? (
+                      <>Next up: <b className="font-semibold text-[#d8faff]">{nextBuilding.sub.name}</b>.</>
+                    ) : builtBuilding.built < builtBuilding.total ? (
+                      <>Finish another topic to raise more.</>
+                    ) : (
+                      <>This structure is complete!</>
+                    )}
+                  </>
+                ) : nextBuilding ? (
                   <>
                     Finish a topic in <b className="font-semibold text-[#d8faff]">{nextBuilding.sub.name}</b> to raise the next part of its structure.
                   </>

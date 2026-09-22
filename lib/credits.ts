@@ -11,6 +11,7 @@ import { persist, createJSONStorage } from "zustand/middleware";
  */
 
 export type CreditReason =
+  | "lesson"
   | "challenge"
   | "interview"
   | "subdomain"
@@ -40,6 +41,7 @@ export type CreditsState = {
 
 /** Fixed credit values for each earn reason. */
 export const CREDIT_AMOUNTS: Record<Exclude<CreditReason, "redemption">, number> = {
+  lesson: 3,
   challenge: 1,
   interview: 1,
   subdomain: 2,
@@ -50,6 +52,7 @@ export const CREDIT_AMOUNTS: Record<Exclude<CreditReason, "redemption">, number>
 
 /** Learner-facing description of how credits are earned (drives the credits panel). */
 export const CREDIT_RULES: { label: string; amount: number }[] = [
+  { label: "Mark a topic understood", amount: 3 },
   { label: "Correct challenge question", amount: 1 },
   { label: "Correct interview question", amount: 1 },
   { label: "Complete a sub-domain", amount: 2 },
