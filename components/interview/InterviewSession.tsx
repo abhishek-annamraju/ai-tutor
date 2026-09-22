@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -30,6 +31,7 @@ const DIMENSION_LABELS: Record<keyof EvaluationResult["scores"], string> = {
  * the other.
  */
 export function InterviewSession({ quiz, deepDive }: { quiz: InterviewQuiz; deepDive?: InterviewQuestion }) {
+  const router = useRouter();
   const concept = getConcept(quiz.conceptSlug)!;
   const bump = useMasteryStore((s) => s.bump);
   const award = useCreditsStore((s) => s.award);
@@ -234,6 +236,9 @@ export function InterviewSession({ quiz, deepDive }: { quiz: InterviewQuiz; deep
 
   return (
     <div className="mx-auto max-w-xl px-4 py-10 sm:px-6">
+      <Button variant="ghost" onClick={() => router.back()} className="mb-4 -ml-2">
+        ← Back
+      </Button>
       <p className="text-sm text-muted">
         {concept.emoji} {concept.title} · Question {index + 1} of {quiz.questions.length}
       </p>

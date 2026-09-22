@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -12,6 +12,7 @@ import { UseItMission } from "@/components/learn/UseItMission";
 import { UseItCode } from "@/components/learn/UseItCode";
 import { VisualizationFor } from "@/components/visualizations";
 import { MASTERY_THRESHOLD, masteryBuckets, useMasteryStore } from "@/lib/mastery";
+import { useTour } from "@/lib/tour";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useCelebration } from "@/lib/celebration";
 import { ACCENT_CLASSES, DIFFICULTY_META } from "@/lib/theme";
@@ -29,13 +30,34 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
   // Three plain buckets so progress reads honestly instead of one blended, "stuck" number.
   const buckets = masteryBuckets(mounted ? mastery : undefined);
 
+  // Progressive disclosure. The "Use it" section only appears after the learner finishes Understand
+  // ("Keep going"), and the Challenge/Interview steps only after the Use-it mission is done. Returning
+  // learners resume where they were: any recorded understanding reveals Use-it, any recorded application
+  // reveals the finish steps — so the page never restarts from scratch.
+  const [reachedUse, setReachedUse] = useState(false);
+  const [missionDone, setMissionDone] = useState(false);
+  const startedFromMastery = mounted && (mastery?.understanding ?? 0) >= 40;
+  const missionFromMastery = mounted && (mastery?.application ?? 0) > 0;
+  // Also reveal during the guided tour so its "Use it" step has something to spotlight.
+  const tourActive = useTour((s) => s.active);
+  const showUse = reachedUse || startedFromMastery || tourActive;
+  const finishReady = missionDone || missionFromMastery;
+
+  function reachUse() {
+    setReachedUse(true);
+    // Record that the lesson was worked through so the reveal (and Learn progress) persists on return.
+    bump(concept.slug, { understanding: 55, visualIntuition: 40 });
+  }
+
   function markUnderstood() {
     bump(concept.slug, { understanding: 70, visualIntuition: 60, application: 45 });
     celebrate(`${concept.emoji} ${concept.shortLabel} — officially yours now.`, "concept");
-    router.push(next ? `/learn/${next.slug}` : `/checkpoint/${concept.cluster}`);
+    // Send the learner back to their colony to see what they just built, with a pointer to what's next.
+    router.push(`/?built=${concept.slug}`);
   }
 
   function handleMissionComplete(correct: boolean) {
+    setMissionDone(true);
     bump(concept.slug, { application: correct ? 90 : 65 });
     celebrate(
       correct
@@ -102,53 +124,35 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
             animate={{ opacity: 1, y: 0 }}
             className="scroll-mt-24"
           >
-            <ConceptExperience concept={concept} accent={clusterMeta.accent} visualization={<VisualizationFor slug={concept.slug} />} />
-          </motion.section>
-
-          {/* Apply */}
-          <section id="use" className="scroll-mt-24">
-            <h2 className="mb-1 text-lg font-semibold">🕵️ Use it</h2>
-            <p className="mb-4 text-sm text-muted">
-              Three quick scenarios, then a real diagnosis to run — using the same tool you just played with.
-            </p>
-            <UseItMission
-              applyScenarios={concept.applyScenarios}
-              missionChallenge={concept.missionChallenge}
+            <ConceptExperience
+              concept={concept}
               accent={clusterMeta.accent}
               visualization={<VisualizationFor slug={concept.slug} />}
-              onComplete={handleMissionComplete}
+              onReachUse={reachUse}
             />
-            <UseItCode concept={concept} accent={clusterMeta.accent} />
-          </section>
+          </motion.section>
 
-          {/* What's left to fully master this concept — makes the two off-page steps discoverable,
-              so the Challenge/Interview buckets aren't a mystery the learner can't act on. */}
-          <section className="scroll-mt-24 rounded-2xl border border-border p-5 sm:p-6">
-            <h2 className="text-lg font-semibold">Finish mastering {concept.shortLabel}</h2>
-            <p className="mt-1 text-sm text-muted">
-              You&apos;ve done the lesson (Learn {buckets.learn}%). Two steps remain to bring this system fully online.
+          {/* Apply — revealed only once the learner presses "Keep going" at the end of Understand. */}
+          {showUse ? (
+            <motion.section id="use" className="scroll-mt-24" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+              <h2 className="mb-1 text-lg font-semibold">🕵️ Use it</h2>
+              <p className="mb-4 text-sm text-muted">
+                Three quick scenarios, then a real diagnosis to run — using the same tool you just played with.
+              </p>
+              <UseItMission
+                applyScenarios={concept.applyScenarios}
+                missionChallenge={concept.missionChallenge}
+                accent={clusterMeta.accent}
+                visualization={<VisualizationFor slug={concept.slug} />}
+                onComplete={handleMissionComplete}
+              />
+              <UseItCode concept={concept} accent={clusterMeta.accent} />
+            </motion.section>
+          ) : (
+            <p className="text-sm text-muted">
+              Work through the steps above — when you reach “Keep going”, your <strong>Use it</strong> mission unlocks here.
             </p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <NextStep
-                href={`/checkpoint/${concept.cluster}`}
-                emoji="🎯"
-                label="Challenge"
-                sub={`${clusterLabel} assessment`}
-                value={buckets.challenge}
-                done={buckets.challenge >= MASTERY_THRESHOLD}
-                tone="warning"
-              />
-              <NextStep
-                href={`/interview/${concept.slug}`}
-                emoji="🎤"
-                label="Interview-Prep"
-                sub="Explain it under pressure"
-                value={buckets.interview}
-                done={buckets.interview >= MASTERY_THRESHOLD}
-                tone="accent-2"
-              />
-            </div>
-          </section>
+          )}
 
           {csvRow && (
             <p className="text-xs text-muted">
@@ -160,26 +164,24 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
             </p>
           )}
 
+          {/* Lesson-to-lesson navigation only — "Mark as understood" lives in the sidebar now. */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
-            <div className="flex gap-2">
-              {prev && (
-                <Link href={`/learn/${prev.slug}`}>
-                  <Button variant="ghost">← {prev.shortLabel}</Button>
-                </Link>
-              )}
-            </div>
-            <Button onClick={markUnderstood}>Mark as understood</Button>
-            <div className="flex gap-2">
-              {next ? (
-                <Link href={`/learn/${next.slug}`}>
-                  <Button variant="ghost">{next.shortLabel} →</Button>
-                </Link>
-              ) : (
-                <Link href={`/checkpoint/${concept.cluster}`}>
-                  <Button variant="secondary">Final challenge →</Button>
-                </Link>
-              )}
-            </div>
+            {prev ? (
+              <Link href={`/learn/${prev.slug}`}>
+                <Button variant="ghost">← {prev.shortLabel}</Button>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {next ? (
+              <Link href={`/learn/${next.slug}`}>
+                <Button variant="ghost">{next.shortLabel} →</Button>
+              </Link>
+            ) : (
+              <Link href={`/checkpoint/${concept.cluster}`}>
+                <Button variant="secondary">Final challenge →</Button>
+              </Link>
+            )}
           </div>
 
           {isLastInCluster && (
@@ -197,6 +199,42 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
         {/* Sidebar (falls to the bottom of the flow on mobile, sticks to the right on desktop) */}
         <aside className="mt-4 lg:mt-0">
           <div className="space-y-4 lg:sticky lg:top-[72px]">
+            {/* Finish mastering — always here on the right. "Mark as understood" is always available;
+                the two off-page steps (Challenge / Interview-Prep) unlock once the Use-it mission is done. */}
+            <Card accent={clusterMeta.accent}>
+              <h2 className="text-sm font-semibold">Finish mastering {concept.shortLabel}</h2>
+              <p className="mt-1 text-xs text-muted">Lesson progress: Learn {buckets.learn}%.</p>
+              <Button onClick={markUnderstood} className="mt-3 w-full">
+                Mark as understood
+              </Button>
+              {finishReady ? (
+                <div className="mt-3 space-y-2">
+                  <NextStep
+                    href={`/checkpoint/${concept.cluster}`}
+                    emoji="🎯"
+                    label="Challenge"
+                    sub={`${clusterLabel} assessment`}
+                    value={buckets.challenge}
+                    done={buckets.challenge >= MASTERY_THRESHOLD}
+                    tone="warning"
+                  />
+                  <NextStep
+                    href={`/interview/${concept.slug}`}
+                    emoji="🎤"
+                    label="Interview-Prep"
+                    sub="Explain it under pressure"
+                    value={buckets.interview}
+                    done={buckets.interview >= MASTERY_THRESHOLD}
+                    tone="accent-2"
+                  />
+                </div>
+              ) : (
+                <p className="mt-3 text-xs text-muted">
+                  Finish the “Use it” mission to unlock Challenge &amp; Interview-Prep.
+                </p>
+              )}
+            </Card>
+
             <section id="ask" className="scroll-mt-24">
               <h2 className="mb-3 text-sm font-semibold">🙋 Stuck? Ask Niv</h2>
               <Card>

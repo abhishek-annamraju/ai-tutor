@@ -10,6 +10,21 @@ import { useActivePlanet } from "@/lib/planet-store";
 type Rect = { top: number; left: number; width: number; height: number };
 
 /**
+ * Clamp a measured anchor rect to the viewport with a small margin, so an anchor taller (or wider) than
+ * the screen still produces a highlight box that stays fully on-screen instead of running off the top.
+ */
+function clampRect(r: DOMRect): Rect {
+  const m = 12;
+  const vh = typeof window !== "undefined" ? window.innerHeight : 800;
+  const vw = typeof window !== "undefined" ? window.innerWidth : 1200;
+  const top = Math.max(m, r.top);
+  const left = Math.max(m, r.left);
+  const bottom = Math.min(vh - m, r.bottom);
+  const right = Math.min(vw - m, r.right);
+  return { top, left, width: Math.max(0, right - left), height: Math.max(0, bottom - top) };
+}
+
+/**
  * Renders the active Niv tour: navigates to each step's page, spotlights its anchor element, and shows
  * a Niv coach card with what to do + Back/Next/Skip. Mounted once in the root layout so it persists
  * across the page-to-page navigation the tour performs.
@@ -46,14 +61,16 @@ export function TutorGuide() {
       return () => clearTimeout(timer);
     }
     const measure = (el: Element) => {
-      const r = el.getBoundingClientRect();
-      setRect({ top: r.top, left: r.left, width: r.width, height: r.height });
+      setRect(clampRect(el.getBoundingClientRect()));
     };
     const find = () => {
       const el = document.querySelector(current.anchor!);
       if (el) {
         elRef.current = el;
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        // Tall anchors (bigger than the viewport) scroll to their top so the highlight starts on-screen
+        // instead of centring and pushing the top edge above the fold; short ones centre as before.
+        const tall = el.getBoundingClientRect().height > window.innerHeight * 0.7;
+        el.scrollIntoView({ behavior: "smooth", block: tall ? "start" : "center" });
         timer = setTimeout(() => measure(el), 320);
       } else if (tries++ < 25) {
         timer = setTimeout(find, 120);
@@ -65,14 +82,12 @@ export function TutorGuide() {
     return () => clearTimeout(timer);
   }, [onStepPage, current, step]);
 
-  // Keep the spotlight aligned while scrolling/resizing.
+  // Keep the spotlight aligned while (programmatic) scrolling/resizing, clamping tall anchors so the
+  // highlight always stays on-screen.
   useEffect(() => {
     if (!onStepPage) return;
     const update = () => {
-      if (elRef.current) {
-        const r = elRef.current.getBoundingClientRect();
-        setRect({ top: r.top, left: r.left, width: r.width, height: r.height });
-      }
+      if (elRef.current) setRect(clampRect(elRef.current.getBoundingClientRect()));
     };
     window.addEventListener("scroll", update, true);
     window.addEventListener("resize", update);
@@ -81,6 +96,18 @@ export function TutorGuide() {
       window.removeEventListener("resize", update);
     };
   }, [onStepPage]);
+
+  // While the tour is running, lock user scrolling (wheel/touch/scrollbar). Programmatic scrollIntoView
+  // still works under overflow:hidden, so the tour can keep positioning its anchors.
+  useEffect(() => {
+    if (!active) return;
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = prev;
+    };
+  }, [active]);
 
   if (!active || !current) return null;
 
@@ -91,12 +118,10 @@ export function TutorGuide() {
 
   return (
     <div className="fixed inset-0 z-[70]" aria-live="polite" role="dialog" aria-label="Guided tour">
-      {/* dim + spotlight hole (a ring with a huge outer shadow dims everything else) */}
+      {/* dim + spotlight hole (a ring with a huge outer shadow dims everything else). A single
+          persistent element (no per-step key) so its position/size animate smoothly between steps. */}
       {rect ? (
-        <motion.div
-          key={`hole-${step}`}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+        <div
           className="pointer-events-none absolute rounded-2xl"
           style={{
             top: rect.top - pad,
@@ -106,7 +131,7 @@ export function TutorGuide() {
             boxShadow: "0 0 0 9999px rgba(3,8,14,0.72)",
             outline: "2px solid var(--accent)",
             outlineOffset: 2,
-            transition: "all 0.25s ease",
+            transition: "top 0.3s ease, left 0.3s ease, width 0.3s ease, height 0.3s ease",
           }}
         />
       ) : (

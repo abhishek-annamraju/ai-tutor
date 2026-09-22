@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
 import { Niv } from "@/components/ui/Niv";
 import { VisualizationFor } from "@/components/visualizations";
 import { useMasteryStore } from "@/lib/mastery";
@@ -10,6 +12,7 @@ import { useCreditsStore } from "@/lib/credits";
 import type { Challenge } from "@/lib/challenges";
 
 export function ChallengeView({ challenge }: { challenge: Challenge }) {
+  const router = useRouter();
   const [chosen, setChosen] = useState<string | null>(null);
   const bump = useMasteryStore((s) => s.bump);
   const award = useCreditsStore((s) => s.award);
@@ -28,6 +31,9 @@ export function ChallengeView({ challenge }: { challenge: Challenge }) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <Button variant="ghost" onClick={() => router.back()} className="mb-4 -ml-2">
+        ← Back
+      </Button>
       <Pill tone="danger">Model failure</Pill>
       <h1 className="mt-3 text-2xl font-semibold tracking-tight text-balance">{challenge.title}</h1>
       <p className="mt-3 text-muted">{challenge.scenario}</p>

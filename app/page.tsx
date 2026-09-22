@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { MasteryRing } from "@/components/ui/ProgressBar";
 import { NivaraColony } from "@/components/home/NivaraColony";
+import { BuiltBanner } from "@/components/home/BuiltBanner";
 import { Niv } from "@/components/ui/Niv";
 import { PlanetBackdrop } from "@/components/ui/PlanetBackdrop";
 import { useActivePlanet } from "@/lib/planet-store";
@@ -39,9 +40,11 @@ export default function HomePage() {
   const lastConcept = lastSlug ? getConcept(lastSlug) : undefined;
   const featuredChallenge = CHALLENGES[0];
 
-  // The first concept in the curriculum order that isn't yet mastered — the one clear "next step".
+  // The first concept whose lesson isn't done yet — the one clear "next step". Keyed on the lesson
+  // (understanding, set by "Mark as understood") rather than overall mastery, so finishing a lesson
+  // actually advances "next up" instead of it staying stuck on Vectors until Challenge+Interview are done.
   const nextUpSlug = mounted
-    ? CONCEPT_ORDER.find((slug) => (concepts[slug]?.overall ?? 0) < MASTERY_THRESHOLD) ?? CONCEPT_ORDER[0]
+    ? CONCEPT_ORDER.find((slug) => (concepts[slug]?.understanding ?? 0) < 70) ?? CONCEPT_ORDER[0]
     : CONCEPT_ORDER[0];
   const nextUp = getConcept(nextUpSlug)!;
   const nextUpCluster = CLUSTERS.find((c) => c.id === nextUp.cluster)!;
@@ -190,12 +193,18 @@ export default function HomePage() {
         </div>
       </motion.div>
 
+      {/* Celebrates what was just built after "Mark as understood", then points to the next lesson. */}
+      <Suspense fallback={null}>
+        <BuiltBanner />
+      </Suspense>
+
       {/* Your path */}
       <motion.section
+        id="your-colony"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15 }}
-        className="mt-10"
+        className="mt-10 scroll-mt-20"
       >
         <div className="mb-2 flex items-baseline justify-between">
           <h2 className="text-lg font-semibold">Your colony</h2>

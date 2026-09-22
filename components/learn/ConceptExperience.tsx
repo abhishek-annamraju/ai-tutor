@@ -25,7 +25,18 @@ const PHASES: Phase[] = ["hook", "predict", "interact", "aha", "math"];
  * language aha/idea, and the underlying math explained simply. Each is its own part of the main
  * flow rather than a hidden accordion or a card you flip through.
  */
-export function ConceptExperience({ concept, accent, visualization }: { concept: ExperienceContent; accent: CardAccentKey; visualization: ReactNode }) {
+export function ConceptExperience({
+  concept,
+  accent,
+  visualization,
+  onReachUse,
+}: {
+  concept: ExperienceContent;
+  accent: CardAccentKey;
+  visualization: ReactNode;
+  /** Fired when the learner presses "Keep going" at the end of Understand — reveals the Use-it step. */
+  onReachUse?: () => void;
+}) {
   const [phase, setPhase] = useState<Phase>("hook");
   const [selected, setSelected] = useState<number | null>(null);
   const [skipped, setSkipped] = useState(false);
@@ -68,7 +79,13 @@ export function ConceptExperience({ concept, accent, visualization }: { concept:
   }
 
   function scrollToUse() {
-    document.getElementById("use")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Let the parent reveal the Use-it section first (progressive disclosure), then scroll to it.
+    if (onReachUse) {
+      onReachUse();
+      setTimeout(() => document.getElementById("use")?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    } else {
+      document.getElementById("use")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   return (
