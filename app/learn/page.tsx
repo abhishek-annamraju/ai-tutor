@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CLUSTERS, getClusterConcepts } from "@/lib/concepts";
 import { ACCENT_CLASSES } from "@/lib/theme";
 import { ConceptGrid } from "@/components/learn/ConceptGrid";
+import { WorldPicker } from "@/components/analogy/WorldPicker";
 
 export const metadata = { title: "Learn — Learning Lab" };
 
@@ -17,6 +18,14 @@ export default function LearnIndexPage() {
         Niv — a tutor you can question — and real-world application. Work through them in order — later concepts lean on
         earlier ones.
       </p>
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent-2/30 bg-accent-2-soft p-4">
+        <p className="text-sm text-foreground">
+          <span aria-hidden="true">💡</span> <strong>New — Explain it my way:</strong> see every Mathematics concept through a
+          Kitchen, Driving or Cricket lens, alongside the real definition. No sign-up needed.
+        </p>
+        <WorldPicker compact />
+      </div>
 
       <div className="mt-10 space-y-10">
         {CLUSTERS.map((cluster) => {

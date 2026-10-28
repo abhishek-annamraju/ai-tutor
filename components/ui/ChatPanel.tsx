@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { Niv } from "@/components/ui/Niv";
 import { TUTOR_NAME } from "@/lib/nivara";
+import { useAnalogyStore } from "@/lib/analogy/store";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -13,6 +14,8 @@ export function ChatPanel({ conceptSlug, suggestedQuestion }: { conceptSlug: str
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // When a world is selected, the tutor explains follow-ups through that world (and ties back to the real concept).
+  const world = useAnalogyStore((s) => s.world);
 
   async function send(question: string) {
     if (!question.trim() || loading) return;
@@ -26,7 +29,7 @@ export function ChatPanel({ conceptSlug, suggestedQuestion }: { conceptSlug: str
       const res = await fetch("/api/tutor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ conceptSlug, question, history: messages }),
+        body: JSON.stringify({ conceptSlug, question, history: messages, world: world === "off" ? undefined : world }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Something went wrong.");

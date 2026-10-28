@@ -14,6 +14,9 @@ import { useHasMounted } from "@/lib/useHasMounted";
 import { useCelebration } from "@/lib/celebration";
 import { findSubTopic, subdomainsForTrack } from "@/lib/topics";
 import { isFullLesson, type TopicLesson } from "@/lib/topicLessons";
+import { hasAnalogy } from "@/lib/analogy/analogies";
+import { WorldPicker } from "@/components/analogy/WorldPicker";
+import { AnalogyCard } from "@/components/analogy/AnalogyCard";
 
 /**
  * Lesson page for an activated expansion topic. When the lesson has been upgraded to full parity it
@@ -109,6 +112,13 @@ export function ExpansionTopicView({ lesson }: { lesson: TopicLesson }) {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
         <div className="min-w-0 space-y-10">
+          {/* "Explain it my way" — analogy mode (Mathematics-for-ML track only). */}
+          {hasAnalogy(lesson.slug) && (
+            <div className="space-y-4">
+              <WorldPicker />
+              <AnalogyCard topicId={lesson.slug} />
+            </div>
+          )}
           {full ? (
             <>
               <motion.section id="understand" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="scroll-mt-24">

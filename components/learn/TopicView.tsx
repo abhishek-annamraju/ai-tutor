@@ -14,6 +14,9 @@ import { VisualizationFor } from "@/components/visualizations";
 import { MASTERY_THRESHOLD, masteryBuckets, useMasteryStore } from "@/lib/mastery";
 import { CREDIT_AMOUNTS, useCreditsStore } from "@/lib/credits";
 import { useTour } from "@/lib/tour";
+import { hasAnalogy } from "@/lib/analogy/analogies";
+import { WorldPicker } from "@/components/analogy/WorldPicker";
+import { AnalogyCard } from "@/components/analogy/AnalogyCard";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useCelebration } from "@/lib/celebration";
 import { ACCENT_CLASSES, DIFFICULTY_META } from "@/lib/theme";
@@ -117,6 +120,14 @@ export function TopicView({ concept, csvRow }: { concept: ConceptMeta; csvRow?: 
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
         <div className="min-w-0 space-y-10">
+          {/* "Explain it my way" — analogy mode (Mathematics-for-ML track only). */}
+          {hasAnalogy(concept.slug) && (
+            <div className="space-y-4">
+              <WorldPicker />
+              <AnalogyCard topicId={concept.slug} />
+            </div>
+          )}
+
           {/* Understand (why it matters -> idea -> visualization -> deeper, one step at a time) */}
           <motion.section
             id="understand"
