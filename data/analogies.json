@@ -9,12 +9,12 @@
       {
         "q": "What makes two vectors 'close' in vector space?",
         "options": [
-          "They have the same number of entries",
-          "Their corresponding numbers are similar in value",
           "They were written on the same day",
-          "They start with the same letter"
+          "They start with the same letter",
+          "They have the same number of entries",
+          "Their corresponding numbers are similar in value"
         ],
-        "answer": 1,
+        "answer": 3,
         "explanation": "Closeness is about the values in each matching position, not labels or counts."
       },
       {
@@ -42,23 +42,23 @@
       {
         "q": "A vector of (speed, fuel, distance) has how many dimensions?",
         "options": [
-          "One",
-          "Three",
+          "Depends on speed",
           "Zero",
-          "Depends on speed"
+          "One",
+          "Three"
         ],
-        "answer": 1,
+        "answer": 3,
         "explanation": "One axis per number — three numbers means three dimensions."
       },
       {
         "q": "Doubling every number in a vector is an example of…",
         "options": [
-          "Scaling the vector",
           "Rotating the vector",
-          "Deleting the vector",
-          "Naming the vector"
+          "Naming the vector",
+          "Scaling the vector",
+          "Deleting the vector"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Multiplying all entries by a constant is scalar multiplication."
       }
     ],
@@ -75,23 +75,23 @@
       {
         "q": "Why is order of the entries important in a vector?",
         "options": [
-          "It isn't, any order works",
-          "Each position means a fixed quantity (e.g. slot 1 = runs)",
           "Longer lists score higher",
-          "The first entry is always the biggest"
+          "The first entry is always the biggest",
+          "Each position means a fixed quantity (e.g. slot 1 = runs)",
+          "It isn't, any order works"
         ],
-        "answer": 1,
+        "answer": 2,
         "explanation": "Each coordinate is a specific axis; shuffling entries changes the point."
       },
       {
         "q": "Two batters with nearly identical (runs, balls, fours, sixes) are…",
         "options": [
-          "Far apart in performance space",
-          "Close together in performance space",
+          "The same person",
           "Not comparable",
-          "The same person"
+          "Close together in performance space",
+          "Far apart in performance space"
         ],
-        "answer": 1,
+        "answer": 2,
         "explanation": "Similar coordinates means nearby points."
       }
     ],
@@ -108,23 +108,23 @@
       {
         "q": "The dot product of two vectors returns…",
         "options": [
-          "Another vector",
           "A single number",
+          "Another vector",
           "A matrix",
           "A list of ratios"
         ],
-        "answer": 1,
+        "answer": 0,
         "explanation": "It collapses two vectors into one scalar."
       },
       {
         "q": "Two vectors at right angles have a dot product of…",
         "options": [
-          "Their total length",
-          "Zero",
+          "Infinity",
           "One",
-          "Infinity"
+          "Zero",
+          "Their total length"
         ],
-        "answer": 1,
+        "answer": 2,
         "explanation": "Perpendicular vectors contribute nothing along each other, so the sum is zero."
       }
     ],
@@ -141,23 +141,23 @@
       {
         "q": "A wind exactly sideways to your travel contributes how much via the dot product?",
         "options": [
-          "Full strength",
           "Zero",
-          "Half",
-          "Negative full"
+          "Full strength",
+          "Negative full",
+          "Half"
         ],
-        "answer": 1,
+        "answer": 0,
         "explanation": "A 90° angle makes the dot product zero."
       },
       {
         "q": "A dot product that is negative means the vectors…",
         "options": [
+          "Have no entries",
           "Point in broadly opposite directions",
-          "Are identical",
           "Are perpendicular",
-          "Have no entries"
+          "Are identical"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Negative alignment means they oppose each other."
       }
     ],
@@ -174,23 +174,23 @@
       {
         "q": "When is the dot product of two vectors largest for fixed lengths?",
         "options": [
-          "When they point the same way",
-          "When they are perpendicular",
+          "When one is zero",
           "When they are opposite",
-          "When one is zero"
+          "When they are perpendicular",
+          "When they point the same way"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Maximum alignment gives the maximum dot product."
       },
       {
         "q": "The dot product combines two vectors into…",
         "options": [
+          "A matrix",
           "A scalar",
           "A longer vector",
-          "A probability",
-          "A matrix"
+          "A probability"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "The output is a single number."
       }
     ],
@@ -207,23 +207,23 @@
       {
         "q": "Each entry of a matrix product is…",
         "options": [
-          "A row-times-column dot product",
-          "A random pick",
           "The bigger of two numbers",
-          "Always zero"
+          "Always zero",
+          "A random pick",
+          "A row-times-column dot product"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "That row·column dot product is the definition."
       },
       {
         "q": "Matrix multiplication is…",
         "options": [
-          "Commutative (A×B = B×A)",
-          "Generally NOT commutative",
           "Only for square matrices",
-          "Addition in disguise"
+          "Commutative (A×B = B×A)",
+          "Addition in disguise",
+          "Generally NOT commutative"
         ],
-        "answer": 1,
+        "answer": 3,
         "explanation": "Order matters: A×B usually differs from B×A."
       }
     ],
@@ -240,12 +240,12 @@
       {
         "q": "Doing manoeuvre A then B corresponds to which product acting on a vector v?",
         "options": [
-          "(B×A)v",
-          "(A+B)v",
           "v only",
-          "A−B"
+          "(A+B)v",
+          "A−B",
+          "(B×A)v"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "The later transform sits on the left: B×A applied to v."
       },
       {
@@ -253,8 +253,8 @@
         "options": [
           "m",
           "n",
-          "Any number",
-          "Zero"
+          "Zero",
+          "Any number"
         ],
         "answer": 1,
         "explanation": "Inner dimensions must match: n columns meet n rows."
@@ -274,9 +274,9 @@
         "q": "Multiplying a matrix by a vector produces…",
         "options": [
           "A transformed vector",
-          "A single scalar always",
           "A bigger matrix",
-          "The same vector"
+          "The same vector",
+          "A single scalar always"
         ],
         "answer": 0,
         "explanation": "A matrix maps an input vector to an output vector."
@@ -284,12 +284,12 @@
       {
         "q": "Why must inner dimensions match in A×B?",
         "options": [
-          "So each row and column have equal length for the dot product",
-          "For good luck",
           "To keep it square",
-          "They don't need to"
+          "They don't need to",
+          "For good luck",
+          "So each row and column have equal length for the dot product"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Row·column dot products require equal-length row and column."
       }
     ],
@@ -306,23 +306,23 @@
       {
         "q": "Matrix factorization rewrites a matrix as…",
         "options": [
-          "A product of simpler matrices",
-          "A single number",
           "A sorted list",
-          "Its transpose only"
+          "Its transpose only",
+          "A single number",
+          "A product of simpler matrices"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "The whole idea is to split it into factors that multiply back."
       },
       {
         "q": "A common use of factorization in ML is…",
         "options": [
-          "Recommender systems (users × items)",
-          "Spell-checking",
           "Sorting data",
-          "Encrypting files"
+          "Encrypting files",
+          "Recommender systems (users × items)",
+          "Spell-checking"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "User–item matrices are factored into latent user and item factors."
       }
     ],
@@ -339,23 +339,23 @@
       {
         "q": "Factorization is most useful when a big matrix…",
         "options": [
-          "Has hidden low-rank structure",
           "Is already tiny",
+          "Has hidden low-rank structure",
           "Is random noise",
           "Has one entry"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Low-rank structure means few factors explain most of it."
       },
       {
         "q": "The factors that multiply back are usually…",
         "options": [
+          "Empty",
           "Smaller / simpler than the original",
           "Always larger",
-          "Identical to the original",
-          "Empty"
+          "Identical to the original"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "They compress the matrix into fewer, simpler components."
       }
     ],
@@ -374,8 +374,8 @@
         "options": [
           "Hidden dimensions inferred from the data",
           "Printed on the scorecard",
-          "Chosen by the umpire",
-          "Always exactly two"
+          "Always exactly two",
+          "Chosen by the umpire"
         ],
         "answer": 0,
         "explanation": "They are learned, not directly observed."
@@ -383,12 +383,12 @@
       {
         "q": "Reconstructing the matrix from its factors is done by…",
         "options": [
-          "Multiplying the factor matrices",
-          "Adding them",
           "Sorting them",
-          "Transposing one"
+          "Adding them",
+          "Transposing one",
+          "Multiplying the factor matrices"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "The factors multiply to approximate the original."
       }
     ],
@@ -405,23 +405,23 @@
       {
         "q": "When a transformation acts on its eigenvector, the vector…",
         "options": [
-          "Keeps its direction, only its length changes",
           "Rotates 90°",
-          "Becomes zero always",
-          "Turns into a matrix"
+          "Turns into a matrix",
+          "Keeps its direction, only its length changes",
+          "Becomes zero always"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Eigenvectors keep direction; only magnitude scales."
       },
       {
         "q": "Eigenvectors must be…",
         "options": [
-          "Non-zero",
-          "Exactly length 1",
+          "Integers",
           "Always horizontal",
-          "Integers"
+          "Non-zero",
+          "Exactly length 1"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "The zero vector is excluded by definition (any factor would 'work')."
       }
     ],
@@ -440,8 +440,8 @@
         "options": [
           "A simple stretch or shrink",
           "A full rotation",
-          "A random jump",
-          "No effect ever"
+          "No effect ever",
+          "A random jump"
         ],
         "answer": 0,
         "explanation": "It scales the vector along its own line."
@@ -449,12 +449,12 @@
       {
         "q": "A negative eigenvalue means the eigenvector is…",
         "options": [
+          "Unchanged",
           "Flipped to point the opposite way (and scaled)",
-          "Deleted",
           "Rotated 45°",
-          "Unchanged"
+          "Deleted"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Negative scaling reverses direction along the same line."
       }
     ],
@@ -472,9 +472,9 @@
         "q": "The defining property of an eigenvector is that the transformation…",
         "options": [
           "Preserves its direction",
-          "Erases it",
+          "Makes it perpendicular",
           "Doubles the number of entries",
-          "Makes it perpendicular"
+          "Erases it"
         ],
         "answer": 0,
         "explanation": "Direction is preserved; only scale changes."
@@ -482,12 +482,12 @@
       {
         "q": "How many eigenvectors can a transformation have?",
         "options": [
-          "Possibly several distinct directions",
           "Always exactly one",
           "Never more than zero",
-          "Exactly the number of its entries squared"
+          "Exactly the number of its entries squared",
+          "Possibly several distinct directions"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Many maps have multiple independent eigen-directions."
       }
     ],
@@ -504,21 +504,21 @@
       {
         "q": "An eigenvalue of 1 means the eigenvector is…",
         "options": [
+          "Erased",
           "Left unchanged in length",
           "Doubled",
-          "Erased",
           "Rotated"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Scaling by 1 leaves the vector exactly as it was."
       },
       {
         "q": "An eigenvalue tells you…",
         "options": [
           "How much the eigenvector is scaled",
-          "Which direction is special",
           "The matrix size",
-          "The number of rows"
+          "The number of rows",
+          "Which direction is special"
         ],
         "answer": 0,
         "explanation": "The eigenvector gives the direction; the eigenvalue gives the scale."
@@ -537,23 +537,23 @@
       {
         "q": "A large positive eigenvalue indicates its direction is…",
         "options": [
-          "Strongly amplified by the transformation",
-          "Ignored",
           "Rotated away",
-          "Set to zero"
+          "Ignored",
+          "Set to zero",
+          "Strongly amplified by the transformation"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Big eigenvalue = big stretch along that eigenvector."
       },
       {
         "q": "Eigenvalue and eigenvector always come…",
         "options": [
-          "As a pair (scale + direction)",
-          "Separately and unrelated",
+          "Only in pairs of two values",
           "Only for vectors of length 1",
-          "Only in pairs of two values"
+          "Separately and unrelated",
+          "As a pair (scale + direction)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Each eigenvector has its own eigenvalue."
       }
     ],
@@ -570,23 +570,23 @@
       {
         "q": "If an eigenvalue is 0, the transformation sends that eigenvector to…",
         "options": [
-          "The zero vector",
           "Twice its length",
           "A perpendicular vector",
+          "The zero vector",
           "Itself unchanged"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Scaling by 0 collapses the vector to the origin."
       },
       {
         "q": "Ranking directions by |eigenvalue| tells you…",
         "options": [
-          "Which directions the transformation emphasises most",
           "Nothing",
           "The alphabetical order",
+          "Which directions the transformation emphasises most",
           "The number of players"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Larger magnitude eigenvalues mark the dominant directions."
       }
     ],
@@ -603,23 +603,23 @@
       {
         "q": "The singular values in SVD measure…",
         "options": [
-          "How important each direction is",
           "Cooking time",
           "Row count",
-          "Random noise"
+          "Random noise",
+          "How important each direction is"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Larger singular values capture more of the matrix's action."
       },
       {
         "q": "SVD can be applied to…",
         "options": [
-          "Any matrix (even non-square)",
+          "Only 2×2 matrices",
           "Only square matrices",
-          "Only symmetric matrices",
-          "Only 2×2 matrices"
+          "Any matrix (even non-square)",
+          "Only symmetric matrices"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Every real matrix has an SVD."
       }
     ],
@@ -637,8 +637,8 @@
         "q": "Keeping only the largest singular values gives you…",
         "options": [
           "A low-rank approximation of the matrix",
-          "An exact copy",
           "A random matrix",
+          "An exact copy",
           "The transpose"
         ],
         "answer": 0,
@@ -649,8 +649,8 @@
         "options": [
           "Diagonal (stretches only)",
           "Full of random numbers",
-          "Always the identity",
-          "A rotation"
+          "A rotation",
+          "Always the identity"
         ],
         "answer": 0,
         "explanation": "Σ holds the singular values on its diagonal."
@@ -669,23 +669,23 @@
       {
         "q": "SVD is closely related to which technique?",
         "options": [
-          "PCA (dimensionality reduction)",
-          "Bubble sort",
           "Hash tables",
-          "Regular expressions"
+          "Regular expressions",
+          "Bubble sort",
+          "PCA (dimensionality reduction)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "PCA can be computed via the SVD of centred data."
       },
       {
         "q": "Singular values are always…",
         "options": [
-          "Non-negative",
-          "Negative",
+          "Exactly 1",
           "Complex",
-          "Exactly 1"
+          "Non-negative",
+          "Negative"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "By convention singular values are ≥ 0."
       }
     ],
@@ -703,9 +703,9 @@
         "q": "PCA keeps the directions with the…",
         "options": [
           "Most variance in the data",
+          "Alphabetical order",
           "Fewest data points",
-          "Smallest numbers",
-          "Alphabetical order"
+          "Smallest numbers"
         ],
         "answer": 0,
         "explanation": "Principal components are ranked by variance explained."
@@ -713,12 +713,12 @@
       {
         "q": "The main goal of PCA is to…",
         "options": [
-          "Reduce dimensions while keeping most information",
-          "Add more features",
           "Sort rows",
-          "Encrypt data"
+          "Encrypt data",
+          "Add more features",
+          "Reduce dimensions while keeping most information"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "It compresses many correlated features into a few."
       }
     ],
@@ -735,23 +735,23 @@
       {
         "q": "Principal components are…",
         "options": [
-          "Orthogonal (perpendicular) to each other",
           "Parallel",
           "Randomly tilted",
+          "Orthogonal (perpendicular) to each other",
           "Always the original axes"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Components are mutually orthogonal by construction."
       },
       {
         "q": "Before PCA it's common to…",
         "options": [
-          "Centre (and often scale) the data",
-          "Shuffle labels",
           "Delete half the rows",
-          "Square every value"
+          "Shuffle labels",
+          "Square every value",
+          "Centre (and often scale) the data"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "PCA works on variance around the mean, so centring matters."
       }
     ],
@@ -768,23 +768,23 @@
       {
         "q": "Dropping low-variance components in PCA mainly loses…",
         "options": [
-          "The least informative part of the data",
           "All the data",
-          "The player names",
-          "The biggest trends"
+          "The biggest trends",
+          "The least informative part of the data",
+          "The player names"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Low-variance directions carry the least information."
       },
       {
         "q": "PCA components are ordered by…",
         "options": [
-          "Variance explained, high to low",
           "Player age",
+          "Variance explained, high to low",
           "Random shuffle",
           "Number of matches"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "The first component explains the most variance."
       }
     ],
@@ -801,23 +801,23 @@
       {
         "q": "Two vectors are orthogonal exactly when their dot product is…",
         "options": [
-          "Zero",
           "One",
+          "Negative",
           "Maximum",
-          "Negative"
+          "Zero"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Zero dot product is the definition of orthogonality."
       },
       {
         "q": "Orthogonal directions are useful because they are…",
         "options": [
-          "Independent — no overlap to double-count",
-          "Identical",
           "Always longer",
-          "Always shorter"
+          "Independent — no overlap to double-count",
+          "Always shorter",
+          "Identical"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Independence makes them clean axes for describing data."
       }
     ],
@@ -835,9 +835,9 @@
         "q": "A set of mutually orthogonal unit vectors forms…",
         "options": [
           "A clean coordinate basis",
-          "A single point",
+          "A duplicate set",
           "A random cloud",
-          "A duplicate set"
+          "A single point"
         ],
         "answer": 0,
         "explanation": "Orthonormal vectors make an ideal set of axes."
@@ -845,12 +845,12 @@
       {
         "q": "If two directions are orthogonal, movement along one changes the other coordinate by…",
         "options": [
-          "Nothing",
           "Double",
+          "Nothing",
           "Half",
           "A random amount"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Independent axes don't affect each other."
       }
     ],
@@ -868,9 +868,9 @@
         "q": "Why are orthogonal features nice in ML?",
         "options": [
           "They don't duplicate each other's information",
+          "They are random",
           "They are always bigger",
-          "They need no training",
-          "They are random"
+          "They need no training"
         ],
         "answer": 0,
         "explanation": "No redundancy means each feature adds something new."
@@ -878,12 +878,12 @@
       {
         "q": "Orthogonal vectors meet at an angle of…",
         "options": [
-          "90 degrees",
           "0 degrees",
+          "90 degrees",
           "45 degrees",
           "180 degrees"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Perpendicular means a right angle."
       }
     ],
@@ -901,9 +901,9 @@
         "q": "The L2 norm of a vector is…",
         "options": [
           "Its straight-line length (root of sum of squares)",
-          "The count of entries",
           "The largest entry only",
-          "Always 1"
+          "Always 1",
+          "The count of entries"
         ],
         "answer": 0,
         "explanation": "L2 is Euclidean length."
@@ -911,12 +911,12 @@
       {
         "q": "Compared with L2, the L1 norm tends to…",
         "options": [
+          "Only use the biggest value",
           "Treat all components more evenly (and encourage sparsity)",
           "Ignore small components",
-          "Only use the biggest value",
           "Give the same answer always"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "L1 sums magnitudes and drives many weights to exactly zero in ML."
       }
     ],
@@ -934,9 +934,9 @@
         "q": "Driving along a grid of streets corresponds to which norm?",
         "options": [
           "L1 (sum of the legs)",
-          "L2 (straight line)",
           "No norm",
-          "Both equally"
+          "Both equally",
+          "L2 (straight line)"
         ],
         "answer": 0,
         "explanation": "Block-by-block travel is the L1 / Manhattan norm."
@@ -944,12 +944,12 @@
       {
         "q": "Every norm of a non-zero vector is…",
         "options": [
+          "Exactly 1",
           "Strictly positive",
-          "Zero",
           "Negative",
-          "Exactly 1"
+          "Zero"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Norms are zero only for the zero vector."
       }
     ],
@@ -966,23 +966,23 @@
       {
         "q": "Which norm is more sensitive to a single very large entry?",
         "options": [
-          "L2",
-          "L1",
           "Neither",
-          "Both identically"
+          "Both identically",
+          "L1",
+          "L2"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Squaring makes L2 react strongly to large components."
       },
       {
         "q": "A norm of zero means the vector is…",
         "options": [
-          "The zero vector",
           "Very long",
-          "Negative",
-          "Perpendicular"
+          "Perpendicular",
+          "The zero vector",
+          "Negative"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Only the all-zero vector has norm zero."
       }
     ],
@@ -999,20 +999,20 @@
       {
         "q": "A valid distance between a point and itself is always…",
         "options": [
-          "Zero",
+          "The largest value",
           "One",
-          "Negative",
-          "The largest value"
+          "Zero",
+          "Negative"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Identity of indiscernibles: distance to itself is zero."
       },
       {
         "q": "Different distance metrics on the same data can…",
         "options": [
           "Rank which points are 'closest' differently",
-          "Never change anything",
           "Only scale results",
+          "Never change anything",
           "Delete points"
         ],
         "answer": 0,
@@ -1032,23 +1032,23 @@
       {
         "q": "The triangle inequality says the direct distance is…",
         "options": [
-          "No longer than going via a third point",
-          "Always longer than any detour",
           "Exactly zero",
-          "Irrelevant"
+          "Irrelevant",
+          "No longer than going via a third point",
+          "Always longer than any detour"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Direct ≤ sum of the two legs through any waypoint."
       },
       {
         "q": "Choosing the right metric matters because it decides…",
         "options": [
-          "Which points count as neighbours",
           "The colour of the map",
           "How many points exist",
-          "The axis names"
+          "The axis names",
+          "Which points count as neighbours"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Nearness depends entirely on the metric."
       }
     ],
@@ -1065,23 +1065,23 @@
       {
         "q": "A distance metric must never be…",
         "options": [
-          "Negative",
+          "Symmetric",
           "Zero",
           "Large",
-          "Symmetric"
+          "Negative"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Distances are non-negative by definition."
       },
       {
         "q": "Swapping which metric you use can change…",
         "options": [
-          "Who a player's 'nearest neighbours' are",
-          "The number of players",
+          "Nothing at all",
           "The match result",
-          "Nothing at all"
+          "Who a player's 'nearest neighbours' are",
+          "The number of players"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Neighbours depend on the metric chosen."
       }
     ],
@@ -1100,8 +1100,8 @@
         "options": [
           "The overall magnitude (scale) of the vectors",
           "The direction of the vectors",
-          "The angle between them",
-          "Their proportions"
+          "Their proportions",
+          "The angle between them"
         ],
         "answer": 0,
         "explanation": "It normalises by length, so only direction matters."
@@ -1110,9 +1110,9 @@
         "q": "A cosine similarity of 0 means the vectors are…",
         "options": [
           "Perpendicular (unrelated in direction)",
+          "Scaled copies",
           "Identical",
-          "Opposite",
-          "Scaled copies"
+          "Opposite"
         ],
         "answer": 0,
         "explanation": "Zero cosine means a 90° angle."
@@ -1131,23 +1131,23 @@
       {
         "q": "Cosine similarity ranges between…",
         "options": [
+          "1 and infinity",
           "-1 and 1",
           "0 and 100",
-          "1 and infinity",
           "Only 0 or 1"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It's a cosine, bounded in [-1, 1]."
       },
       {
         "q": "Two vectors pointing in exactly opposite directions have cosine…",
         "options": [
-          "-1",
           "0",
-          "1",
-          "Undefined"
+          "Undefined",
+          "-1",
+          "1"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Opposite direction gives cosine -1."
       }
     ],
@@ -1164,23 +1164,23 @@
       {
         "q": "Cosine similarity is popular for text/embeddings because it…",
         "options": [
-          "Compares meaning/direction regardless of length",
-          "Counts words",
           "Needs no vectors",
-          "Sorts documents"
+          "Counts words",
+          "Sorts documents",
+          "Compares meaning/direction regardless of length"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Direction captures semantic similarity independent of document length."
       },
       {
         "q": "To get cosine similarity you divide the dot product by…",
         "options": [
-          "The product of the two vectors' lengths",
-          "Their sum",
+          "Zero",
           "The number of entries",
-          "Zero"
+          "The product of the two vectors' lengths",
+          "Their sum"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Normalising by lengths turns the dot product into a cosine."
       }
     ],
@@ -1197,23 +1197,23 @@
       {
         "q": "Euclidean distance between identical points is…",
         "options": [
-          "Zero",
-          "One",
           "The number of dimensions",
-          "Negative"
+          "Zero",
+          "Negative",
+          "One"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Identical coordinates give zero difference."
       },
       {
         "q": "Euclidean distance squares the coordinate differences, so large gaps are…",
         "options": [
-          "Emphasised",
-          "Ignored",
           "Halved",
-          "Made negative"
+          "Made negative",
+          "Emphasised",
+          "Ignored"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Squaring amplifies big per-coordinate differences."
       }
     ],
@@ -1230,12 +1230,12 @@
       {
         "q": "In 2D, Euclidean distance uses which theorem?",
         "options": [
-          "Pythagoras",
-          "Bayes",
           "Shannon",
-          "Newton"
+          "Bayes",
+          "Newton",
+          "Pythagoras"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "√(Δx² + Δy²) is the Pythagorean theorem."
       },
       {
@@ -1263,23 +1263,23 @@
       {
         "q": "Before using Euclidean distance across features it's wise to…",
         "options": [
+          "Delete one",
           "Scale/standardise the features",
           "Shuffle them",
-          "Delete one",
           "Square the labels"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Unscaled features let large-range ones dominate the distance."
       },
       {
         "q": "Euclidean distance grows when coordinate differences…",
         "options": [
+          "Become equal",
           "Increase",
           "Decrease",
-          "Stay zero",
-          "Become equal"
+          "Stay zero"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Bigger differences mean a larger straight-line gap."
       }
     ],
@@ -1296,23 +1296,23 @@
       {
         "q": "Manhattan distance adds up the…",
         "options": [
-          "Absolute differences along each axis",
-          "Squared differences",
           "Angles",
+          "Squared differences",
+          "Absolute differences along each axis",
           "Products"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "L1 sums |Δ| per coordinate."
       },
       {
         "q": "Compared with Euclidean, Manhattan distance for the same two points is…",
         "options": [
-          "Usually larger or equal",
-          "Always smaller",
           "Always zero",
+          "Always smaller",
+          "Usually larger or equal",
           "Always negative"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Axis-only travel is never shorter than the straight line."
       }
     ],
@@ -1329,23 +1329,23 @@
       {
         "q": "Manhattan distance is named after…",
         "options": [
-          "A city's grid layout of streets",
-          "A mathematician",
           "A cricket ground",
-          "A spice"
+          "A spice",
+          "A city's grid layout of streets",
+          "A mathematician"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It evokes walking Manhattan's rectangular grid."
       },
       {
         "q": "Manhattan distance only allows movement…",
         "options": [
-          "Along the axes (no diagonals)",
-          "In any direction",
+          "Backwards only",
           "In circles",
-          "Backwards only"
+          "In any direction",
+          "Along the axes (no diagonals)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "L1 counts axis-aligned steps."
       }
     ],
@@ -1362,12 +1362,12 @@
       {
         "q": "Manhattan distance is more robust than Euclidean to…",
         "options": [
-          "Large single-feature outliers",
           "Small datasets",
-          "Missing names",
-          "Sorting"
+          "Sorting",
+          "Large single-feature outliers",
+          "Missing names"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It doesn't square differences, so one huge gap matters less than in L2."
       },
       {
@@ -1395,23 +1395,23 @@
       {
         "q": "Mahalanobis distance differs from Euclidean because it accounts for…",
         "options": [
+          "Nothing",
           "The data's variance and correlations",
           "The number of rows",
-          "The colour of points",
-          "Nothing"
+          "The colour of points"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It uses the covariance matrix to rescale directions."
       },
       {
         "q": "A point along a high-variance direction gets a Mahalanobis distance that is…",
         "options": [
-          "Smaller than Euclidean would suggest",
-          "Larger always",
           "Exactly Euclidean",
-          "Negative"
+          "Smaller than Euclidean would suggest",
+          "Negative",
+          "Larger always"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Common variation is 'expected', so it counts for less."
       }
     ],
@@ -1428,23 +1428,23 @@
       {
         "q": "Mahalanobis distance needs which extra ingredient beyond the points?",
         "options": [
+          "The labels",
           "The covariance matrix of the data",
-          "A map",
           "A stopwatch",
-          "The labels"
+          "A map"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Covariance encodes the normal spread and correlations."
       },
       {
         "q": "If all features were uncorrelated and unit-variance, Mahalanobis distance would reduce to…",
         "options": [
-          "Euclidean distance",
-          "Manhattan distance",
           "Zero",
-          "Cosine"
+          "Cosine",
+          "Manhattan distance",
+          "Euclidean distance"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "With identity covariance, it's just Euclidean."
       }
     ],
@@ -1463,8 +1463,8 @@
         "options": [
           "Outlier / anomaly detection",
           "Counting runs",
-          "Sorting players",
-          "Drawing fields"
+          "Drawing fields",
+          "Sorting players"
         ],
         "answer": 0,
         "explanation": "It measures how improbable a point is under the distribution."
@@ -1472,12 +1472,12 @@
       {
         "q": "Two correlated stats are handled by Mahalanobis distance so that redundant movement is…",
         "options": [
+          "Ignored entirely",
           "Not double-counted",
           "Counted twice",
-          "Ignored entirely",
           "Made negative"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Covariance accounts for correlation, avoiding double counting."
       }
     ],
@@ -1494,23 +1494,23 @@
       {
         "q": "The probabilities in a valid distribution must sum (or integrate) to…",
         "options": [
-          "1",
+          "The number of outcomes",
           "0",
           "100",
-          "The number of outcomes"
+          "1"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Total probability is always 1."
       },
       {
         "q": "A distribution tells you…",
         "options": [
+          "Nothing about chance",
           "How likely each outcome is",
           "The single true outcome",
-          "The average cooking time",
-          "Nothing about chance"
+          "The average cooking time"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It spreads likelihood over all possible outcomes."
       }
     ],
@@ -1528,9 +1528,9 @@
         "q": "For a continuous distribution, the probability of one exact value is…",
         "options": [
           "Zero (probability lives in ranges)",
-          "One",
           "Equal to the mean",
-          "Undefined"
+          "Undefined",
+          "One"
         ],
         "answer": 0,
         "explanation": "Continuous probability is measured over intervals, not points."
@@ -1538,12 +1538,12 @@
       {
         "q": "The 'spread' of a distribution is captured by its…",
         "options": [
-          "Variance / standard deviation",
-          "Name",
           "Colour",
-          "First value"
+          "Variance / standard deviation",
+          "First value",
+          "Name"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Variance measures how widely outcomes vary."
       }
     ],
@@ -1560,23 +1560,23 @@
       {
         "q": "A skewed scoring distribution (many low, few very high) is…",
         "options": [
-          "Common for real-world data",
+          "Always uniform",
           "Impossible",
-          "Always symmetric",
-          "Always uniform"
+          "Common for real-world data",
+          "Always symmetric"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Right-skewed distributions are everywhere in practice."
       },
       {
         "q": "Two distributions with the same mean can still differ in…",
         "options": [
-          "Their spread/shape",
-          "Their total probability",
           "Being valid",
-          "Having outcomes"
+          "Their spread/shape",
+          "Having outcomes",
+          "Their total probability"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Equal means can hide very different variances and shapes."
       }
     ],
@@ -1593,23 +1593,23 @@
       {
         "q": "P(A|B) is read as…",
         "options": [
-          "Probability of A given B",
-          "Probability of A plus B",
           "A times B",
+          "Probability of A plus B",
+          "Probability of A given B",
           "B without A"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "The bar means 'given'."
       },
       {
         "q": "Conditioning on new information generally…",
         "options": [
-          "Updates the probability",
-          "Leaves it identical always",
           "Makes it negative",
-          "Sums it to 2"
+          "Leaves it identical always",
+          "Sums it to 2",
+          "Updates the probability"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Relevant evidence shifts the probability."
       }
     ],
@@ -1626,12 +1626,12 @@
       {
         "q": "If A and B are independent, then P(A|B) equals…",
         "options": [
-          "P(A)",
-          "P(B)",
+          "1",
           "0",
-          "1"
+          "P(B)",
+          "P(A)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Independence means B tells you nothing about A."
       },
       {
@@ -1639,8 +1639,8 @@
         "options": [
           "Greater than zero",
           "Exactly zero",
-          "Negative",
-          "Equal to P(A)"
+          "Equal to P(A)",
+          "Negative"
         ],
         "answer": 0,
         "explanation": "You can't condition on an impossible event."
@@ -1659,20 +1659,20 @@
       {
         "q": "Conditional probability lets you…",
         "options": [
-          "Update predictions as evidence arrives",
           "Ignore new information",
           "Fix the outcome",
+          "Update predictions as evidence arrives",
           "Count players"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It's how probabilities incorporate what you now know."
       },
       {
         "q": "P(A and B) can be written as…",
         "options": [
           "P(A|B)·P(B)",
-          "P(A)+P(B)",
           "P(A|B)−P(B)",
+          "P(A)+P(B)",
           "P(A)/P(B)"
         ],
         "answer": 0,
@@ -1692,23 +1692,23 @@
       {
         "q": "Bayes' theorem converts P(evidence|cause) into…",
         "options": [
-          "P(cause|evidence)",
           "P(evidence)",
-          "P(cause) only",
-          "Nothing"
+          "P(cause|evidence)",
+          "Nothing",
+          "P(cause) only"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It flips the conditioning direction using the prior."
       },
       {
         "q": "The 'prior' in Bayes' theorem represents…",
         "options": [
-          "Belief before seeing the evidence",
-          "The final answer",
           "The likelihood",
-          "The data count"
+          "The data count",
+          "The final answer",
+          "Belief before seeing the evidence"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "The prior is your starting belief."
       }
     ],
@@ -1725,23 +1725,23 @@
       {
         "q": "A very rare condition plus an imperfect test means a positive result is often…",
         "options": [
+          "Irrelevant",
           "A false alarm (base rate matters)",
-          "Certainly correct",
           "Impossible",
-          "Irrelevant"
+          "Certainly correct"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Low priors make false positives dominate — the base-rate fallacy."
       },
       {
         "q": "The posterior is proportional to prior times…",
         "options": [
-          "Likelihood",
-          "Variance",
           "Nothing",
-          "The number of trials"
+          "Likelihood",
+          "The number of trials",
+          "Variance"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Posterior ∝ prior × likelihood."
       }
     ],
@@ -1758,23 +1758,23 @@
       {
         "q": "Bayesian updating means your belief after evidence depends on…",
         "options": [
-          "Both the prior and the new evidence",
-          "Only the evidence",
+          "Neither",
           "Only the prior",
-          "Neither"
+          "Both the prior and the new evidence",
+          "Only the evidence"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It merges prior and likelihood."
       },
       {
         "q": "P(E), the denominator in Bayes' theorem, is the…",
         "options": [
-          "Total probability of the evidence",
           "Prior",
           "Posterior",
-          "Variance"
+          "Variance",
+          "Total probability of the evidence"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "It normalises so the posterior is a valid probability."
       }
     ],
@@ -1792,9 +1792,9 @@
         "q": "Likelihood is a function of…",
         "options": [
           "The parameters, given fixed observed data",
-          "The data, given fixed parameters",
+          "The prior only",
           "Neither",
-          "The prior only"
+          "The data, given fixed parameters"
         ],
         "answer": 0,
         "explanation": "You vary parameters and keep the observed data fixed."
@@ -1802,12 +1802,12 @@
       {
         "q": "Higher likelihood for a parameter setting means it…",
         "options": [
-          "Explains the observed data better",
-          "Is definitely true",
           "Is the prior",
+          "Is definitely true",
+          "Explains the observed data better",
           "Has more entries"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It fits the data better, not that it's certainly correct."
       }
     ],
@@ -1825,9 +1825,9 @@
         "q": "Likelihood and probability differ in…",
         "options": [
           "What is held fixed vs varied (data vs parameters)",
+          "Units of time",
           "Their spelling only",
-          "Nothing",
-          "Units of time"
+          "Nothing"
         ],
         "answer": 0,
         "explanation": "Probability fixes parameters and varies data; likelihood does the reverse."
@@ -1835,12 +1835,12 @@
       {
         "q": "Likelihoods across different parameter values…",
         "options": [
-          "Need not sum to 1",
-          "Always sum to 1",
+          "Are probabilities of the parameter",
           "Are always equal",
-          "Are probabilities of the parameter"
+          "Need not sum to 1",
+          "Always sum to 1"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Likelihood is not a distribution over parameters."
       }
     ],
@@ -1857,23 +1857,23 @@
       {
         "q": "In maximum likelihood, we pick the parameters that…",
         "options": [
-          "Maximise the likelihood of the observed data",
-          "Minimise the data",
           "Match the prior",
-          "Are smallest"
+          "Are smallest",
+          "Minimise the data",
+          "Maximise the likelihood of the observed data"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "MLE chooses the best-explaining parameters."
       },
       {
         "q": "Likelihood uses the observed data as…",
         "options": [
-          "Fixed evidence",
-          "A variable to change",
           "A prior",
-          "A label"
+          "A label",
+          "A variable to change",
+          "Fixed evidence"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "The data is held fixed while parameters vary."
       }
     ],
@@ -1890,23 +1890,23 @@
       {
         "q": "MLE selects parameters that…",
         "options": [
-          "Maximise the probability of the observed data",
-          "Minimise the data",
+          "Are random",
           "Match a fixed prior",
-          "Are random"
+          "Minimise the data",
+          "Maximise the probability of the observed data"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "It maximises the likelihood function."
       },
       {
         "q": "A weakness of MLE with very little data is…",
         "options": [
-          "Overfitting to the sample",
-          "Being too slow to compute always",
           "Ignoring the data",
-          "Needing a prior"
+          "Being too slow to compute always",
+          "Needing a prior",
+          "Overfitting to the sample"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Small samples give unstable, extreme estimates."
       }
     ],
@@ -1934,12 +1934,12 @@
       {
         "q": "MLE differs from MAP estimation because MLE uses…",
         "options": [
-          "No prior",
-          "A stronger prior",
           "Two priors",
-          "The posterior mean"
+          "The posterior mean",
+          "No prior",
+          "A stronger prior"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "MAP adds a prior; MLE does not."
       }
     ],
@@ -1958,8 +1958,8 @@
         "options": [
           "The data alone, no prior belief",
           "A prior distribution",
-          "The posterior",
-          "Random guesses"
+          "Random guesses",
+          "The posterior"
         ],
         "answer": 0,
         "explanation": "It uses only the observed data."
@@ -1968,9 +1968,9 @@
         "q": "Maximising the likelihood is often done by maximising its…",
         "options": [
           "Logarithm (log-likelihood)",
+          "Colour",
           "Square root only",
-          "Reciprocal",
-          "Colour"
+          "Reciprocal"
         ],
         "answer": 0,
         "explanation": "Log-likelihood turns products into sums and is easier to optimise."
@@ -1989,23 +1989,23 @@
       {
         "q": "MAP differs from MLE by also using…",
         "options": [
+          "The median",
           "A prior distribution",
           "More data always",
-          "Less data",
-          "The median"
+          "Less data"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "MAP = likelihood × prior, maximised."
       },
       {
         "q": "With lots of data, MAP tends to…",
         "options": [
-          "Approach the MLE (data overwhelms the prior)",
-          "Ignore the data",
+          "Diverge",
           "Match the prior exactly",
-          "Diverge"
+          "Approach the MLE (data overwhelms the prior)",
+          "Ignore the data"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "As data grows, the likelihood dominates the prior."
       }
     ],
@@ -2023,9 +2023,9 @@
         "q": "MAP with a flat (uninformative) prior reduces to…",
         "options": [
           "MLE",
+          "A random value",
           "The posterior mean",
-          "Zero",
-          "A random value"
+          "Zero"
         ],
         "answer": 0,
         "explanation": "A uniform prior makes MAP equal MLE."
@@ -2034,9 +2034,9 @@
         "q": "MAP regularisation in ML corresponds to adding a…",
         "options": [
           "Prior / penalty on the weights",
-          "New dataset",
+          "Random seed",
           "Bigger learning rate",
-          "Random seed"
+          "New dataset"
         ],
         "answer": 0,
         "explanation": "L2 regularisation is a Gaussian prior in MAP terms."
@@ -2055,23 +2055,23 @@
       {
         "q": "MAP is most useful compared with MLE when data is…",
         "options": [
-          "Scarce (the prior stabilises the estimate)",
-          "Infinite",
           "Perfectly clean",
-          "Irrelevant"
+          "Infinite",
+          "Irrelevant",
+          "Scarce (the prior stabilises the estimate)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Priors help most when evidence is thin."
       },
       {
         "q": "MAP returns…",
         "options": [
-          "A single best parameter value",
           "A full distribution",
-          "Only the prior",
-          "The raw data"
+          "The raw data",
+          "A single best parameter value",
+          "Only the prior"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It's a point estimate, unlike full Bayesian inference."
       }
     ],
@@ -2088,21 +2088,21 @@
       {
         "q": "Bayesian inference produces…",
         "options": [
+          "No uncertainty",
           "A posterior distribution over parameters",
           "A single number only",
-          "Just the prior",
-          "No uncertainty"
+          "Just the prior"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It keeps a full distribution, capturing uncertainty."
       },
       {
         "q": "Compared with MAP, full Bayesian inference additionally gives you…",
         "options": [
           "Uncertainty (the whole spread)",
-          "A smaller model",
           "No prior",
-          "Only the mode"
+          "Only the mode",
+          "A smaller model"
         ],
         "answer": 0,
         "explanation": "MAP is just the peak; inference keeps the whole posterior."
@@ -2122,9 +2122,9 @@
         "q": "A benefit of Bayesian inference is that it naturally expresses…",
         "options": [
           "Uncertainty about the estimate",
-          "Certainty always",
+          "The data count",
           "The largest value",
-          "The data count"
+          "Certainty always"
         ],
         "answer": 0,
         "explanation": "The posterior's width is the uncertainty."
@@ -2132,12 +2132,12 @@
       {
         "q": "As more data arrives, a Bayesian posterior typically becomes…",
         "options": [
-          "Narrower (more confident)",
+          "Negative",
           "Wider",
           "Uniform",
-          "Negative"
+          "Narrower (more confident)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "More evidence usually sharpens beliefs."
       }
     ],
@@ -2154,23 +2154,23 @@
       {
         "q": "Bayesian inference treats parameters as…",
         "options": [
-          "Uncertain quantities with distributions",
           "Fixed known constants",
           "Always zero",
+          "Uncertain quantities with distributions",
           "Labels"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Parameters have distributions, not single fixed values."
       },
       {
         "q": "Predictions in Bayesian inference average over…",
         "options": [
+          "Nothing",
           "The whole posterior",
-          "Only the best guess",
           "Only the prior",
-          "Nothing"
+          "Only the best guess"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "The posterior predictive integrates over parameter uncertainty."
       }
     ],
@@ -2187,23 +2187,23 @@
       {
         "q": "The posterior is formed from the prior and…",
         "options": [
+          "The posterior itself",
           "The likelihood of the data",
           "Nothing else",
-          "Another prior",
-          "The posterior itself"
+          "Another prior"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Posterior ∝ prior × likelihood."
       },
       {
         "q": "The spread (width) of the posterior represents…",
         "options": [
-          "Remaining uncertainty",
-          "The mean only",
           "The data count",
-          "The prior's name"
+          "Remaining uncertainty",
+          "The prior's name",
+          "The mean only"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "A wider posterior means more uncertainty."
       }
     ],
@@ -2221,9 +2221,9 @@
         "q": "With more data, the posterior generally becomes…",
         "options": [
           "More concentrated",
-          "More uniform",
+          "Unchanged",
           "Negative",
-          "Unchanged"
+          "More uniform"
         ],
         "answer": 0,
         "explanation": "Evidence sharpens the posterior."
@@ -2231,12 +2231,12 @@
       {
         "q": "A point estimate from the posterior could be its…",
         "options": [
-          "Mean or mode",
-          "Colour",
+          "Units",
           "Row count",
-          "Units"
+          "Mean or mode",
+          "Colour"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "The posterior mean or mode summarises it."
       }
     ],
@@ -2265,9 +2265,9 @@
         "q": "Two analysts with different priors but the same large dataset get posteriors that are…",
         "options": [
           "Increasingly similar",
-          "Always identical from the start",
+          "Random",
           "Permanently opposite",
-          "Random"
+          "Always identical from the start"
         ],
         "answer": 0,
         "explanation": "Enough data washes out differing priors."
@@ -2287,9 +2287,9 @@
         "q": "The prior represents belief…",
         "options": [
           "Before seeing the current data",
-          "After seeing the data",
           "With no assumptions ever",
-          "About the labels"
+          "About the labels",
+          "After seeing the data"
         ],
         "answer": 0,
         "explanation": "It's the starting belief."
@@ -2297,12 +2297,12 @@
       {
         "q": "An 'uninformative' (flat) prior means you…",
         "options": [
-          "Favor no option strongly beforehand",
-          "Know the answer",
           "Ignore the data",
-          "Pick the mode"
+          "Pick the mode",
+          "Know the answer",
+          "Favor no option strongly beforehand"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "A flat prior treats options as roughly equally likely a priori."
       }
     ],
@@ -2320,9 +2320,9 @@
         "q": "Priors matter most when the data is…",
         "options": [
           "Limited",
-          "Infinite",
+          "Irrelevant",
           "Perfect",
-          "Irrelevant"
+          "Infinite"
         ],
         "answer": 0,
         "explanation": "With little data the prior strongly shapes the posterior."
@@ -2331,9 +2331,9 @@
         "q": "In ML, an L2 weight penalty corresponds to which prior on the weights?",
         "options": [
           "Gaussian (centred at zero)",
-          "Uniform over all reals",
+          "Exponential of the data",
           "No prior",
-          "Exponential of the data"
+          "Uniform over all reals"
         ],
         "answer": 0,
         "explanation": "L2 regularisation = a zero-mean Gaussian prior."
@@ -2354,8 +2354,8 @@
         "options": [
           "More than a weak prior does",
           "Less",
-          "None",
-          "Exactly one data point"
+          "Exactly one data point",
+          "None"
         ],
         "answer": 0,
         "explanation": "Confident priors take more contrary data to shift."
@@ -2363,12 +2363,12 @@
       {
         "q": "Choosing a prior is…",
         "options": [
-          "A modelling decision",
           "A fact from the data",
           "Always uniform",
+          "A modelling decision",
           "Forbidden"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Priors are chosen assumptions, ideally justified."
       }
     ],
@@ -2419,9 +2419,9 @@
         "q": "Conditional independence in a PGM means two variables are…",
         "options": [
           "Independent given certain others",
+          "Unrelated to the graph",
           "Always dependent",
-          "Always equal",
-          "Unrelated to the graph"
+          "Always equal"
         ],
         "answer": 0,
         "explanation": "Structure captures independence given intermediate nodes."
@@ -2430,9 +2430,9 @@
         "q": "PGMs let a big joint distribution be written as…",
         "options": [
           "A product of smaller local factors",
-          "One giant table always",
+          "Nothing",
           "A single number",
-          "Nothing"
+          "One giant table always"
         ],
         "answer": 0,
         "explanation": "Factorisation over the graph is the key benefit."
@@ -2451,23 +2451,23 @@
       {
         "q": "Nodes in a PGM represent…",
         "options": [
-          "Random variables",
           "Players only",
           "Edges",
+          "Random variables",
           "Probabilities summing to 1"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Each node is a variable."
       },
       {
         "q": "Two famous PGM families are…",
         "options": [
+          "K-means and PCA",
           "Bayesian networks and Markov random fields",
           "Decision trees and SVMs",
-          "CNNs and RNNs",
-          "K-means and PCA"
+          "CNNs and RNNs"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Directed (Bayes nets) and undirected (MRFs) graphical models."
       }
     ],
@@ -2486,8 +2486,8 @@
         "options": [
           "All equally likely",
           "One is certain",
-          "Negative",
-          "Sorted"
+          "Sorted",
+          "Negative"
         ],
         "answer": 0,
         "explanation": "Maximum uncertainty = maximum entropy."
@@ -2496,9 +2496,9 @@
         "q": "Entropy of a certain (single-outcome) event is…",
         "options": [
           "Zero",
-          "One",
+          "Infinite",
           "Maximum",
-          "Infinite"
+          "One"
         ],
         "answer": 0,
         "explanation": "No surprise means zero entropy."
@@ -2517,23 +2517,23 @@
       {
         "q": "Higher entropy means outcomes are…",
         "options": [
-          "Harder to predict",
-          "Easier to predict",
           "Impossible",
-          "Fewer"
+          "Harder to predict",
+          "Fewer",
+          "Easier to predict"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "More uncertainty = higher entropy."
       },
       {
         "q": "Entropy is measured in…",
         "options": [
-          "Bits (with log base 2)",
           "Kilometres",
-          "Seconds",
-          "Rupees"
+          "Rupees",
+          "Bits (with log base 2)",
+          "Seconds"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Using log base 2 gives units of bits."
       }
     ],
@@ -2550,12 +2550,12 @@
       {
         "q": "A perfectly predictable bowler has entropy…",
         "options": [
+          "Negative",
           "Near zero",
           "Maximum",
-          "Negative",
           "Infinite"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "No surprise means low entropy."
       },
       {
@@ -2584,9 +2584,9 @@
         "q": "Cross-entropy is minimised when the model distribution q…",
         "options": [
           "Equals the true distribution p",
-          "Is uniform",
           "Is zero",
-          "Is random"
+          "Is random",
+          "Is uniform"
         ],
         "answer": 0,
         "explanation": "Matching the truth gives the lowest cross-entropy."
@@ -2595,9 +2595,9 @@
         "q": "Cross-entropy is widely used in ML as a…",
         "options": [
           "Classification loss function",
-          "Distance on a map",
+          "Random seed",
           "Sorting key",
-          "Random seed"
+          "Distance on a map"
         ],
         "answer": 0,
         "explanation": "It's the standard loss for probabilistic classifiers."
@@ -2616,23 +2616,23 @@
       {
         "q": "If your model predicts the correct class with probability 1, its cross-entropy loss is…",
         "options": [
-          "Zero",
           "One",
           "Maximum",
+          "Zero",
           "Negative"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Perfect confident-correct predictions give zero loss."
       },
       {
         "q": "Cross-entropy equals the true entropy plus…",
         "options": [
-          "The KL divergence from p to q",
           "Zero always",
+          "The mean",
           "The variance",
-          "The mean"
+          "The KL divergence from p to q"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Cross-entropy = entropy(p) + KL(p‖q)."
       }
     ],
@@ -2660,12 +2660,12 @@
       {
         "q": "Minimising cross-entropy makes predicted probabilities…",
         "options": [
+          "Random",
           "Closer to the true outcomes",
           "More uniform",
-          "All zero",
-          "Random"
+          "All zero"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Training drives q toward p."
       }
     ],
@@ -2683,9 +2683,9 @@
         "q": "KL divergence equals zero exactly when…",
         "options": [
           "p and q are identical",
-          "q is uniform",
+          "They are perpendicular",
           "p is zero",
-          "They are perpendicular"
+          "q is uniform"
         ],
         "answer": 0,
         "explanation": "Zero divergence means the distributions match."
@@ -2693,12 +2693,12 @@
       {
         "q": "KL divergence is…",
         "options": [
-          "Not symmetric",
-          "Always symmetric",
           "Always negative",
-          "Bounded by 1"
+          "Always symmetric",
+          "Bounded by 1",
+          "Not symmetric"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "KL(p‖q) generally differs from KL(q‖p)."
       }
     ],
@@ -2715,23 +2715,23 @@
       {
         "q": "KL divergence is always…",
         "options": [
-          "Non-negative",
           "Negative",
           "Between -1 and 1",
+          "Non-negative",
           "Symmetric"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "By Gibbs' inequality, KL ≥ 0."
       },
       {
         "q": "Minimising KL(p‖q) over q makes q…",
         "options": [
-          "Match the true distribution p",
           "Uniform",
-          "Zero",
-          "Random"
+          "Match the true distribution p",
+          "Random",
+          "Zero"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It pulls the model toward the truth."
       }
     ],
@@ -2748,23 +2748,23 @@
       {
         "q": "KL divergence relates to cross-entropy by…",
         "options": [
-          "Cross-entropy = entropy + KL",
           "Being unrelated",
           "Being its square",
+          "Cross-entropy = entropy + KL",
           "Being its negative"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "KL is the extra cost above the true entropy."
       },
       {
         "q": "A symmetric alternative to KL is…",
         "options": [
-          "Jensen-Shannon divergence",
-          "Variance",
           "The mean",
-          "Cosine"
+          "Jensen-Shannon divergence",
+          "Cosine",
+          "Variance"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "JS divergence symmetrises KL."
       }
     ],
@@ -2782,8 +2782,8 @@
         "q": "Unlike KL, JS divergence is…",
         "options": [
           "Symmetric and bounded",
-          "Asymmetric",
           "Unbounded",
+          "Asymmetric",
           "Negative"
         ],
         "answer": 0,
@@ -2792,12 +2792,12 @@
       {
         "q": "JS divergence compares each distribution to…",
         "options": [
+          "A uniform distribution always",
           "Their average (mixture) distribution",
           "Zero",
-          "A uniform distribution always",
           "The prior"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "The mixture M = (p+q)/2 is the shared reference."
       }
     ],
@@ -2815,9 +2815,9 @@
         "q": "JS divergence of two identical distributions is…",
         "options": [
           "Zero",
-          "One",
+          "Infinite",
           "Maximum",
-          "Infinite"
+          "One"
         ],
         "answer": 0,
         "explanation": "No difference means zero divergence."
@@ -2825,12 +2825,12 @@
       {
         "q": "JS divergence is used in ML notably in…",
         "options": [
-          "GAN training objectives",
-          "Bubble sort",
           "Hashing",
-          "Tokenization"
+          "Bubble sort",
+          "Tokenization",
+          "GAN training objectives"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "The original GAN objective relates to JS divergence."
       }
     ],
@@ -2847,12 +2847,12 @@
       {
         "q": "A key advantage of JS over KL for comparing two things is…",
         "options": [
-          "Symmetry (order doesn't matter)",
-          "It's always larger",
+          "It needs no distributions",
           "It ignores the data",
-          "It needs no distributions"
+          "It's always larger",
+          "Symmetry (order doesn't matter)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "JS(p,q) = JS(q,p)."
       },
       {
@@ -2880,20 +2880,20 @@
       {
         "q": "Mutual information is zero exactly when the two variables are…",
         "options": [
-          "Independent",
           "Identical",
           "Correlated",
-          "Perpendicular"
+          "Perpendicular",
+          "Independent"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Independence means knowing one tells you nothing about the other."
       },
       {
         "q": "Unlike linear correlation, mutual information can detect…",
         "options": [
           "Non-linear dependencies too",
-          "Only straight-line links",
           "Nothing",
+          "Only straight-line links",
           "Only negatives"
         ],
         "answer": 0,
@@ -2915,8 +2915,8 @@
         "options": [
           "Uncertainty (entropy) about one variable given another",
           "Distance",
-          "Speed",
-          "Cost"
+          "Cost",
+          "Speed"
         ],
         "answer": 0,
         "explanation": "It's the entropy drop from conditioning."
@@ -2924,12 +2924,12 @@
       {
         "q": "Mutual information is always…",
         "options": [
-          "Non-negative",
-          "Negative",
           "Between -1 and 1",
+          "Negative",
+          "Non-negative",
           "Exactly 1"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It cannot be negative."
       }
     ],
@@ -2946,23 +2946,23 @@
       {
         "q": "Two independent factors have mutual information of…",
         "options": [
-          "Zero",
-          "One",
           "Maximum",
-          "Infinite"
+          "Infinite",
+          "Zero",
+          "One"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Independence gives zero mutual information."
       },
       {
         "q": "Mutual information is useful in ML for…",
         "options": [
-          "Feature selection",
-          "Sorting",
           "Encryption",
-          "Rendering"
+          "Rendering",
+          "Sorting",
+          "Feature selection"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "It scores how informative a feature is about the target."
       }
     ],
@@ -2979,23 +2979,23 @@
       {
         "q": "Information gain measures the drop in…",
         "options": [
+          "The mean",
           "Entropy after a split",
-          "The data size",
           "Cooking time",
-          "The mean"
+          "The data size"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It's how much a feature reduces uncertainty about the target."
       },
       {
         "q": "Information gain is used by decision trees to…",
         "options": [
-          "Choose which feature to split on",
-          "Prune leaves randomly",
           "Sort the data",
+          "Prune leaves randomly",
+          "Choose which feature to split on",
           "Encrypt labels"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Trees greedily pick the highest-gain split."
       }
     ],
@@ -3012,23 +3012,23 @@
       {
         "q": "A feature with high information gain about the target is…",
         "options": [
-          "Very informative for prediction",
           "Useless",
           "Random",
-          "Always categorical"
+          "Always categorical",
+          "Very informative for prediction"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "High gain means it strongly reduces uncertainty."
       },
       {
         "q": "Information gain and mutual information are…",
         "options": [
-          "Essentially the same quantity",
-          "Opposites",
           "Unrelated",
+          "Opposites",
+          "Essentially the same quantity",
           "Both distances"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Information gain is mutual information in the tree-splitting context."
       }
     ],
@@ -3045,23 +3045,23 @@
       {
         "q": "Zero information gain from a feature means it…",
         "options": [
-          "Tells you nothing new about the outcome",
           "Is the best feature",
-          "Is high-cardinality",
-          "Reduces entropy fully"
+          "Reduces entropy fully",
+          "Tells you nothing new about the outcome",
+          "Is high-cardinality"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "No entropy reduction means no useful information."
       },
       {
         "q": "Decision trees pick splits that…",
         "options": [
-          "Maximise information gain",
-          "Minimise it",
           "Ignore it",
-          "Randomise it"
+          "Minimise it",
+          "Randomise it",
+          "Maximise information gain"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Greedy trees choose the most informative split."
       }
     ],
@@ -3078,21 +3078,21 @@
       {
         "q": "Lossless compression works by removing…",
         "options": [
-          "Redundancy / predictability",
-          "All the data",
           "The entropy",
-          "Random noise only"
+          "All the data",
+          "Random noise only",
+          "Redundancy / predictability"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Predictable structure is what compresses."
       },
       {
         "q": "The theoretical limit on lossless compression is set by the source's…",
         "options": [
           "Entropy",
+          "Colour",
           "Mean",
-          "Size on disk",
-          "Colour"
+          "Size on disk"
         ],
         "answer": 0,
         "explanation": "You can't losslessly go below the entropy."
@@ -3111,21 +3111,21 @@
       {
         "q": "Random, patternless data can be losslessly compressed…",
         "options": [
-          "Barely, if at all",
-          "To a single bit",
+          "To zero",
           "Infinitely",
-          "To zero"
+          "Barely, if at all",
+          "To a single bit"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "No redundancy means little to compress."
       },
       {
-        "q": "Lossy vs lossless compression differ in whether they…",
+        "q": "Which kind of compression rebuilds the original data exactly?",
         "options": [
-          "Discard some information",
-          "Use entropy",
-          "Need data",
-          "Are reversible exactly (lossless is)"
+          "Lossy",
+          "Neither",
+          "Both",
+          "Lossless"
         ],
         "answer": 3,
         "explanation": "Lossless reconstructs exactly; lossy throws detail away."
@@ -3144,23 +3144,23 @@
       {
         "q": "The more predictable a data source, the…",
         "options": [
-          "More it can be compressed",
-          "Less it can be compressed",
+          "Larger it must stay",
           "Higher its entropy",
-          "Larger it must stay"
+          "Less it can be compressed",
+          "More it can be compressed"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Predictability (low entropy) enables more compression."
       },
       {
         "q": "Entropy coding (e.g. Huffman) assigns shorter codes to…",
         "options": [
-          "More frequent symbols",
           "Rarer symbols",
           "Random symbols",
+          "More frequent symbols",
           "All symbols equally"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Frequent symbols get shorter codes to save bits."
       }
     ],
@@ -3177,23 +3177,23 @@
       {
         "q": "Channel capacity sets the maximum rate for…",
         "options": [
+          "Any rate with no limit",
           "Reliable (low-error) communication",
           "Cooking",
-          "Any rate with no limit",
           "Zero communication"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It's the ceiling for error-free transmission."
       },
       {
         "q": "More noise on the channel generally means capacity…",
         "options": [
-          "Decreases",
-          "Increases",
           "Stays infinite",
-          "Becomes negative"
+          "Becomes negative",
+          "Increases",
+          "Decreases"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Noise lowers how much you can reliably send."
       }
     ],
@@ -3210,23 +3210,23 @@
       {
         "q": "Shannon's theorem says error-free communication is possible at rates…",
         "options": [
-          "Below the channel capacity",
           "Above the capacity",
-          "At any rate",
-          "Only at zero"
+          "Below the channel capacity",
+          "Only at zero",
+          "At any rate"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Below capacity, codes can drive error arbitrarily low."
       },
       {
         "q": "Capacity increases with a better…",
         "options": [
-          "Signal-to-noise ratio",
+          "Road name",
           "Colour",
           "Font",
-          "Road name"
+          "Signal-to-noise ratio"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Higher SNR raises capacity."
       }
     ],
@@ -3243,23 +3243,23 @@
       {
         "q": "To communicate reliably near capacity you typically need…",
         "options": [
-          "Error-correcting codes / redundancy",
           "Louder shouting only",
           "No encoding",
-          "To exceed capacity"
+          "To exceed capacity",
+          "Error-correcting codes / redundancy"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Coding is how you approach capacity with low error."
       },
       {
         "q": "Channel capacity is a property of the…",
         "options": [
-          "Channel (its noise/bandwidth)",
-          "Sender's mood",
+          "Receiver's name",
           "Message content",
-          "Receiver's name"
+          "Sender's mood",
+          "Channel (its noise/bandwidth)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "It depends on the channel's physical characteristics."
       }
     ],
@@ -3276,23 +3276,23 @@
       {
         "q": "One bit represents…",
         "options": [
-          "A single yes/no (binary) choice",
+          "A probability",
           "A whole dish",
           "Ten options",
-          "A probability"
+          "A single yes/no (binary) choice"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "A bit is one binary distinction."
       },
       {
         "q": "Efficient encoding gives shorter codes to…",
         "options": [
-          "More frequent outcomes",
           "Rarer outcomes",
+          "More frequent outcomes",
           "All outcomes equally",
           "Random outcomes"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Frequent symbols should cost fewer bits."
       }
     ],
@@ -3311,8 +3311,8 @@
         "options": [
           "8",
           "3",
-          "6",
-          "2"
+          "2",
+          "6"
         ],
         "answer": 0,
         "explanation": "2³ = 8 combinations."
@@ -3321,9 +3321,9 @@
         "q": "Average bits per symbol in an optimal code approaches the source's…",
         "options": [
           "Entropy",
-          "Mean",
           "Variance",
-          "Size"
+          "Size",
+          "Mean"
         ],
         "answer": 0,
         "explanation": "Shannon's source coding theorem."
@@ -3343,8 +3343,8 @@
         "q": "Giving frequent events short codes reduces the…",
         "options": [
           "Average message length",
-          "Entropy of the source",
           "Number of events",
+          "Entropy of the source",
           "Probability sum"
         ],
         "answer": 0,
@@ -3353,12 +3353,12 @@
       {
         "q": "A 'bit' and a 'binary digit' are…",
         "options": [
-          "The same thing",
           "Opposites",
+          "The same thing",
           "Unrelated",
           "Both probabilities"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Bit = binary digit."
       }
     ],
@@ -3375,12 +3375,12 @@
       {
         "q": "A very likely outcome carries how much Shannon information?",
         "options": [
-          "Little (few bits)",
           "A lot",
-          "Infinite",
-          "Negative"
+          "Little (few bits)",
+          "Negative",
+          "Infinite"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "High probability means low surprise."
       },
       {
@@ -3388,8 +3388,8 @@
         "options": [
           "−log(probability)",
           "probability²",
-          "the mean",
-          "the variance"
+          "the variance",
+          "the mean"
         ],
         "answer": 0,
         "explanation": "Self-information is the negative log-probability."
@@ -3408,21 +3408,21 @@
       {
         "q": "Entropy is the ______ of Shannon information over outcomes.",
         "options": [
-          "Average (expected value)",
           "Maximum",
+          "Square",
           "Minimum",
-          "Square"
+          "Average (expected value)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Entropy = expected self-information."
       },
       {
         "q": "An event with probability 1 carries Shannon information of…",
         "options": [
           "Zero bits",
-          "One bit",
           "Infinite bits",
-          "Negative bits"
+          "Negative bits",
+          "One bit"
         ],
         "answer": 0,
         "explanation": "−log(1) = 0."
@@ -3441,23 +3441,23 @@
       {
         "q": "Between a common and a rare delivery outcome, which carries more Shannon information?",
         "options": [
-          "The rare one",
           "The common one",
+          "Neither",
           "They're equal",
-          "Neither"
+          "The rare one"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Rarer outcomes are more surprising, hence more information."
       },
       {
         "q": "Shannon information uses which function of probability?",
         "options": [
+          "Reciprocal squared",
           "Negative logarithm",
           "Square root",
-          "Reciprocal squared",
           "Sine"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It's −log(p)."
       }
     ],
@@ -3475,9 +3475,9 @@
         "q": "The gradient points in the direction of…",
         "options": [
           "Steepest increase of the function",
+          "The origin",
           "Steepest decrease",
-          "No change",
-          "The origin"
+          "No change"
         ],
         "answer": 0,
         "explanation": "It's the direction of fastest ascent."
@@ -3485,12 +3485,12 @@
       {
         "q": "To minimise a function you step in the direction of…",
         "options": [
+          "A random vector",
           "The negative gradient",
           "The gradient",
-          "A random vector",
           "Zero always"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Descent goes opposite the gradient."
       }
     ],
@@ -3507,23 +3507,23 @@
       {
         "q": "The magnitude of the gradient tells you…",
         "options": [
-          "How steep the slope is",
           "The direction only",
-          "The function's value",
-          "Nothing"
+          "Nothing",
+          "How steep the slope is",
+          "The function's value"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Its length is the rate of steepest change."
       },
       {
         "q": "Where a smooth function is at a minimum, the gradient is…",
         "options": [
-          "Zero",
-          "Maximum",
           "Negative",
-          "Undefined"
+          "Zero",
+          "Undefined",
+          "Maximum"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Flat spots (minima) have zero gradient."
       }
     ],
@@ -3540,23 +3540,23 @@
       {
         "q": "The gradient collects which quantities?",
         "options": [
-          "Partial derivatives w.r.t. each input",
-          "Random numbers",
           "The outputs",
-          "The labels"
+          "The labels",
+          "Random numbers",
+          "Partial derivatives w.r.t. each input"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "One partial derivative per input variable."
       },
       {
         "q": "Gradient descent repeatedly moves…",
         "options": [
-          "Opposite the gradient to reduce error",
           "Along the gradient to increase error",
           "Perpendicular to it",
-          "Nowhere"
+          "Nowhere",
+          "Opposite the gradient to reduce error"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Descent follows the negative gradient."
       }
     ],
@@ -3573,23 +3573,23 @@
       {
         "q": "A partial derivative varies one input while the others are…",
         "options": [
-          "Held constant",
           "Also varied",
           "Deleted",
-          "Doubled"
+          "Doubled",
+          "Held constant"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "That's what makes it 'partial'."
       },
       {
         "q": "A function of 3 inputs has how many first-order partial derivatives?",
         "options": [
-          "Three",
-          "One",
           "Nine",
-          "Zero"
+          "Zero",
+          "Three",
+          "One"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "One per input variable."
       }
     ],
@@ -3606,23 +3606,23 @@
       {
         "q": "Partial derivatives together form the…",
         "options": [
-          "Gradient vector",
+          "Label",
           "Hessian only",
-          "Scalar output",
-          "Label"
+          "Gradient vector",
+          "Scalar output"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "The gradient is the vector of partials."
       },
       {
         "q": "Holding all-but-one input fixed gives you the function's behaviour…",
         "options": [
-          "Along one axis",
-          "In all directions",
           "At a single point only",
-          "Globally"
+          "Globally",
+          "In all directions",
+          "Along one axis"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "It's the slope along that one input's axis."
       }
     ],
@@ -3639,23 +3639,23 @@
       {
         "q": "The partial derivative notation ∂f/∂x means change in f per change in…",
         "options": [
-          "x, others fixed",
-          "all variables",
           "the output",
-          "time only"
+          "time only",
+          "x, others fixed",
+          "all variables"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It's the rate with respect to x, holding others constant."
       },
       {
         "q": "Partial derivatives are the building blocks of…",
         "options": [
-          "Gradients and backpropagation",
-          "Sorting",
           "Hashing",
-          "Tokenization"
+          "Tokenization",
+          "Sorting",
+          "Gradients and backpropagation"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Backprop computes partials of loss w.r.t. weights."
       }
     ],
@@ -3672,21 +3672,21 @@
       {
         "q": "The chain rule handles derivatives of…",
         "options": [
-          "Composed (nested) functions",
-          "Only single functions",
           "Only sums",
-          "Only constants"
+          "Only single functions",
+          "Only constants",
+          "Composed (nested) functions"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "It's for functions of functions."
       },
       {
         "q": "For nested effects, the chain rule tells you to ______ the per-step rates.",
         "options": [
           "Multiply",
-          "Add",
+          "Ignore",
           "Subtract",
-          "Ignore"
+          "Add"
         ],
         "answer": 0,
         "explanation": "Rates along a chain multiply."
@@ -3705,23 +3705,23 @@
       {
         "q": "The chain rule is the mathematical engine behind…",
         "options": [
-          "Backpropagation",
           "Bubble sort",
           "PCA",
-          "Tokenization"
+          "Tokenization",
+          "Backpropagation"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Backprop is repeated chain-rule application."
       },
       {
         "q": "If each link multiplies the rate by 0.5 over many links, the overall rate…",
         "options": [
-          "Shrinks toward zero (vanishing)",
           "Grows huge",
           "Stays 0.5",
-          "Becomes negative"
+          "Becomes negative",
+          "Shrinks toward zero (vanishing)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Products of small factors vanish — the vanishing-gradient problem."
       }
     ],
@@ -3738,23 +3738,23 @@
       {
         "q": "The chain rule applies when one quantity depends on another that depends on another, i.e. …",
         "options": [
-          "A composition of functions",
-          "Independent variables",
           "A single constant",
-          "A sum of two"
+          "A composition of functions",
+          "A sum of two",
+          "Independent variables"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Composition is the trigger for the chain rule."
       },
       {
         "q": "In a deep network, the chain rule propagates gradients…",
         "options": [
-          "Backward from loss to each weight",
+          "Not at all",
           "Forward only",
-          "Randomly",
-          "Not at all"
+          "Backward from loss to each weight",
+          "Randomly"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "That backward pass is backpropagation."
       }
     ],
@@ -3771,23 +3771,23 @@
       {
         "q": "The Jacobian describes a function that maps…",
         "options": [
-          "Several inputs to several outputs",
+          "Nothing",
           "One input to one output",
-          "Numbers to colours",
-          "Nothing"
+          "Several inputs to several outputs",
+          "Numbers to colours"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It's for vector-valued, multi-input functions."
       },
       {
         "q": "Entry (i,j) of the Jacobian is…",
         "options": [
-          "∂(output i)/∂(input j)",
-          "The output i",
+          "Always 1",
           "The input j",
-          "Always 1"
+          "The output i",
+          "∂(output i)/∂(input j)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Each entry is one partial derivative."
       }
     ],
@@ -3804,23 +3804,23 @@
       {
         "q": "For a function from ℝⁿ to ℝᵐ, the Jacobian has shape…",
         "options": [
-          "m × n",
           "n × n",
+          "m × m",
           "1 × 1",
-          "m × m"
+          "m × n"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "m outputs (rows) by n inputs (columns)."
       },
       {
         "q": "The Jacobian is the multi-output generalisation of the…",
         "options": [
-          "Gradient",
+          "Norm",
           "Mean",
-          "Variance",
-          "Norm"
+          "Gradient",
+          "Variance"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "A single-output function's Jacobian is its gradient (a row)."
       }
     ],
@@ -3837,21 +3837,21 @@
       {
         "q": "The Jacobian is used in backprop through layers that…",
         "options": [
-          "Map vectors to vectors",
-          "Output one number",
           "Sort data",
-          "Do nothing"
+          "Do nothing",
+          "Map vectors to vectors",
+          "Output one number"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Vector-to-vector layers have Jacobians chained together."
       },
       {
         "q": "Each row of the Jacobian is the gradient of…",
         "options": [
           "One output w.r.t. all inputs",
-          "All outputs",
           "One input",
-          "The loss only"
+          "The loss only",
+          "All outputs"
         ],
         "answer": 0,
         "explanation": "Row i is the gradient of output i."
@@ -3870,20 +3870,20 @@
       {
         "q": "The Hessian captures a function's…",
         "options": [
-          "Curvature (second derivatives)",
-          "Slope only",
+          "Size",
           "Average",
-          "Size"
+          "Curvature (second derivatives)",
+          "Slope only"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It's the matrix of second partials."
       },
       {
         "q": "A positive-definite Hessian at a critical point indicates a…",
         "options": [
           "Local minimum",
-          "Local maximum",
           "Saddle point",
+          "Local maximum",
           "Flat line"
         ],
         "answer": 0,
@@ -3903,23 +3903,23 @@
       {
         "q": "Second-order optimisation methods use the Hessian to…",
         "options": [
-          "Account for curvature in the step",
-          "Ignore the gradient",
           "Sort weights",
-          "Add noise"
+          "Account for curvature in the step",
+          "Add noise",
+          "Ignore the gradient"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Curvature lets methods like Newton's take better-scaled steps."
       },
       {
         "q": "A saddle point has a Hessian that is…",
         "options": [
-          "Indefinite (mixed curvature signs)",
-          "All positive",
           "All negative",
-          "Zero everywhere"
+          "Zero everywhere",
+          "All positive",
+          "Indefinite (mixed curvature signs)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Up in some directions, down in others."
       }
     ],
@@ -3936,23 +3936,23 @@
       {
         "q": "The Hessian is symmetric when the function's second partials are…",
         "options": [
-          "Continuous (Clairaut's theorem)",
           "Random",
           "Zero",
+          "Continuous (Clairaut's theorem)",
           "Negative"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Mixed partials are equal for nice functions, making it symmetric."
       },
       {
         "q": "Compared with the gradient, the Hessian gives…",
         "options": [
-          "Second-order (curvature) information",
           "Less information",
           "The same information",
-          "The labels"
+          "The labels",
+          "Second-order (curvature) information"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "It adds curvature beyond the gradient's slope."
       }
     ],
@@ -3969,23 +3969,23 @@
       {
         "q": "The gradient, divergence and curl are operators from…",
         "options": [
+          "Sorting",
           "Vector calculus",
           "Linear algebra only",
-          "Probability",
-          "Sorting"
+          "Probability"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "They're the core vector-calculus operators."
       },
       {
         "q": "In ML, the most-used vector-calculus operation is the…",
         "options": [
-          "Gradient",
-          "Curl",
           "Divergence",
-          "Laplacian only"
+          "Curl",
+          "Laplacian only",
+          "Gradient"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Optimisation relies on gradients."
       }
     ],
@@ -4003,8 +4003,8 @@
         "q": "Divergence of a field measures…",
         "options": [
           "How much it spreads out from a point",
-          "Its rotation",
           "Its steepest ascent",
+          "Its rotation",
           "Its length"
         ],
         "answer": 0,
@@ -4013,12 +4013,12 @@
       {
         "q": "Curl measures a field's…",
         "options": [
-          "Rotation / swirling",
           "Spreading",
-          "Slope",
-          "Magnitude"
+          "Rotation / swirling",
+          "Magnitude",
+          "Slope"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Curl is the rotational tendency."
       }
     ],
@@ -4048,8 +4048,8 @@
         "options": [
           "Vector field (of steepest ascent)",
           "Single scalar",
-          "Matrix",
-          "Probability"
+          "Probability",
+          "Matrix"
         ],
         "answer": 0,
         "explanation": "∇f is a vector field."
@@ -4068,23 +4068,23 @@
       {
         "q": "A first-order Taylor approximation uses the value and the…",
         "options": [
-          "First derivative (slope)",
           "Second derivative only",
+          "The integral",
           "No derivatives",
-          "The integral"
+          "First derivative (slope)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "First order = linear approximation via the slope."
       },
       {
         "q": "Taylor approximations are most accurate…",
         "options": [
-          "Near the expansion point",
-          "Far away",
           "Everywhere equally",
-          "Only at infinity"
+          "Only at infinity",
+          "Far away",
+          "Near the expansion point"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Accuracy is local, decaying with distance."
       }
     ],
@@ -4101,23 +4101,23 @@
       {
         "q": "Adding the second-order term to a Taylor approximation accounts for…",
         "options": [
-          "Curvature (acceleration)",
-          "Nothing new",
           "The mean",
-          "The label"
+          "The label",
+          "Curvature (acceleration)",
+          "Nothing new"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "The second derivative adds curvature."
       },
       {
         "q": "Many optimisation methods approximate the loss locally with a Taylor expansion up to…",
         "options": [
-          "Second order (using the Hessian)",
-          "Zeroth order",
           "Tenth order always",
-          "No order"
+          "Second order (using the Hessian)",
+          "No order",
+          "Zeroth order"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Second-order methods use the quadratic Taylor model."
       }
     ],
@@ -4134,23 +4134,23 @@
       {
         "q": "A Taylor series is built from a function's…",
         "options": [
-          "Successive derivatives at a point",
-          "Random samples",
           "Labels",
+          "Random samples",
+          "Successive derivatives at a point",
           "Sorted values"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Value plus derivatives of increasing order."
       },
       {
         "q": "Truncating a Taylor series after a few terms gives…",
         "options": [
-          "An approximation with some error",
-          "The exact function always",
           "Zero",
-          "A different function entirely"
+          "An approximation with some error",
+          "A different function entirely",
+          "The exact function always"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Dropping higher terms introduces approximation error."
       }
     ],
@@ -4169,8 +4169,8 @@
         "options": [
           "Zero",
           "Maximum",
-          "Negative",
-          "Undefined"
+          "Undefined",
+          "Negative"
         ],
         "answer": 0,
         "explanation": "A flat point in all directions."
@@ -4179,9 +4179,9 @@
         "q": "Constraints in optimisation (e.g. 'under 10 min') are often handled with…",
         "options": [
           "Lagrange multipliers / penalties",
-          "Random restarts only",
           "Ignoring them",
-          "Sorting"
+          "Sorting",
+          "Random restarts only"
         ],
         "answer": 0,
         "explanation": "Lagrange multipliers incorporate equality constraints."
@@ -4200,23 +4200,23 @@
       {
         "q": "Multivariable optimisation searches over…",
         "options": [
-          "A vector of several variables at once",
-          "One variable only",
           "No variables",
-          "Only labels"
+          "One variable only",
+          "Only labels",
+          "A vector of several variables at once"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "It optimises jointly across all inputs."
       },
       {
         "q": "A major difficulty in high dimensions is…",
         "options": [
+          "It's always convex",
           "Many local optima / saddle points",
-          "Too few variables",
           "No gradient exists",
-          "It's always convex"
+          "Too few variables"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Complex surfaces trap simple methods."
       }
     ],
@@ -4233,23 +4233,23 @@
       {
         "q": "Training a neural network is an example of…",
         "options": [
-          "Multivariable optimisation (over the weights)",
           "Single-variable calculus",
           "Sorting",
-          "Hashing"
+          "Hashing",
+          "Multivariable optimisation (over the weights)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Millions of weights are optimised jointly."
       },
       {
         "q": "Gradient-based optimisation needs the objective to be…",
         "options": [
-          "Differentiable (so gradients exist)",
-          "Discrete only",
           "Constant",
+          "Discrete only",
+          "Differentiable (so gradients exist)",
           "Random"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Gradients require a differentiable objective."
       }
     ],
@@ -4266,23 +4266,23 @@
       {
         "q": "The directional derivative is largest in the direction of the…",
         "options": [
-          "Gradient",
-          "Negative gradient",
           "Perpendicular to the gradient",
-          "Origin"
+          "Negative gradient",
+          "Origin",
+          "Gradient"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Steepest ascent is along the gradient."
       },
       {
         "q": "The directional derivative equals the gradient dotted with…",
         "options": [
-          "The chosen unit direction",
-          "Zero",
+          "The output",
           "The Hessian",
-          "The output"
+          "Zero",
+          "The chosen unit direction"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "It's ∇f · û."
       }
     ],
@@ -4310,12 +4310,12 @@
       {
         "q": "A directional derivative requires the direction to be specified as a…",
         "options": [
+          "Probability",
           "Unit vector",
           "Scalar",
-          "Matrix",
-          "Probability"
+          "Matrix"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Directions are given as unit vectors."
       }
     ],
@@ -4332,23 +4332,23 @@
       {
         "q": "If a direction makes no difference to the output, its directional derivative is…",
         "options": [
-          "Zero",
-          "Positive",
+          "Infinite",
           "Negative",
-          "Infinite"
+          "Positive",
+          "Zero"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "No change means a zero directional derivative."
       },
       {
         "q": "The gradient can be seen as packaging all the…",
         "options": [
-          "Directional derivatives into one vector",
           "Outputs",
           "Labels",
+          "Directional derivatives into one vector",
           "Constraints"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Any directional derivative is recovered from the gradient."
       }
     ],
@@ -4365,23 +4365,23 @@
       {
         "q": "Gradient descent is a ______ version of gradient flow.",
         "options": [
-          "Discrete (stepwise)",
           "Continuous",
-          "Random",
-          "Reversed"
+          "Reversed",
+          "Discrete (stepwise)",
+          "Random"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Descent takes finite steps; flow is continuous."
       },
       {
         "q": "Gradient flow always moves in the direction of the…",
         "options": [
-          "Negative gradient (downhill)",
+          "Steepest ascent",
           "Positive gradient",
-          "Zero vector",
-          "Steepest ascent"
+          "Negative gradient (downhill)",
+          "Zero vector"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It descends along −∇f."
       }
     ],
@@ -4398,23 +4398,23 @@
       {
         "q": "On the way down, gradient flow can get stuck in a…",
         "options": [
-          "Local minimum",
+          "Random point",
           "Global maximum",
           "Flat infinity",
-          "Random point"
+          "Local minimum"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Non-convex landscapes have local minima."
       },
       {
         "q": "Smaller and smaller descent step sizes make gradient descent approach…",
         "options": [
-          "Gradient flow",
+          "Ascent",
           "A random walk",
           "No motion ever",
-          "Ascent"
+          "Gradient flow"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "In the limit of tiny steps, descent becomes the continuous flow."
       }
     ],
@@ -4444,8 +4444,8 @@
         "options": [
           "Zero (a stationary point)",
           "Maximal",
-          "Negative",
-          "Undefined"
+          "Undefined",
+          "Negative"
         ],
         "answer": 0,
         "explanation": "It settles where ∇f = 0."
@@ -4465,8 +4465,8 @@
         "q": "Gradient descent moves in which direction each step?",
         "options": [
           "The negative gradient (downhill)",
-          "The positive gradient",
           "A random direction",
+          "The positive gradient",
           "Perpendicular to the slope"
         ],
         "answer": 0,
@@ -4475,12 +4475,12 @@
       {
         "q": "If the learning rate (step size) is far too large, gradient descent may…",
         "options": [
+          "Become convex",
           "Overshoot and diverge",
-          "Converge instantly always",
           "Never move",
-          "Become convex"
+          "Converge instantly always"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Too-big steps bounce past the minimum."
       }
     ],
@@ -4497,23 +4497,23 @@
       {
         "q": "Gradient descent uses only ______ information to decide each step.",
         "options": [
-          "Local (the slope where you stand)",
-          "Global",
           "Random",
-          "None"
+          "Local (the slope where you stand)",
+          "None",
+          "Global"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It follows the local gradient, like feeling the slope in fog."
       },
       {
         "q": "The step size in gradient descent is called the…",
         "options": [
-          "Learning rate",
           "Gradient",
           "Loss",
-          "Epoch"
+          "Epoch",
+          "Learning rate"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "The learning rate scales each step."
       }
     ],
@@ -4530,23 +4530,23 @@
       {
         "q": "Each gradient-descent step aims to…",
         "options": [
-          "Reduce the error a little",
           "Increase the error",
           "Keep error constant",
-          "Randomise weights"
+          "Randomise weights",
+          "Reduce the error a little"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "It descends the error surface."
       },
       {
         "q": "Gradient descent stops making progress when the gradient is…",
         "options": [
-          "Near zero",
-          "Very large",
+          "Random",
           "Negative",
-          "Random"
+          "Very large",
+          "Near zero"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "A near-zero gradient marks a flat (stationary) point."
       }
     ],
@@ -4563,23 +4563,23 @@
       {
         "q": "SGD estimates the gradient from…",
         "options": [
-          "One (or few) random examples",
-          "The entire dataset each step",
           "No data",
-          "The labels only"
+          "The labels only",
+          "The entire dataset each step",
+          "One (or few) random examples"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "That sampling is what makes it stochastic."
       },
       {
         "q": "Compared with full-batch gradient descent, SGD updates are…",
         "options": [
-          "Faster but noisier",
-          "Slower and exact",
           "Identical",
-          "Deterministic"
+          "Faster but noisier",
+          "Deterministic",
+          "Slower and exact"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Each step is cheap but uses a noisy gradient estimate."
       }
     ],
@@ -4596,23 +4596,23 @@
       {
         "q": "A benefit of SGD's noise is that it can…",
         "options": [
-          "Help escape shallow local minima",
           "Guarantee the global minimum",
+          "Help escape shallow local minima",
           "Remove all error",
           "Make steps exact"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Noise can jolt the path out of poor minima."
       },
       {
         "q": "To converge, SGD usually needs the learning rate to…",
         "options": [
-          "Decay over time",
-          "Grow over time",
+          "Be zero",
           "Stay huge",
-          "Be zero"
+          "Decay over time",
+          "Grow over time"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Decreasing steps let it settle."
       }
     ],
@@ -4629,21 +4629,21 @@
       {
         "q": "SGD performs a weight update…",
         "options": [
-          "Very frequently (per example)",
+          "Only at the end",
           "Once per entire dataset",
           "Never",
-          "Only at the end"
+          "Very frequently (per example)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Frequent updates are the point of SGD."
       },
       {
         "q": "The 'stochastic' in SGD refers to…",
         "options": [
           "Random sampling of examples",
-          "Random weights",
+          "Random hardware",
           "Random labels",
-          "Random hardware"
+          "Random weights"
         ],
         "answer": 0,
         "explanation": "Examples are drawn at random for each step."
@@ -4662,21 +4662,21 @@
       {
         "q": "Mini-batch gradient descent is a compromise between…",
         "options": [
+          "Adam and RMSProp",
           "Full-batch (stable) and SGD (fast)",
           "PCA and SVD",
-          "Adam and RMSProp",
           "Entropy and loss"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It balances their trade-offs."
       },
       {
         "q": "Mini-batches are especially efficient because they…",
         "options": [
           "Use parallel hardware (GPUs) well",
-          "Avoid all noise",
+          "Skip the data",
           "Need no gradient",
-          "Skip the data"
+          "Avoid all noise"
         ],
         "answer": 0,
         "explanation": "Batches map nicely onto GPU parallelism."
@@ -4695,23 +4695,23 @@
       {
         "q": "Increasing the mini-batch size generally makes each gradient estimate…",
         "options": [
-          "Less noisy (more accurate)",
           "More noisy",
           "Useless",
+          "Less noisy (more accurate)",
           "Random"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Averaging more samples reduces variance."
       },
       {
         "q": "A typical mini-batch size is on the order of…",
         "options": [
-          "Tens to hundreds of examples",
-          "One example",
+          "Zero",
           "The whole dataset",
-          "Zero"
+          "Tens to hundreds of examples",
+          "One example"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Common batch sizes are 32–512, hardware permitting."
       }
     ],
@@ -4728,20 +4728,20 @@
       {
         "q": "Mini-batch training reduces update noise compared with…",
         "options": [
-          "Pure SGD (one example)",
           "Full-batch",
-          "Adam",
-          "PCA"
+          "PCA",
+          "Pure SGD (one example)",
+          "Adam"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Averaging a batch is steadier than a single sample."
       },
       {
         "q": "Most deep learning in practice uses…",
         "options": [
           "Mini-batch gradient descent",
-          "Full-batch only",
           "No gradients",
+          "Full-batch only",
           "Second-order methods only"
         ],
         "answer": 0,
@@ -4762,8 +4762,8 @@
         "q": "Momentum helps optimisation by…",
         "options": [
           "Accelerating along consistent directions and damping oscillation",
-          "Adding random noise",
           "Removing the gradient",
+          "Adding random noise",
           "Shrinking the model"
         ],
         "answer": 0,
@@ -4773,9 +4773,9 @@
         "q": "Momentum reuses information from…",
         "options": [
           "Previous updates",
-          "Future updates",
+          "The test set",
           "The labels",
-          "The test set"
+          "Future updates"
         ],
         "answer": 0,
         "explanation": "It carries a running average of past gradients."
@@ -4794,23 +4794,23 @@
       {
         "q": "In a long narrow valley, momentum mainly reduces…",
         "options": [
-          "Side-to-side oscillation",
+          "The data size",
           "The valley depth",
           "The gradient",
-          "The data size"
+          "Side-to-side oscillation"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "It dampens oscillation across the valley while advancing along it."
       },
       {
         "q": "The momentum coefficient is typically set around…",
         "options": [
-          "0.9",
           "0.0",
+          "0.9",
           "10",
           "-1"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "~0.9 is a common default."
       }
     ],
@@ -4827,23 +4827,23 @@
       {
         "q": "Momentum is implemented as an exponential moving average of…",
         "options": [
+          "Labels",
           "Past gradients",
           "Future losses",
-          "Labels",
           "Weights only"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Velocity is a decayed sum of previous gradients."
       },
       {
         "q": "Compared with plain SGD, momentum usually…",
         "options": [
+          "Is identical",
           "Converges faster and smoother",
           "Diverges always",
-          "Is identical",
           "Ignores the gradient"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It speeds and stabilises descent."
       }
     ],
@@ -4860,21 +4860,21 @@
       {
         "q": "Nesterov momentum computes the gradient at…",
         "options": [
+          "A random point",
           "The look-ahead (momentum-projected) point",
           "The current point only",
-          "A random point",
           "The origin"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "That anticipatory step is the key idea."
       },
       {
         "q": "Nesterov is generally ______ than classical momentum.",
         "options": [
           "Slightly more responsive / faster-converging",
+          "Noisier by design",
           "Much slower",
-          "Unrelated",
-          "Noisier by design"
+          "Unrelated"
         ],
         "answer": 0,
         "explanation": "The look-ahead corrects overshoot sooner."
@@ -4893,23 +4893,23 @@
       {
         "q": "The 'look-ahead' in Nesterov helps it…",
         "options": [
+          "Remove momentum",
           "React to upcoming curvature sooner",
           "Ignore the gradient",
-          "Remove momentum",
           "Shrink the model"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It corrects before overshooting as much."
       },
       {
         "q": "Nesterov momentum is a refinement of…",
         "options": [
-          "Classical momentum",
           "Adam",
-          "PCA",
-          "Dropout"
+          "Classical momentum",
+          "Dropout",
+          "PCA"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It improves the momentum update's timing."
       }
     ],
@@ -4927,9 +4927,9 @@
         "q": "Nesterov differs from plain momentum by the ______ of the gradient evaluation.",
         "options": [
           "Location (projected ahead)",
-          "Sign",
           "Size of data",
-          "Label"
+          "Label",
+          "Sign"
         ],
         "answer": 0,
         "explanation": "It evaluates the gradient at the look-ahead point."
@@ -4938,9 +4938,9 @@
         "q": "Both momentum and Nesterov aim to…",
         "options": [
           "Speed up and stabilise gradient descent",
-          "Slow it down",
+          "Remove the loss",
           "Add labels",
-          "Remove the loss"
+          "Slow it down"
         ],
         "answer": 0,
         "explanation": "They accelerate convergence and reduce oscillation."
@@ -4959,23 +4959,23 @@
       {
         "q": "RMSProp gives each parameter a learning rate scaled by its recent…",
         "options": [
+          "Name",
           "Squared-gradient magnitude",
           "Label",
-          "Sign only",
-          "Name"
+          "Sign only"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It divides by the root-mean-square of recent gradients."
       },
       {
         "q": "Parameters with large, erratic gradients get steps that are…",
         "options": [
-          "Smaller",
-          "Larger",
           "Zero",
-          "Negative"
+          "Larger",
+          "Negative",
+          "Smaller"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Dividing by a bigger RMS shrinks the step."
       }
     ],
@@ -4992,23 +4992,23 @@
       {
         "q": "RMSProp adapts the learning rate…",
         "options": [
-          "Separately for each parameter",
           "Globally only",
           "Not at all",
+          "Separately for each parameter",
           "Randomly"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Per-parameter scaling is its defining feature."
       },
       {
         "q": "RMSProp was designed partly to fix which method's too-aggressive decay?",
         "options": [
-          "AdaGrad",
-          "Momentum",
+          "Dropout",
           "PCA",
-          "Dropout"
+          "AdaGrad",
+          "Momentum"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It replaces AdaGrad's ever-growing sum with a moving average."
       }
     ],
@@ -5026,8 +5026,8 @@
         "q": "RMSProp is an example of an ______ optimiser.",
         "options": [
           "Adaptive learning-rate",
-          "Second-order",
           "Non-gradient",
+          "Second-order",
           "Random"
         ],
         "answer": 0,
@@ -5036,12 +5036,12 @@
       {
         "q": "Combining RMSProp-style scaling with momentum gives roughly…",
         "options": [
-          "Adam",
           "SGD",
-          "PCA",
-          "Dropout"
+          "Dropout",
+          "Adam",
+          "PCA"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Adam merges momentum (first moment) with RMSProp-like scaling (second moment)."
       }
     ],
@@ -5058,20 +5058,20 @@
       {
         "q": "Adam combines ideas from momentum and…",
         "options": [
-          "RMSProp (per-parameter scaling)",
           "PCA",
-          "Dropout",
-          "Entropy coding"
+          "Entropy coding",
+          "RMSProp (per-parameter scaling)",
+          "Dropout"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It tracks both first and second moments of the gradient."
       },
       {
         "q": "Adam is popular largely because it…",
         "options": [
           "Works well with little tuning",
-          "Needs no gradient",
           "Guarantees the global minimum",
+          "Needs no gradient",
           "Removes all noise"
         ],
         "answer": 0,
@@ -5091,23 +5091,23 @@
       {
         "q": "Adam keeps running averages of the gradient and its…",
         "options": [
-          "Square (second moment)",
           "Cube",
           "Logarithm",
+          "Square (second moment)",
           "Label"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "First and second moments drive the update."
       },
       {
         "q": "Bias correction in Adam fixes the averages being…",
         "options": [
-          "Too small early in training",
-          "Too large always",
           "Negative",
-          "Random"
+          "Random",
+          "Too small early in training",
+          "Too large always"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Early estimates start near zero and are corrected."
       }
     ],
@@ -5124,23 +5124,23 @@
       {
         "q": "Adam provides a ______ learning rate for each parameter.",
         "options": [
-          "Adaptive",
-          "Fixed global",
           "Zero",
-          "Random"
+          "Adaptive",
+          "Random",
+          "Fixed global"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Per-parameter adaptation is central to Adam."
       },
       {
         "q": "A common criticism of Adam is that it can…",
         "options": [
+          "Ignore gradients",
           "Generalise worse than tuned SGD on some tasks",
           "Never converge",
-          "Ignore gradients",
           "Only work on images"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "SGD+momentum sometimes generalises better."
       }
     ],
@@ -5157,12 +5157,12 @@
       {
         "q": "AdamW's key change over Adam is…",
         "options": [
-          "Decoupling weight decay from the adaptive update",
           "Removing momentum",
-          "Using no gradient",
-          "Doubling the step"
+          "Decoupling weight decay from the adaptive update",
+          "Doubling the step",
+          "Using no gradient"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Weight decay is applied separately from the gradient step."
       },
       {
@@ -5192,8 +5192,8 @@
         "options": [
           "Directly to the weights, not via the adaptive gradient",
           "Only to the gradient",
-          "Never",
-          "Randomly"
+          "Randomly",
+          "Never"
         ],
         "answer": 0,
         "explanation": "Decoupling is the defining fix."
@@ -5201,12 +5201,12 @@
       {
         "q": "AdamW has become a default for training…",
         "options": [
-          "Transformers / large models",
           "Decision trees",
-          "K-means",
-          "Linear regression only"
+          "Transformers / large models",
+          "Linear regression only",
+          "K-means"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It's standard in modern deep learning."
       }
     ],
@@ -5225,8 +5225,8 @@
         "options": [
           "Small (closer to zero)",
           "Large",
-          "Negative",
-          "Random"
+          "Random",
+          "Negative"
         ],
         "answer": 0,
         "explanation": "It penalises large weights to curb overfitting."
@@ -5234,12 +5234,12 @@
       {
         "q": "AdamW vs Adam differ mainly in…",
         "options": [
-          "How weight decay is applied",
-          "The gradient direction",
           "Needing data",
-          "The loss function"
+          "The loss function",
+          "The gradient direction",
+          "How weight decay is applied"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Decoupled vs coupled weight decay."
       }
     ],
@@ -5256,23 +5256,23 @@
       {
         "q": "A typical learning-rate schedule ______ the rate over time.",
         "options": [
-          "Decreases",
           "Increases forever",
-          "Keeps constant always",
-          "Randomises wildly"
+          "Decreases",
+          "Randomises wildly",
+          "Keeps constant always"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Decaying helps settle into a minimum."
       },
       {
         "q": "Large steps early in training help with…",
         "options": [
-          "Fast initial progress",
           "Fine-tuning only",
-          "Never helping",
-          "Removing the gradient"
+          "Fast initial progress",
+          "Removing the gradient",
+          "Never helping"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Big early steps cover ground quickly."
       }
     ],
@@ -5290,8 +5290,8 @@
         "q": "Cosine annealing is an example of a…",
         "options": [
           "Learning-rate schedule",
-          "Loss function",
           "Dataset",
+          "Loss function",
           "Activation"
         ],
         "answer": 0,
@@ -5300,12 +5300,12 @@
       {
         "q": "Decreasing the learning rate near the end helps the optimiser…",
         "options": [
-          "Fine-tune without overshooting",
-          "Explore more wildly",
+          "Increase error",
           "Ignore the gradient",
-          "Increase error"
+          "Fine-tune without overshooting",
+          "Explore more wildly"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Smaller steps settle precisely into the minimum."
       }
     ],
@@ -5322,23 +5322,23 @@
       {
         "q": "A learning-rate schedule changes the step size as a function of…",
         "options": [
-          "Training progress (time/epochs)",
           "The labels",
           "The hardware brand",
-          "Nothing"
+          "Nothing",
+          "Training progress (time/epochs)"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "It's scheduled over the course of training."
       },
       {
         "q": "Too high a learning rate for too long tends to cause…",
         "options": [
-          "Unstable / diverging training",
           "Perfect convergence",
-          "No learning",
-          "Smaller models"
+          "Unstable / diverging training",
+          "Smaller models",
+          "No learning"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Sustained big steps destabilise training."
       }
     ],
@@ -5355,23 +5355,23 @@
       {
         "q": "Warmup means the learning rate ______ at the very start.",
         "options": [
-          "Starts small and ramps up",
           "Starts huge",
+          "Is random",
           "Stays zero",
-          "Is random"
+          "Starts small and ramps up"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "A gentle ramp-up stabilises early training."
       },
       {
         "q": "Warmup is especially important for training…",
         "options": [
-          "Transformers / large models",
-          "Linear regression",
+          "Decision trees",
           "K-means",
-          "Decision trees"
+          "Linear regression",
+          "Transformers / large models"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Large models with adaptive optimisers benefit most."
       }
     ],
@@ -5388,23 +5388,23 @@
       {
         "q": "Without warmup, a large initial learning rate can cause…",
         "options": [
+          "No effect",
           "Early divergence / instability",
           "Faster perfect training",
-          "No effect",
           "Smaller models"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Big early steps on untrained weights destabilise learning."
       },
       {
         "q": "Warmup is usually followed by a…",
         "options": [
-          "Decay schedule",
           "Constant huge rate",
-          "Zero rate",
-          "Random rate"
+          "Decay schedule",
+          "Random rate",
+          "Zero rate"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Ramp up, then decay."
       }
     ],
@@ -5421,23 +5421,23 @@
       {
         "q": "The purpose of warmup is to…",
         "options": [
-          "Stabilise the early, fragile phase of training",
           "Speed up the end",
+          "Add labels",
           "Replace the gradient",
-          "Add labels"
+          "Stabilise the early, fragile phase of training"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Early warmup prevents destabilising jumps."
       },
       {
         "q": "Warmup changes the learning rate during which part of training?",
         "options": [
-          "The beginning",
           "The end only",
-          "Never",
-          "Uniformly throughout"
+          "The beginning",
+          "Uniformly throughout",
+          "Never"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It's an opening-phase ramp."
       }
     ],
@@ -5454,23 +5454,23 @@
       {
         "q": "In a convex problem, a local minimum is…",
         "options": [
-          "Also the global minimum",
           "Never the global minimum",
-          "Always a maximum",
-          "A saddle point"
+          "A saddle point",
+          "Also the global minimum",
+          "Always a maximum"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Convexity guarantees local = global."
       },
       {
         "q": "Convex objectives are desirable because optimisation is…",
         "options": [
-          "Reliable and well-understood",
-          "Impossible",
           "Always slow",
-          "Random"
+          "Random",
+          "Reliable and well-understood",
+          "Impossible"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "No bad local minima to get trapped in."
       }
     ],
@@ -5487,23 +5487,23 @@
       {
         "q": "A hallmark of a convex function is that any line between two points on its graph lies…",
         "options": [
-          "On or above the graph",
-          "Below the graph",
+          "Horizontally",
           "Through the origin",
-          "Horizontally"
+          "Below the graph",
+          "On or above the graph"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "That's the definition of convexity."
       },
       {
         "q": "Which classic ML model has a convex training objective?",
         "options": [
-          "Logistic regression",
           "A deep neural network",
           "Random forest",
+          "Logistic regression",
           "K-means"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Logistic/linear regression and SVMs are convex."
       }
     ],
@@ -5520,23 +5520,23 @@
       {
         "q": "Convex optimisation guarantees you won't get stuck in a…",
         "options": [
-          "Suboptimal local minimum",
           "Global minimum",
           "Valid solution",
+          "Suboptimal local minimum",
           "Fast solver"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "There are no bad local minima in convex problems."
       },
       {
         "q": "Deep learning is generally a ______ optimisation problem.",
         "options": [
-          "Non-convex",
           "Convex",
-          "Linear",
-          "Trivial"
+          "Non-convex",
+          "Trivial",
+          "Linear"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Neural-network losses are non-convex."
       }
     ],
@@ -5553,23 +5553,23 @@
       {
         "q": "In non-convex problems, gradient descent may end at a…",
         "options": [
-          "Local minimum (not necessarily global)",
-          "Guaranteed global minimum",
           "Maximum always",
+          "Guaranteed global minimum",
+          "Local minimum (not necessarily global)",
           "Single bowl"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Multiple basins mean no global guarantee."
       },
       {
         "q": "What often helps find good solutions in non-convex problems?",
         "options": [
-          "Good initialisation and stochasticity",
           "Nothing ever",
           "Removing the gradient",
-          "Using fewer bits"
+          "Using fewer bits",
+          "Good initialisation and stochasticity"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Initialisation, noise and restarts help avoid poor minima."
       }
     ],
@@ -5586,23 +5586,23 @@
       {
         "q": "Non-convex landscapes commonly contain…",
         "options": [
-          "Multiple local minima and saddle points",
-          "Exactly one minimum",
           "No minima",
-          "Only maxima"
+          "Only maxima",
+          "Multiple local minima and saddle points",
+          "Exactly one minimum"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Many critical points of different types."
       },
       {
         "q": "Because of non-convexity, two training runs can…",
         "options": [
+          "Never converge",
           "Reach different solutions",
           "Always be identical",
-          "Never converge",
           "Ignore the data"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Different seeds/inits lead to different minima."
       }
     ],
@@ -5621,8 +5621,8 @@
         "options": [
           "Many local minima are good enough",
           "It's secretly convex",
-          "Gradients don't matter",
-          "Data is unnecessary"
+          "Data is unnecessary",
+          "Gradients don't matter"
         ],
         "answer": 0,
         "explanation": "Good local minima often generalise well."
@@ -5630,12 +5630,12 @@
       {
         "q": "Saddle points are a particular nuisance in non-convex optimisation because they…",
         "options": [
-          "Slow progress with near-zero gradients",
+          "Always help",
           "Are global minima",
-          "Don't exist",
-          "Always help"
+          "Slow progress with near-zero gradients",
+          "Don't exist"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Flat saddle regions stall gradient descent."
       }
     ],
@@ -5653,9 +5653,9 @@
         "q": "A local minimum is lower than…",
         "options": [
           "Its immediate neighbours",
-          "Every other point",
+          "Nothing",
           "Only maxima",
-          "Nothing"
+          "Every other point"
         ],
         "answer": 0,
         "explanation": "It's a neighbourhood-best, not a global-best."
@@ -5663,12 +5663,12 @@
       {
         "q": "What can help escape a poor local minimum?",
         "options": [
-          "Stochasticity / momentum / restarts",
+          "Sorting data",
           "A smaller dataset",
-          "Removing gradients",
-          "Sorting data"
+          "Stochasticity / momentum / restarts",
+          "Removing gradients"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Noise and momentum can jolt the optimiser out."
       }
     ],
@@ -5687,8 +5687,8 @@
         "options": [
           "Approximately zero",
           "Maximal",
-          "Negative",
-          "Undefined"
+          "Undefined",
+          "Negative"
         ],
         "answer": 0,
         "explanation": "It's a stationary point like any minimum."
@@ -5696,12 +5696,12 @@
       {
         "q": "A local minimum differs from the global minimum in that it is…",
         "options": [
-          "Not necessarily the lowest overall",
-          "Always the lowest",
           "A maximum",
-          "A saddle"
+          "A saddle",
+          "Always the lowest",
+          "Not necessarily the lowest overall"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Only the global minimum is the lowest everywhere."
       }
     ],
@@ -5718,12 +5718,12 @@
       {
         "q": "Being stuck in a local minimum means small changes…",
         "options": [
-          "All make things worse",
           "Keep improving",
           "Do nothing to the gradient",
+          "All make things worse",
           "Are forbidden"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Every nearby step increases the error."
       },
       {
@@ -5751,12 +5751,12 @@
       {
         "q": "The global minimum is the lowest point…",
         "options": [
-          "Over the entire function",
-          "In one neighbourhood",
           "Among the maxima",
+          "In one neighbourhood",
+          "Over the entire function",
           "Of the gradient"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "It's the best over the whole domain."
       },
       {
@@ -5764,8 +5764,8 @@
         "options": [
           "Convex",
           "Non-convex",
-          "Random",
-          "Discrete"
+          "Discrete",
+          "Random"
         ],
         "answer": 0,
         "explanation": "Convexity makes local = global."
@@ -5784,23 +5784,23 @@
       {
         "q": "Compared with a local minimum, the global minimum is…",
         "options": [
+          "A maximum",
           "Never higher than any other point",
           "Sometimes higher",
-          "A maximum",
           "A saddle"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "It's the lowest point everywhere by definition."
       },
       {
         "q": "For general non-convex problems, reaching the global minimum is…",
         "options": [
-          "Not guaranteed",
           "Always guaranteed",
           "Impossible in principle",
-          "Irrelevant"
+          "Irrelevant",
+          "Not guaranteed"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Only strong local optima are typically found."
       }
     ],
@@ -5818,8 +5818,8 @@
         "q": "A global minimum is better than or equal to…",
         "options": [
           "All other points",
-          "Only nearby points",
           "Only maxima",
+          "Only nearby points",
           "Nothing"
         ],
         "answer": 0,
@@ -5829,8 +5829,8 @@
         "q": "Training aims for the global minimum but in practice usually reaches…",
         "options": [
           "A good local minimum",
-          "The global minimum always",
           "A maximum",
+          "The global minimum always",
           "No minimum"
         ],
         "answer": 0,
@@ -5850,23 +5850,23 @@
       {
         "q": "At a saddle point, the function is a minimum in some directions and a ______ in others.",
         "options": [
-          "Maximum",
-          "Minimum too",
           "Constant everywhere",
-          "Discontinuity"
+          "Discontinuity",
+          "Minimum too",
+          "Maximum"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "Mixed curvature defines a saddle."
       },
       {
         "q": "The gradient at a saddle point is…",
         "options": [
-          "Zero (it's stationary)",
-          "Maximal",
+          "Undefined",
           "Negative",
-          "Undefined"
+          "Zero (it's stationary)",
+          "Maximal"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Like any critical point, its gradient is zero."
       }
     ],
@@ -5883,23 +5883,23 @@
       {
         "q": "Which optimiser feature helps move through saddle points?",
         "options": [
-          "Momentum",
           "A smaller dataset",
+          "Momentum",
           "Removing the gradient",
           "Sorting"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Momentum carries the optimiser across flat saddle regions."
       },
       {
         "q": "A saddle point is distinguished from a local minimum by its…",
         "options": [
-          "Mixed (indefinite) curvature",
           "Zero gradient",
-          "Higher value",
-          "Lack of a gradient"
+          "Lack of a gradient",
+          "Mixed (indefinite) curvature",
+          "Higher value"
         ],
-        "answer": 0,
+        "answer": 2,
         "explanation": "Both have zero gradient, but a saddle curves up and down."
       }
     ],
@@ -5916,23 +5916,23 @@
       {
         "q": "Saddle points matter in deep learning because they are…",
         "options": [
-          "Very common in high dimensions",
-          "Rare",
+          "Impossible",
           "Always global minima",
-          "Impossible"
+          "Rare",
+          "Very common in high dimensions"
         ],
-        "answer": 0,
+        "answer": 3,
         "explanation": "High-dimensional loss surfaces are full of saddles."
       },
       {
         "q": "Unlike a local minimum, moving in the right direction from a saddle point…",
         "options": [
-          "Decreases the function further",
-          "Always increases it",
           "Does nothing",
-          "Is impossible"
+          "Decreases the function further",
+          "Is impossible",
+          "Always increases it"
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": "Some directions still lead downhill from a saddle."
       }
     ],

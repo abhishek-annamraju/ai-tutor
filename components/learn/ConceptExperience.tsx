@@ -89,7 +89,7 @@ export function ConceptExperience({
   }
 
   return (
-    <div data-tour="lesson">
+    <div data-tour="lesson" className="scroll-mt-32">
       <NivCoach emotion={nivEmotion} text={nivText} size={92} className="mb-5" />
       <div className="mb-6 flex gap-1.5" aria-hidden="true">
         {PHASES.map((p, i) => (

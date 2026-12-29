@@ -54,6 +54,5 @@ create policy "analogy_feedback_insert" on public.analogy_feedback for insert wi
 Without Supabase, feedback stays in the browser log only (read it via the dev console:
 `JSON.parse(localStorage["learning-lab-analogy-feedback"])`).
 
-## Regenerating the content
-The authored source is `scratchpad/gen_analogies.py` (not committed). Running it emits the JSON; the
-committed file is `data/analogies.json`.
+## Changing the content
+`data/analogies.json` is the only source. Edit it directly, or edit in `/review/analogies` and export.

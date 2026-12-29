@@ -61,10 +61,14 @@ export function TutorGuide() {
       return () => clearTimeout(timer);
     }
     const measure = (el: Element) => {
+      // PageTransition first renders the new page inside the outgoing wrapper, then remounts it — so the
+      // element we found can already be gone. Look again rather than spotlighting a detached 0×0 box.
+      if (!el.isConnected) return find();
       setRect(clampRect(el.getBoundingClientRect()));
     };
     const find = () => {
-      const el = document.querySelector(current.anchor!);
+      // The first visible match: nav links exist twice (desktop bar and phone row).
+      const el = [...document.querySelectorAll(current.anchor!)].find((e) => e.getClientRects().length > 0);
       if (el) {
         elRef.current = el;
         // Tall anchors (bigger than the viewport) scroll to their top so the highlight starts on-screen
@@ -87,7 +91,7 @@ export function TutorGuide() {
   useEffect(() => {
     if (!onStepPage) return;
     const update = () => {
-      if (elRef.current) setRect(clampRect(elRef.current.getBoundingClientRect()));
+      if (elRef.current?.isConnected) setRect(clampRect(elRef.current.getBoundingClientRect()));
     };
     window.addEventListener("scroll", update, true);
     window.addEventListener("resize", update);
