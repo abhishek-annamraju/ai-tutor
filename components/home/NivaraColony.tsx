@@ -10,6 +10,7 @@ import { useActivePlanet } from "@/lib/planet-store";
 import { PlanetBackdrop } from "@/components/ui/PlanetBackdrop";
 import { Niv } from "@/components/ui/Niv";
 import { TUTOR_NAME } from "@/lib/nivara";
+import { PROGRAMS, tracksInProgram } from "@/lib/programs";
 
 // The scene composites over a photoreal panorama (2000×667) as its base layer; the SVG viewBox matches
 // the image so building and path coordinates map 1:1.
@@ -589,34 +590,45 @@ function AreaSwitcher({ area, onPick }: { area: string; onPick: (track: string) 
       </button>
 
       {open && (
-        <ul
+        <div
           role="listbox"
           aria-label="Choose area"
-          className={`absolute left-0 top-[calc(100%+6px)] min-w-[200px] overflow-hidden ${glass} py-1 shadow-lg`}
+          ref={(list) => {
+            // Open at the current track — the list is long.
+            const on = list?.querySelector<HTMLElement>('[aria-selected="true"]');
+            if (list && on) list.scrollTop = on.offsetTop - list.clientHeight / 2;
+          }}
+          className={`absolute left-0 top-[calc(100%+6px)] max-h-[150px] lg:max-h-[250px] w-[min(78vw,300px)] overflow-y-auto overscroll-contain ${glass} py-1 shadow-lg`}
         >
-          {tracks.map((track) => {
-            const on = track === area;
-            return (
-              <li key={track} role="option" aria-selected={on}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onPick(track);
-                    setOpen(false);
-                  }}
-                  className={`flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors focus:outline-none focus-visible:bg-[#7adcf2]/15 ${
-                    on ? "text-frost" : "text-[#b9d4de] hover:bg-[#7adcf2]/10 hover:text-frost"
-                  }`}
-                >
-                  <svg viewBox="0 0 12 12" aria-hidden="true" className={`size-3 shrink-0 ${on ? "text-[#7adcf2]" : "text-transparent"}`}>
-                    <path d="M2.5 6.5 5 9l4.5-5.5" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <span className="font-semibold">{track}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+          {PROGRAMS.map((program) => (
+            <div key={program.id} role="group" aria-label={program.name}>
+              <p aria-hidden="true" className="sticky top-0 bg-[#091826] px-2.5 py-1.5 text-[11px] font-semibold text-[#7adcf2]">{program.name}</p>
+              {tracksInProgram(program.id).map((track) => {
+                const on = track === area;
+                return (
+                  <button
+                    key={track}
+                    type="button"
+                    role="option"
+                    aria-selected={on}
+                    onClick={() => {
+                      onPick(track);
+                      setOpen(false);
+                    }}
+                    className={`flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors focus:outline-none focus-visible:bg-[#7adcf2]/15 ${
+                      on ? "text-frost" : "text-[#b9d4de] hover:bg-[#7adcf2]/10 hover:text-frost"
+                    }`}
+                  >
+                    <svg viewBox="0 0 12 12" aria-hidden="true" className={`size-3 shrink-0 ${on ? "text-[#7adcf2]" : "text-transparent"}`}>
+                      <path d="M2.5 6.5 5 9l4.5-5.5" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span className="font-semibold">{track}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );

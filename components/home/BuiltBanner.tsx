@@ -9,6 +9,9 @@ import { Niv } from "@/components/ui/Niv";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { CONCEPT_ORDER, getConcept } from "@/lib/concepts";
+import { findSubTopic } from "@/lib/topics";
+import { isBiotechSlug } from "@/lib/biotech/topics";
+import { nextInTrack } from "@/lib/programs";
 
 /** A concept's lesson counts as done once its understanding dimension is marked (Mark as understood). */
 const LESSON_DONE = 70;
@@ -24,24 +27,31 @@ export function BuiltBanner() {
   const concepts = useMasteryStore((s) => s.concepts);
   const built = params.get("built");
   const concept = built ? getConcept(built) : undefined;
+  const biotech = built && isBiotechSlug(built) ? findSubTopic(built) : undefined;
+  const found = !!concept || !!biotech;
 
   useEffect(() => {
-    if (!concept) return;
+    if (!found) return;
     const t = setTimeout(
       () => document.getElementById("your-colony")?.scrollIntoView({ behavior: "smooth", block: "start" }),
       120
     );
     return () => clearTimeout(t);
-  }, [concept]);
+  }, [found]);
 
-  if (!concept) return null;
+  if (!found) return null;
 
-  // The next lesson still to complete (skip the one just built).
-  const nextSlug =
-    (mounted
-      ? CONCEPT_ORDER.find((slug) => slug !== built && (concepts[slug]?.understanding ?? 0) < LESSON_DONE)
-      : undefined) ?? undefined;
-  const next = nextSlug ? getConcept(nextSlug) : undefined;
+  const title = concept?.title ?? biotech!.topic.title;
+  const structure = concept ? concept.cluster.replace(/-/g, " ") : biotech!.subdomain.name;
+
+  // The next lesson still to complete (skip the one just built) — in the same track for biotech.
+  const nextConcept = CONCEPT_ORDER.find((slug) => slug !== built && (concepts[slug]?.understanding ?? 0) < LESSON_DONE);
+  const nextTopic = biotech && nextInTrack(biotech.subdomain.track, concepts, built!);
+  const next = !mounted
+    ? undefined
+    : biotech
+      ? nextTopic && { slug: nextTopic.slug, label: nextTopic.title }
+      : nextConcept && { slug: nextConcept, label: getConcept(nextConcept)!.shortLabel };
 
   return (
     <motion.div
@@ -53,10 +63,10 @@ export function BuiltBanner() {
         <Niv emotion="celebrate" size={64} className="shrink-0" />
         <div>
           <p className="text-sm font-semibold text-foreground">
-            <span aria-hidden="true">{concept.emoji}</span> {concept.title} is online!
+            <span aria-hidden="true">{concept?.emoji ?? "🧬"}</span> {title} is online!
           </p>
           <p className="mt-0.5 text-sm text-muted">
-            A new part of your <strong>{concept.cluster.replace(/-/g, " ")}</strong> structure just rose in the
+            A new part of your <strong>{structure}</strong> structure just rose in the
             colony below.
           </p>
         </div>
@@ -64,10 +74,10 @@ export function BuiltBanner() {
       <div className="flex shrink-0 items-center gap-2">
         {next ? (
           <Link href={`/learn/${next.slug}`}>
-            <Button>Next: {next.shortLabel} →</Button>
+            <Button>Next: {next.label} →</Button>
           </Link>
         ) : (
-          <Link href="/learn">
+          <Link href={biotech ? "/biotech" : "/learn"}>
             <Button>Browse concepts →</Button>
           </Link>
         )}

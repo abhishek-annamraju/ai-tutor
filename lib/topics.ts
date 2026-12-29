@@ -1,3 +1,5 @@
+import { BIOTECH_SUBDOMAINS } from "@/lib/biotech/topics";
+
 /**
  * Expansion topics grouped by subdomain — the data behind the "one structure per subdomain, one part
  * per topic" model (see docs/STRUCTURE_SCALING.md). Client-safe (no fs). Each topic maps to a lesson
@@ -5,7 +7,7 @@
  * ExpansionTopicView. The whole "Mathematics for ML & DL" track is activated.
  */
 export type SubTopic = {
-  /** curriculum.csv ID */
+  /** curriculum.csv ID (biotech topics: biotech-curriculum.csv ID) */
   id: number;
   title: string;
   /** lesson slug — a flagship concept slug where one exists, otherwise a kebab slug. */
@@ -42,7 +44,7 @@ const AIINFRA = "AI Infrastructure";
 const MMAI = "Multimodal AI";
 const AIRF = "AI Research Frontier";
 
-export const SUBDOMAINS: Subdomain[] = [
+const AI_ML_SUBDOMAINS: Subdomain[] = [
   {
     name: "Linear Algebra",
     slug: "linear-algebra",
@@ -2281,6 +2283,9 @@ export const SUBDOMAINS: Subdomain[] = [
     ],
   },
 ];
+
+/** Every subdomain in the curriculum: the AI & ML program first, then Biotech & Drug Discovery. */
+export const SUBDOMAINS: Subdomain[] = [...AI_ML_SUBDOMAINS, ...BIOTECH_SUBDOMAINS];
 
 /** The tracks that have activated subdomain structures (for the World map to switch on). */
 export const STRUCTURE_TRACKS = new Set(SUBDOMAINS.map((s) => s.track));

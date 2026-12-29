@@ -108,7 +108,7 @@ export function ChatPanel({ conceptSlug, suggestedQuestion }: { conceptSlug: str
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder={`Ask ${TUTOR_NAME} about this concept…`}
-          className="flex-1 rounded-full border border-border bg-background px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-accent"
+          className="min-w-0 flex-1 rounded-full border border-border bg-background px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-accent"
         />
         <Button type="submit" disabled={loading || !input.trim()}>
           Ask

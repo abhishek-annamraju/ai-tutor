@@ -16,6 +16,9 @@ import { MASTERY_THRESHOLD, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { CLUSTERS, CONCEPT_ORDER, getConcept } from "@/lib/concepts";
 import { CHALLENGES } from "@/lib/challenges";
+import { findSubTopic } from "@/lib/topics";
+import { BIOTECH_TOPIC_COUNT, BIOTECH_TRACKS, isBiotechSlug } from "@/lib/biotech/topics";
+import { nextInTrack } from "@/lib/programs";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -38,7 +41,6 @@ export default function HomePage() {
   // read) rather than called inline during render, per React's rule against impure renders.
   const [now] = useState(() => Date.now());
 
-  const lastConcept = lastSlug ? getConcept(lastSlug) : undefined;
   const featuredChallenge = CHALLENGES[0];
 
   // The first concept whose lesson isn't done yet — the one clear "next step". Keyed on the lesson
@@ -49,6 +51,13 @@ export default function HomePage() {
     : CONCEPT_ORDER[0];
   const nextUp = getConcept(nextUpSlug)!;
   const nextUpCluster = CLUSTERS.find((c) => c.id === nextUp.cluster)!;
+
+  // Someone whose last lesson was biotech gets that track's next topic instead.
+  const biotechTrack = mounted && lastSlug && isBiotechSlug(lastSlug) ? findSubTopic(lastSlug)?.subdomain.track : undefined;
+  const biotechNext = biotechTrack ? nextInTrack(biotechTrack, concepts, lastSlug) : undefined;
+  const cta = biotechNext
+    ? { slug: biotechNext.slug, label: biotechNext.title, emoji: "🧬", area: biotechTrack!, returning: true }
+    : { slug: nextUp.slug, label: nextUp.shortLabel, emoji: nextUp.emoji, area: nextUpCluster.label, returning: !!lastSlug && mounted };
 
   const overallMastery = mounted
     ? Math.round(
@@ -127,21 +136,21 @@ export default function HomePage() {
         <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <Pill tone="light">
-              <span aria-hidden="true">{nextUp.emoji}</span>{" "}
-              {lastConcept ? `Next build · ${nextUpCluster.label}` : `Touchdown · ${nextUpCluster.label}`}
+              <span aria-hidden="true">{cta.emoji}</span>{" "}
+              {cta.returning ? `Next build · ${cta.area}` : `Touchdown · ${cta.area}`}
             </Pill>
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               You&apos;ve crash-landed on {planet.name}.
             </h1>
             <p className="mt-4 text-lg text-white/90 text-balance">{planet.blurb}</p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <Link href={`/learn/${nextUp.slug}`} data-tour="start-building">
+              <Link href={`/learn/${cta.slug}`} data-tour="start-building">
                 <Button variant="light">
-                  {lastConcept ? `Continue building: ${nextUp.shortLabel}` : `Start building: ${nextUp.shortLabel}`} →
+                  {cta.returning ? `Continue building: ${cta.label}` : `Start building: ${cta.label}`} →
                 </Button>
               </Link>
               <Link href="/library" className="text-sm text-white/80 underline-offset-4 hover:underline">
-                or browse all 1,760 topics
+                or browse all {(1760 + BIOTECH_TOPIC_COUNT).toLocaleString()} topics
               </Link>
             </div>
           </div>
@@ -225,8 +234,19 @@ export default function HomePage() {
 
       {/* Practice */}
       <motion.section variants={stagger} initial="hidden" animate="show" className="mt-10">
-        <h2 className="mb-4 text-lg font-semibold">More ways to practice</h2>
+        <h2 className="mb-4 text-lg font-semibold">More to explore</h2>
         <div className="grid gap-4 sm:grid-cols-2">
+          <motion.div variants={fadeUp} whileHover={{ y: -4 }} className="sm:col-span-2">
+            <Link href="/biotech">
+              <Card accent="accent" className="h-full transition-shadow hover:shadow-lg">
+                <Pill tone="accent">🧬 New program</Pill>
+                <p className="mt-2 font-medium">Biotech &amp; Drug Discovery</p>
+                <p className="mt-1 text-sm text-muted">
+                  {BIOTECH_TOPIC_COUNT.toLocaleString()} plain-language lessons in {BIOTECH_TRACKS.length} tracks, from DNA to approved medicines.
+                </p>
+              </Card>
+            </Link>
+          </motion.div>
           {featuredChallenge && (
             <motion.div variants={fadeUp} whileHover={{ y: -4 }}>
               <Link href={`/challenge/${featuredChallenge.id}`}>

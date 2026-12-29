@@ -11,6 +11,7 @@ import { useHasMounted } from "@/lib/useHasMounted";
 
 const LINKS = [
   { href: "/", label: "Home", tour: "nav-home" },
+  { href: "/biotech", label: "Biotech", tour: "nav-biotech" },
   { href: "/challenge", label: "Challenges", tour: "nav-challenge" },
   { href: "/interview", label: "Interview-Prep", tour: "nav-interview" },
 ];
@@ -23,38 +24,39 @@ export default function NavBar() {
   const mounted = useHasMounted();
   const highlight = mounted && !seen; // first-run: draw attention to the tour
 
+  const links = LINKS.map((link) => {
+    const active =
+      link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+    return (
+      <Link
+        key={link.href}
+        href={link.href}
+        data-tour={link.tour}
+        className={clsx(
+          "shrink-0 rounded-full px-3 py-1.5 transition-colors",
+          active
+            ? "bg-surface-2 text-foreground"
+            : "text-muted hover:text-foreground hover:bg-surface"
+        )}
+      >
+        {link.label}
+      </Link>
+    );
+  });
+
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 text-xs font-bold text-[#062430]">
             LL
           </span>
-          <span className="font-semibold tracking-tight">Learning Lab</span>
+          <span className="font-semibold tracking-tight max-sm:sr-only">Learning Lab</span>
         </Link>
 
         <div className="flex min-w-0 items-center gap-2">
-          <nav className="flex items-center gap-1 overflow-x-auto text-sm">
-            {LINKS.map((link) => {
-              const active =
-                link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  data-tour={link.tour}
-                  className={clsx(
-                    "shrink-0 rounded-full px-3 py-1.5 transition-colors",
-                    active
-                      ? "bg-surface-2 text-foreground"
-                      : "text-muted hover:text-foreground hover:bg-surface"
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
+          <nav aria-label="Main" className="hidden items-center gap-1 text-sm lg:flex">{links}</nav>
           <div className="relative shrink-0">
             <button
               type="button"
@@ -101,5 +103,8 @@ export default function NavBar() {
         </div>
       </div>
     </header>
+    {/* Phones and tablets: the links get their own row, which scrolls away with the page. */}
+    <nav aria-label="Main" className="flex items-center gap-1 overflow-x-auto border-b border-border/60 px-2 py-1.5 text-sm lg:hidden">{links}</nav>
+    </>
   );
 }

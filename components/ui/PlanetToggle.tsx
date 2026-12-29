@@ -36,7 +36,7 @@ export function PlanetToggle() {
               }`}
             >
               <span aria-hidden="true">{p.emoji}</span>
-              <span>{p.name}</span>
+              <span className="sr-only sm:not-sr-only">{p.name}</span>
             </button>
           );
         })}
