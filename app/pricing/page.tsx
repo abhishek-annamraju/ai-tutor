@@ -1,14 +1,9 @@
-import type { Metadata } from "next";
-import { PricingView } from "@/components/pricing/PricingView";
-import { getDistricts } from "@/lib/districts";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Pricing — Learning Lab",
-  description: "Unlock more tracks and redeem your Discovery Credits for up to 50% off.",
-};
-
+/**
+ * Everything is free, so there is nothing to sell: old links to the pricing page go Home. The plans and
+ * checkout preview (components/pricing/PricingView.tsx, lib/pricing.ts) are kept in case that changes.
+ */
 export default function PricingPage() {
-  // All curriculum tracks (server-derived from the CSV), so single/bundle plans can pick which to unlock.
-  const tracks = getDistricts().map((d) => ({ name: d.name, topics: d.topicCount }));
-  return <PricingView tracks={tracks} />;
+  redirect("/");
 }

@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { STRUCTURE_TRACKS, subdomainsForTrack, type Subdomain } from "@/lib/topics";
+import { STRUCTURE_TRACKS, isComingSoon, subdomainsForTrack, type Subdomain } from "@/lib/topics";
 import { buildingLayout, buildingStyle, getActiveArea, type BuildingKind } from "@/lib/nivara";
 import { masteryBuckets, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
@@ -11,6 +11,7 @@ import { PlanetBackdrop } from "@/components/ui/PlanetBackdrop";
 import { Niv } from "@/components/ui/Niv";
 import { TUTOR_NAME } from "@/lib/nivara";
 import { PROGRAMS, tracksInProgram } from "@/lib/programs";
+import { isBiotechTrack } from "@/lib/biotech/topics";
 
 // The scene composites over a photoreal panorama (2000×667) as its base layer; the SVG viewBox matches
 // the image so building and path coordinates map 1:1.
@@ -525,7 +526,9 @@ type BuildingData = {
   built: number;
   total: number;
   nextSlug?: string;
-  locked: boolean;
+  /** topics with a written lesson — the parts that can be raised today */
+  ready: number;
+  soon: boolean;
 };
 
 /**
@@ -653,16 +656,16 @@ export function NivaraColony({ justBuilt }: { justBuilt?: string } = {}) {
     const parts = sub.topics.map((t) => (mounted ? masteryBuckets(concepts[t.slug]).learn / 100 : 0));
     const built = parts.filter((p) => p >= 0.999).length;
     const nextTopic = sub.topics.find((t, idx) => t.hasLesson && parts[idx] < 0.999);
-    return { sub, kind, label, pos: layout[i], parts, built, total: sub.topics.length, nextSlug: nextTopic?.slug, locked: !!sub.locked };
+    return { sub, kind, label, pos: layout[i], parts, built, total: sub.topics.length, nextSlug: nextTopic?.slug, ready: sub.topics.filter((t) => t.hasLesson).length, soon: isComingSoon(sub) };
   });
 
-  // Locked subdomains don't count toward the area's "parts online" integrity readout.
-  const totalParts = buildings.reduce((s, b) => s + (b.locked ? 0 : b.total), 0);
-  const builtParts = buildings.reduce((s, b) => s + (b.locked ? 0 : b.built), 0);
+  // Only parts with a written lesson count toward the area's "parts online" readout.
+  const totalParts = buildings.reduce((s, b) => s + b.ready, 0);
+  const builtParts = buildings.reduce((s, b) => s + b.built, 0);
   const integrity = totalParts ? Math.round((builtParts / totalParts) * 100) : 0;
 
-  // The next building to work on: the first unlocked one with an unbuilt part (drives the ping + Veda hint).
-  const nextIdx = buildings.findIndex((b) => !b.locked && b.built < b.total);
+  // The next building to work on: the first with a lesson still to do (drives the ping + Niv's hint).
+  const nextIdx = buildings.findIndex((b) => b.nextSlug);
   const nextBuilding = nextIdx >= 0 ? buildings[nextIdx] : undefined;
 
   // The building whose part was just raised (learner arrived here right after "Mark as understood").
@@ -762,26 +765,21 @@ export function NivaraColony({ justBuilt }: { justBuilt?: string } = {}) {
           {buildings.map((b) => {
             const isNext = nextBuilding?.sub.slug === b.sub.slug;
             const done = b.built >= b.total;
-            const href = b.locked ? "/pricing" : b.nextSlug ? `/learn/${b.nextSlug}` : "/library";
-            return (
-              <Link
-                key={b.sub.slug}
-                href={href}
-                aria-label={b.locked ? `${b.sub.name} — locked. Subscribe to unlock.` : undefined}
-                className="group absolute z-10 flex -translate-x-1/2 -translate-y-full flex-col items-center"
-                style={{
-                  left: `${(b.pos.x / VIEW_W) * 100}%`,
-                  // Anchor above the structure's own apex (not its ground point) so the label clears the
-                  // building whatever its archetype/height. +6 scene units of breathing room.
-                  top: `${((b.pos.y - (apexZ(b.kind, b.total) * b.pos.scale + 6)) / VIEW_H) * 100}%`,
-                }}
-              >
+            const href = b.nextSlug ? `/learn/${b.nextSlug}` : isBiotechTrack(area) ? "/biotech" : "/library";
+            const place = {
+              left: `${(b.pos.x / VIEW_W) * 100}%`,
+              // Anchor above the structure's own apex (not its ground point) so the label clears the
+              // building whatever its archetype/height. +6 scene units of breathing room.
+              top: `${((b.pos.y - (apexZ(b.kind, b.total) * b.pos.scale + 6)) / VIEW_H) * 100}%`,
+            };
+            const marker = (
+              <>
                 <span className="relative">
-                  {isNext && !b.locked && <span className="absolute inset-0 -m-1 animate-ping rounded-full motion-reduce:animate-none" style={{ background: "rgba(93,224,230,0.5)" }} />}
+                  {isNext && <span className="absolute inset-0 -m-1 animate-ping rounded-full motion-reduce:animate-none" style={{ background: "rgba(93,224,230,0.5)" }} />}
                   <span
                     className="relative grid h-6 min-w-[2.4rem] place-items-center rounded-full border-2 px-1.5 text-[11px] font-bold shadow-md transition-transform group-hover:scale-110"
                     style={
-                      b.locked
+                      b.soon
                         ? { borderColor: "rgba(234,244,247,0.35)", background: "rgba(11,29,42,0.85)", color: "rgba(234,244,247,0.7)" }
                         : done
                           ? { borderColor: "#eaf4f7", background: "#78bfa3", color: "#062430" }
@@ -792,15 +790,22 @@ export function NivaraColony({ justBuilt }: { justBuilt?: string } = {}) {
                               : { borderColor: "rgba(234,244,247,0.4)", background: "rgba(11,29,42,0.8)", color: "rgba(234,244,247,0.6)" }
                     }
                   >
-                    {b.locked ? "🔒" : done ? "✓ done" : `${b.built}/${b.total}`}
+                    {b.soon ? "Soon" : done ? "✓ done" : `${b.built}/${b.total}`}
                   </span>
                 </span>
                 {/* Always-visible label naming what the structure is (the subdomain + its archetype). */}
                 <span className="pointer-events-none mt-1 max-w-[150px] rounded-md border border-[#7adcf2]/25 bg-[#04121d]/85 px-2 py-0.5 text-center leading-tight shadow-sm backdrop-blur-sm">
                   <span className="block text-[11px] font-semibold text-frost">{b.sub.name}</span>
-                  <span className="block text-[9px] uppercase tracking-[0.12em] text-[#8fb6c6]">{b.locked ? "Subscribe to unlock" : b.label}</span>
+                  <span className="block text-[9px] uppercase tracking-[0.12em] text-[#8fb6c6]">{b.soon ? "Coming soon" : b.label}</span>
                 </span>
-              </Link>
+              </>
+            );
+            const cls = "group absolute z-10 flex -translate-x-1/2 -translate-y-full flex-col items-center";
+            // Nothing to open yet, so a "coming soon" building isn't a link.
+            return b.soon ? (
+              <div key={b.sub.slug} className={cls} style={place}>{marker}</div>
+            ) : (
+              <Link key={b.sub.slug} href={href} className={cls} style={place}>{marker}</Link>
             );
           })}
 
@@ -845,11 +850,8 @@ export function NivaraColony({ justBuilt }: { justBuilt?: string } = {}) {
                   <>
                     Finish a topic in <b className="font-semibold text-[#d8faff]">{nextBuilding.sub.name}</b> to raise the next part of its structure.
                   </>
-                ) : buildings.some((b) => b.locked) ? (
-                  <>
-                    Every unlocked structure here is online.{" "}
-                    <Link href="/pricing" className="font-semibold text-[#d8faff] underline underline-offset-2">Subscribe to unlock</Link> the rest of {area}.
-                  </>
+                ) : buildings.some((b) => b.ready < b.total) ? (
+                  <>You&apos;ve finished every lesson written so far in <b className="font-semibold text-[#d8faff]">{area}</b>. More are coming.</>
                 ) : (
                   <>Every structure in <b className="font-semibold text-[#d8faff]">{area}</b> is online — this district is complete.</>
                 )}

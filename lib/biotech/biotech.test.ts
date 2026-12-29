@@ -177,3 +177,11 @@ describe("labs agree with the lessons they sit in", () => {
     expect([AA, Aa, aa].map((x) => Math.round(x * 100))).toEqual([81, 18, 1]);
   });
 });
+
+describe("everything is free", () => {
+  it("opens every topic that has a lesson, and marks the rest as not written", () => {
+    const written = new Set<string>([...CONCEPT_ORDER, ...Object.keys(TOPIC_LESSONS), ...topics.map((t) => t.slug)]);
+    const wrong = SUBDOMAINS.flatMap((s) => s.topics).filter((t) => t.hasLesson !== written.has(t.slug));
+    expect(wrong.map((t) => t.slug)).toEqual([]);
+  });
+});

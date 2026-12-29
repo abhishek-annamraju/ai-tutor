@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { CREDIT_RULES, computeBalance, useCreditsStore } from "@/lib/credits";
-import { CREDITS_PER_RUPEE, creditsToRupees } from "@/lib/pricing";
 import { useHasMounted } from "@/lib/useHasMounted";
 
 /**
  * Persistent Discovery Credits indicator for the nav: a pill showing the balance that opens a panel
- * (balance, ≈₹ value, progress toward the next ₹1, how credits are earned, recent transactions).
+ * (balance, how credits are earned, recent activity).
  * Mount-gated for SSR safety and rehydrated on cross-tab storage changes.
  */
 export function CreditsIndicator() {
@@ -41,9 +39,6 @@ export function CreditsIndicator() {
   }, [open]);
 
   const balance = mounted ? computeBalance(transactions) : 0;
-  const rupees = creditsToRupees(balance);
-  const toNext = CREDITS_PER_RUPEE - (balance % CREDITS_PER_RUPEE || CREDITS_PER_RUPEE); // credits until next ₹1
-  const progressPct = ((balance % CREDITS_PER_RUPEE) / CREDITS_PER_RUPEE) * 100;
   const recent = [...transactions].slice(-6).reverse();
 
   return (
@@ -69,22 +64,8 @@ export function CreditsIndicator() {
         >
           <div className="border-b border-border p-4">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Discovery Credits</p>
-            <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-3xl font-semibold text-foreground">◈ {balance}</span>
-              <span className="text-sm text-muted">≈ ₹{rupees}</span>
-            </div>
-            <div className="mt-3">
-              <div className="flex justify-between text-[11px] text-muted">
-                <span>Progress to next ₹1</span>
-                <span>{toNext} credit{toNext === 1 ? "" : "s"} to go</span>
-              </div>
-              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-surface-2">
-                <div className="h-full rounded-full bg-accent transition-[width] duration-500" style={{ width: `${progressPct}%` }} />
-              </div>
-            </div>
-            <Link href="/pricing" onClick={() => setOpen(false)} className="mt-3 inline-block text-xs font-semibold text-accent hover:underline">
-              Redeem on a plan → (up to 50% off)
-            </Link>
+            <p className="mt-1 text-3xl font-semibold text-foreground">◈ {balance}</p>
+            <p className="mt-1 text-xs text-muted">A running count of what you&apos;ve learned. Every lesson is free.</p>
           </div>
 
           <div className="border-b border-border p-4">

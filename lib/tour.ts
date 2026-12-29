@@ -76,18 +76,11 @@ export const TOUR_STEPS: TourStep[] = [
     anchor: '[data-tour="nav-interview"]',
   },
   {
-    path: "/pricing",
+    path: "/",
     emotion: "love",
     title: "Discovery Credits ◈",
-    text: "You earn Discovery Credits (up here) just by learning — challenges, sub-domains, and checkpoints all pay out.",
+    text: "Every lesson here is free. You earn Discovery Credits (up here) as you learn: topics, challenges and checkpoints all add up, so you can see how far you've come.",
     anchor: '[data-tour="credits"]',
-  },
-  {
-    path: "/pricing",
-    emotion: "idea",
-    title: "Unlock more",
-    text: "Redeem your credits for up to 50% off, or unlock more tracks here. Credits never make it free — but they help a lot.",
-    anchor: '[data-tour="pricing"]',
   },
   {
     path: "/",

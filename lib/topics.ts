@@ -22,12 +22,10 @@ export type Subdomain = {
   /** the curriculum track this subdomain belongs to (its district on the World map). */
   track: string;
   topics: SubTopic[];
-  /** true for subdomains gated behind a subscription — shown but not learnable until unlocked. */
-  locked?: boolean;
 };
 
 const T = (id: number, title: string, slug: string): SubTopic => ({ id, title, slug, hasLesson: true });
-/** A topic inside a locked subdomain: shown in the structure but not yet learnable. */
+/** A topic whose lesson isn't written yet: shown in the structure, but there's nothing to open. */
 const LT = (id: number, title: string, slug: string): SubTopic => ({ id, title, slug, hasLesson: false });
 
 const TRACK = "Mathematics for ML & DL";
@@ -313,7 +311,7 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     ],
   },
   // ————————————————————————————— Deep Learning Foundations —————————————————————————————
-  // First two subdomains are fully built; the rest are locked behind a subscription.
+  // First two subdomains are fully written; most lessons in the rest are still to come.
   {
     name: "Neural Network Basics",
     slug: "neural-network-basics",
@@ -352,25 +350,23 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Optimization (DL)",
     slug: "dl-optimization",
     track: DLF,
-    locked: true,
     topics: [
       LT(181, "Gradient Descent", "dl-gradient-descent"),
-      LT(182, "Stochastic Gradient Descent", "stochastic-gradient-descent"),
-      LT(183, "Mini-Batch Gradient Descent", "mini-batch-gradient-descent"),
-      LT(184, "Momentum", "momentum"),
-      LT(185, "Nesterov Momentum", "nesterov-momentum"),
+      T(182, "Stochastic Gradient Descent", "stochastic-gradient-descent"),
+      T(183, "Mini-Batch Gradient Descent", "mini-batch-gradient-descent"),
+      T(184, "Momentum", "momentum"),
+      T(185, "Nesterov Momentum", "nesterov-momentum"),
       LT(186, "AdaGrad", "adagrad"),
-      LT(187, "RMSProp", "rmsprop"),
-      LT(188, "Adam", "adam"),
-      LT(189, "AdamW", "adamw"),
-      LT(190, "Learning Rate Scheduling", "learning-rate-scheduling"),
+      T(187, "RMSProp", "rmsprop"),
+      T(188, "Adam", "adam"),
+      T(189, "AdamW", "adamw"),
+      T(190, "Learning Rate Scheduling", "learning-rate-scheduling"),
     ],
   },
   {
     name: "Training Dynamics",
     slug: "training-dynamics",
     track: DLF,
-    locked: true,
     topics: [
       LT(191, "Weight Initialization", "weight-initialization"),
       LT(192, "Xavier Initialization", "xavier-initialization"),
@@ -388,7 +384,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Regularization",
     slug: "regularization",
     track: DLF,
-    locked: true,
     topics: [
       LT(201, "L1 Regularization", "l1-regularization"),
       LT(202, "L2 Regularization", "l2-regularization"),
@@ -406,7 +401,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Normalization",
     slug: "normalization",
     track: DLF,
-    locked: true,
     topics: [
       LT(211, "Batch Normalization", "batch-normalization"),
       LT(212, "Layer Normalization", "layer-normalization"),
@@ -424,7 +418,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Loss Functions (DL)",
     slug: "dl-loss-functions",
     track: DLF,
-    locked: true,
     topics: [
       LT(221, "Mean Squared Error", "mean-squared-error"),
       LT(222, "Mean Absolute Error", "mean-absolute-error"),
@@ -442,7 +435,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Representation Learning",
     slug: "representation-learning",
     track: DLF,
-    locked: true,
     topics: [
       LT(231, "Embeddings", "embeddings"),
       LT(232, "Autoencoders", "autoencoders"),
@@ -460,7 +452,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Training Infrastructure",
     slug: "training-infrastructure",
     track: DLF,
-    locked: true,
     topics: [
       LT(241, "GPU Training", "gpu-training"),
       LT(242, "Mixed Precision Training", "mixed-precision-training"),
@@ -471,14 +462,13 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
       LT(247, "Checkpoint Averaging", "checkpoint-averaging"),
       LT(248, "Learning Rate Warmup", "learning-rate-warmup"),
       LT(249, "Curriculum Learning", "curriculum-learning"),
-      LT(250, "Hyperparameter Tuning", "hyperparameter-tuning"),
+      T(250, "Hyperparameter Tuning", "hyperparameter-tuning"),
     ],
   },
   {
     name: "Modern Deep Learning",
     slug: "modern-deep-learning",
     track: DLF,
-    locked: true,
     topics: [
       LT(251, "Residual Connections", "residual-connections"),
       LT(252, "Skip Connections", "skip-connections"),
@@ -493,7 +483,7 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     ],
   },
   // ————————————————————————————— CNN & Computer Vision —————————————————————————————
-  // First two subdomains built; the rest are locked behind a subscription.
+  // First two subdomains are fully written; most lessons in the rest are still to come.
   {
     name: "CNN Fundamentals",
     slug: "cnn-fundamentals",
@@ -532,7 +522,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "CNN Architectures",
     slug: "cnn-architectures",
     track: CV,
-    locked: true,
     topics: [
       LT(281, "LeNet", "cv-lenet"),
       LT(282, "AlexNet", "cv-alexnet"),
@@ -560,7 +549,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Image Classification",
     slug: "image-classification",
     track: CV,
-    locked: true,
     topics: [
       LT(301, "ImageNet", "cv-imagenet"),
       LT(302, "Transfer Learning", "cv-transfer-learning"),
@@ -578,7 +566,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Object Detection",
     slug: "object-detection",
     track: CV,
-    locked: true,
     topics: [
       LT(311, "R-CNN", "cv-rcnn"),
       LT(312, "Fast R-CNN", "cv-fast-rcnn"),
@@ -601,7 +588,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Segmentation",
     slug: "segmentation",
     track: CV,
-    locked: true,
     topics: [
       LT(326, "Semantic Segmentation", "cv-semantic-segmentation"),
       LT(327, "Instance Segmentation", "cv-instance-segmentation"),
@@ -619,7 +605,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Visual Representation Learning",
     slug: "cv-representation-learning",
     track: CV,
-    locked: true,
     topics: [
       LT(336, "Contrastive Learning", "cv-contrastive-learning"),
       LT(337, "SimCLR", "cv-simclr"),
@@ -637,7 +622,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Video Understanding",
     slug: "video-understanding",
     track: CV,
-    locked: true,
     topics: [
       LT(346, "Action Recognition", "cv-action-recognition"),
       LT(347, "Temporal Modeling", "cv-temporal-modeling"),
@@ -650,7 +634,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Vision Applications",
     slug: "vision-applications",
     track: CV,
-    locked: true,
     topics: [
       LT(351, "Medical Imaging", "cv-medical-imaging"),
       LT(352, "Radiology AI", "cv-radiology-ai"),
@@ -665,7 +648,7 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     ],
   },
   // ————————————————————————————— NLP & Language Models —————————————————————————————
-  // First two subdomains built; the rest are locked behind a subscription.
+  // First two subdomains are fully written; most lessons in the rest are still to come.
   {
     name: "Text Processing",
     slug: "text-processing",
@@ -704,7 +687,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Word Embeddings",
     slug: "word-embeddings",
     track: NLP,
-    locked: true,
     topics: [
       LT(381, "Word2Vec CBOW", "nlp-word2vec-cbow"),
       LT(382, "Word2Vec Skip-Gram", "nlp-word2vec-skipgram"),
@@ -722,7 +704,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Sequence Models",
     slug: "sequence-models",
     track: NLP,
-    locked: true,
     topics: [
       LT(391, "Markov Models", "nlp-markov-models"),
       LT(392, "Hidden Markov Models", "nlp-hidden-markov-models"),
@@ -740,7 +721,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Attention",
     slug: "attention",
     track: NLP,
-    locked: true,
     topics: [
       LT(401, "Attention Mechanism", "nlp-attention-mechanism"),
       LT(402, "Bahdanau Attention", "nlp-bahdanau-attention"),
@@ -758,7 +738,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Transformers",
     slug: "transformers",
     track: NLP,
-    locked: true,
     topics: [
       LT(411, "Transformer Architecture", "nlp-transformer-architecture"),
       LT(412, "Encoder Stack", "nlp-encoder-stack"),
@@ -776,7 +755,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "BERT Family",
     slug: "bert-family",
     track: NLP,
-    locked: true,
     topics: [
       LT(421, "BERT", "nlp-bert"),
       LT(422, "RoBERTa", "nlp-roberta"),
@@ -794,7 +772,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Generative Models",
     slug: "generative-models",
     track: NLP,
-    locked: true,
     topics: [
       LT(431, "GPT-1", "nlp-gpt-1"),
       LT(432, "GPT-2", "nlp-gpt-2"),
@@ -812,7 +789,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Open Models",
     slug: "open-models",
     track: NLP,
-    locked: true,
     topics: [
       LT(441, "Llama", "nlp-llama"),
       LT(442, "Llama 2", "nlp-llama-2"),
@@ -830,7 +806,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Modern LLM Concepts",
     slug: "modern-llm-concepts",
     track: NLP,
-    locked: true,
     topics: [
       LT(451, "Context Window", "nlp-context-window"),
       LT(452, "KV Cache", "nlp-kv-cache"),
@@ -883,7 +858,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Supervised Fine-Tuning",
     slug: "supervised-fine-tuning",
     track: GEN,
-    locked: true,
     topics: [
       LT(481, "SFT Dataset Creation", "genai-sft-dataset-creation"),
       LT(482, "Instruction Datasets", "genai-instruction-datasets"),
@@ -901,7 +875,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Alignment",
     slug: "alignment",
     track: GEN,
-    locked: true,
     topics: [
       LT(491, "RLHF", "genai-rlhf"),
       LT(492, "Reward Models", "genai-reward-models"),
@@ -919,7 +892,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Parameter Efficient Fine-Tuning",
     slug: "peft",
     track: GEN,
-    locked: true,
     topics: [
       LT(501, "LoRA", "genai-lora"),
       LT(502, "QLoRA", "genai-qlora"),
@@ -937,7 +909,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Model Compression",
     slug: "model-compression",
     track: GEN,
-    locked: true,
     topics: [
       LT(511, "Quantization Fundamentals", "genai-quantization-fundamentals"),
       LT(512, "INT8 Quantization", "genai-int8-quantization"),
@@ -955,7 +926,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Inference Engineering",
     slug: "inference-engineering",
     track: GEN,
-    locked: true,
     topics: [
       LT(521, "KV Cache", "genai-kv-cache"),
       LT(522, "Paged Attention", "genai-paged-attention"),
@@ -973,7 +943,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Reasoning & Planning",
     slug: "reasoning-planning",
     track: GEN,
-    locked: true,
     topics: [
       LT(531, "Chain of Thought", "genai-chain-of-thought"),
       LT(532, "Self-Consistency", "genai-self-consistency"),
@@ -991,7 +960,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "LLM Architectures",
     slug: "llm-architectures",
     track: GEN,
-    locked: true,
     topics: [
       LT(541, "Mixture of Experts", "genai-mixture-of-experts"),
       LT(542, "Sparse MoE", "genai-sparse-moe"),
@@ -1009,7 +977,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Evaluation & Safety",
     slug: "evaluation-safety",
     track: GEN,
-    locked: true,
     topics: [
       LT(551, "LLM Evaluation", "genai-llm-evaluation"),
       LT(552, "Benchmarking", "genai-benchmarking"),
@@ -1062,7 +1029,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Chunking",
     slug: "chunking",
     track: RAG,
-    locked: true,
     topics: [
       LT(581, "Fixed Chunking", "rag-fixed-chunking"),
       LT(582, "Sliding Window Chunking", "rag-sliding-window-chunking"),
@@ -1080,7 +1046,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Embeddings (RAG)",
     slug: "rag-embeddings",
     track: RAG,
-    locked: true,
     topics: [
       LT(591, "Text Embeddings", "rag-text-embeddings"),
       LT(592, "Sentence Embeddings", "rag-sentence-embeddings"),
@@ -1098,7 +1063,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Vector Databases",
     slug: "vector-databases",
     track: RAG,
-    locked: true,
     topics: [
       LT(601, "ChromaDB", "rag-chromadb"),
       LT(602, "Pinecone", "rag-pinecone"),
@@ -1116,7 +1080,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Retrieval",
     slug: "retrieval",
     track: RAG,
-    locked: true,
     topics: [
       LT(611, "Dense Retrieval", "rag-dense-retrieval"),
       LT(612, "Sparse Retrieval", "rag-sparse-retrieval"),
@@ -1134,7 +1097,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Reranking",
     slug: "reranking",
     track: RAG,
-    locked: true,
     topics: [
       LT(621, "Cross Encoders", "rag-cross-encoders"),
       LT(622, "BGE Reranker", "rag-bge-reranker"),
@@ -1152,7 +1114,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Advanced RAG",
     slug: "advanced-rag",
     track: RAG,
-    locked: true,
     topics: [
       LT(631, "GraphRAG", "rag-graphrag"),
       LT(632, "RAPTOR", "rag-raptor"),
@@ -1170,7 +1131,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Knowledge Graphs",
     slug: "knowledge-graphs",
     track: RAG,
-    locked: true,
     topics: [
       LT(641, "Knowledge Graph Basics", "rag-kg-basics"),
       LT(642, "Ontologies", "rag-ontologies"),
@@ -1188,7 +1148,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Production RAG",
     slug: "production-rag",
     track: RAG,
-    locked: true,
     topics: [
       LT(651, "RAG Observability", "rag-observability"),
       LT(652, "RAG Monitoring", "rag-monitoring"),
@@ -1203,7 +1162,7 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     ],
   },
   // ————— Agent Engineering —————
-  // First two subdomains are fully built; the rest are locked behind a subscription.
+  // First two subdomains are fully written; most lessons in the rest are still to come.
   {
     name: "Agent Foundations",
     slug: "agent-foundations",
@@ -1242,7 +1201,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Planning",
     slug: "agent-planning",
     track: AGENT,
-    locked: true,
     topics: [
       LT(681, "Task Decomposition", "agent-task-decomposition"),
       LT(682, "Goal Decomposition", "agent-goal-decomposition"),
@@ -1260,7 +1218,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Memory",
     slug: "agent-memory",
     track: AGENT,
-    locked: true,
     topics: [
       LT(691, "Short-Term Memory", "agent-short-term-memory"),
       LT(692, "Long-Term Memory", "agent-long-term-memory"),
@@ -1278,7 +1235,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Tool Use",
     slug: "agent-tool-use",
     track: AGENT,
-    locked: true,
     topics: [
       LT(701, "Function Calling", "agent-function-calling"),
       LT(702, "Tool Selection", "agent-tool-selection"),
@@ -1296,7 +1252,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Reflection",
     slug: "agent-reflection",
     track: AGENT,
-    locked: true,
     topics: [
       LT(711, "Self-Reflection", "agent-self-reflection"),
       LT(712, "Critic Models", "agent-critic-models"),
@@ -1314,7 +1269,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Multi-Agent Systems",
     slug: "agent-multi-agent-systems",
     track: AGENT,
-    locked: true,
     topics: [
       LT(721, "Multi-Agent Architectures", "agent-multi-agent-architectures"),
       LT(722, "Agent Communication", "agent-agent-communication"),
@@ -1332,7 +1286,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Frameworks",
     slug: "agent-frameworks",
     track: AGENT,
-    locked: true,
     topics: [
       LT(731, "LangGraph", "agent-langgraph"),
       LT(732, "AutoGen", "agent-autogen"),
@@ -1350,7 +1303,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Evaluation",
     slug: "agent-evaluation",
     track: AGENT,
-    locked: true,
     topics: [
       LT(741, "Agent Benchmarks", "agent-agent-benchmarks"),
       LT(742, "Task Success Metrics", "agent-task-success-metrics"),
@@ -1368,7 +1320,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Production Systems",
     slug: "agent-production-systems",
     track: AGENT,
-    locked: true,
     topics: [
       LT(751, "Agent Monitoring", "agent-agent-monitoring"),
       LT(752, "Agent Logging", "agent-agent-logging"),
@@ -1383,7 +1334,7 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     ],
   },
   // ————— LLMOps —————
-  // First two subdomains are fully built; the rest are locked behind a subscription.
+  // First two subdomains are fully written; most lessons in the rest are still to come.
   {
     name: "LLMOps Foundations",
     slug: "llmops-foundations",
@@ -1422,7 +1373,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Evaluation",
     slug: "llmops-evaluation",
     track: LLMOPS,
-    locked: true,
     topics: [
       LT(781, "LLM Evaluation Frameworks", "llmops-llm-evaluation-frameworks"),
       LT(782, "Human Evaluation", "llmops-human-evaluation"),
@@ -1440,7 +1390,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Observability",
     slug: "llmops-observability",
     track: LLMOPS,
-    locked: true,
     topics: [
       LT(791, "Request Logging", "llmops-request-logging"),
       LT(792, "Prompt Logging", "llmops-prompt-logging"),
@@ -1458,7 +1407,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Hallucination Management",
     slug: "llmops-hallucination-management",
     track: LLMOPS,
-    locked: true,
     topics: [
       LT(801, "Hallucination Detection", "llmops-hallucination-detection"),
       LT(802, "Hallucination Prevention", "llmops-hallucination-prevention"),
@@ -1476,7 +1424,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Safety & Security",
     slug: "llmops-safety-and-security",
     track: LLMOPS,
-    locked: true,
     topics: [
       LT(811, "Prompt Injection", "llmops-prompt-injection"),
       LT(812, "Jailbreak Attacks", "llmops-jailbreak-attacks"),
@@ -1494,7 +1441,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Cost Optimization",
     slug: "llmops-cost-optimization",
     track: LLMOPS,
-    locked: true,
     topics: [
       LT(821, "Token Economics", "llmops-token-economics"),
       LT(822, "Token Budgeting", "llmops-token-budgeting"),
@@ -1512,7 +1458,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Deployment",
     slug: "llmops-deployment",
     track: LLMOPS,
-    locked: true,
     topics: [
       LT(831, "Model Deployment", "llmops-model-deployment"),
       LT(832, "Canary Releases", "llmops-canary-releases"),
@@ -1530,7 +1475,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Tools & Platforms",
     slug: "llmops-tools-and-platforms",
     track: LLMOPS,
-    locked: true,
     topics: [
       LT(841, "LangSmith", "llmops-langsmith"),
       LT(842, "Arize Phoenix", "llmops-arize-phoenix"),
@@ -1548,7 +1492,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Production Systems",
     slug: "llmops-production-systems",
     track: LLMOPS,
-    locked: true,
     topics: [
       LT(851, "Enterprise LLM Platforms", "llmops-enterprise-llm-platforms"),
       LT(852, "Multi-Model Systems", "llmops-multi-model-systems"),
@@ -1563,7 +1506,7 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     ],
   },
   // ————— MLOps —————
-  // First two subdomains are fully built; the rest are locked behind a subscription.
+  // First two subdomains are fully written; most lessons in the rest are still to come.
   {
     name: "MLOps Foundations",
     slug: "mlops-foundations",
@@ -1602,7 +1545,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Feature Engineering",
     slug: "mlops-feature-engineering",
     track: MLOPS,
-    locked: true,
     topics: [
       LT(881, "Feature Stores", "mlops-feature-stores"),
       LT(882, "Offline Features", "mlops-offline-features"),
@@ -1620,7 +1562,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Experimentation",
     slug: "mlops-experimentation",
     track: MLOPS,
-    locked: true,
     topics: [
       LT(891, "Experiment Tracking", "mlops-experiment-tracking"),
       LT(892, "Hyperparameter Tracking", "mlops-hyperparameter-tracking"),
@@ -1638,7 +1579,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Training Pipelines",
     slug: "mlops-training-pipelines",
     track: MLOPS,
-    locked: true,
     topics: [
       LT(901, "Training Orchestration", "mlops-training-orchestration"),
       LT(902, "Distributed Training", "mlops-distributed-training"),
@@ -1656,7 +1596,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Model Deployment",
     slug: "mlops-model-deployment",
     track: MLOPS,
-    locked: true,
     topics: [
       LT(911, "Model Packaging", "mlops-model-packaging"),
       LT(912, "Model Serving", "mlops-model-serving"),
@@ -1674,7 +1613,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Monitoring",
     slug: "mlops-monitoring",
     track: MLOPS,
-    locked: true,
     topics: [
       LT(921, "Model Monitoring", "mlops-model-monitoring"),
       LT(922, "Data Drift Detection", "mlops-data-drift-detection"),
@@ -1692,7 +1630,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "CI/CD for ML",
     slug: "mlops-ci-cd-for-ml",
     track: MLOPS,
-    locked: true,
     topics: [
       LT(931, "Continuous Integration", "mlops-continuous-integration"),
       LT(932, "Continuous Delivery", "mlops-continuous-delivery"),
@@ -1710,7 +1647,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Tools & Platforms",
     slug: "mlops-tools-and-platforms",
     track: MLOPS,
-    locked: true,
     topics: [
       LT(941, "MLflow", "mlops-mlflow"),
       LT(942, "Kubeflow", "mlops-kubeflow"),
@@ -1728,7 +1664,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Production Systems",
     slug: "mlops-production-systems",
     track: MLOPS,
-    locked: true,
     topics: [
       LT(951, "Model Registry Architecture", "mlops-model-registry-architecture"),
       LT(952, "Feature Store Architecture", "mlops-feature-store-architecture"),
@@ -1743,7 +1678,7 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     ],
   },
   // ————— AI Infrastructure —————
-  // First two subdomains are fully built; the rest are locked behind a subscription.
+  // First two subdomains are fully written; most lessons in the rest are still to come.
   {
     name: "Compute Foundations",
     slug: "compute-foundations",
@@ -1782,7 +1717,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Model Training",
     slug: "aiinfra-model-training",
     track: AIINFRA,
-    locked: true,
     topics: [
       LT(981, "Data Parallelism", "aiinfra-data-parallelism"),
       LT(982, "Model Parallelism", "aiinfra-model-parallelism"),
@@ -1800,7 +1734,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Inference Systems",
     slug: "aiinfra-inference-systems",
     track: AIINFRA,
-    locked: true,
     topics: [
       LT(991, "Model Serving", "aiinfra-model-serving"),
       LT(992, "Batch Inference", "aiinfra-batch-inference"),
@@ -1818,7 +1751,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "LLM Inference",
     slug: "aiinfra-llm-inference",
     track: AIINFRA,
-    locked: true,
     topics: [
       LT(1001, "KV Cache", "aiinfra-kv-cache"),
       LT(1002, "Paged Attention", "aiinfra-paged-attention"),
@@ -1836,7 +1768,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Model Compression",
     slug: "aiinfra-model-compression",
     track: AIINFRA,
-    locked: true,
     topics: [
       LT(1011, "Quantization", "aiinfra-quantization"),
       LT(1012, "INT8 Quantization", "aiinfra-int8-quantization"),
@@ -1854,7 +1785,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Serving Frameworks",
     slug: "aiinfra-serving-frameworks",
     track: AIINFRA,
-    locked: true,
     topics: [
       LT(1021, "vLLM", "aiinfra-vllm"),
       LT(1022, "SGLang", "aiinfra-sglang"),
@@ -1872,7 +1802,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Containers & Orchestration",
     slug: "aiinfra-containers-and-orchestration",
     track: AIINFRA,
-    locked: true,
     topics: [
       LT(1031, "Docker", "aiinfra-docker"),
       LT(1032, "Kubernetes", "aiinfra-kubernetes"),
@@ -1890,7 +1819,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Cloud AI Platforms",
     slug: "aiinfra-cloud-ai-platforms",
     track: AIINFRA,
-    locked: true,
     topics: [
       LT(1041, "AWS SageMaker", "aiinfra-aws-sagemaker"),
       LT(1042, "Google Vertex AI", "aiinfra-google-vertex-ai"),
@@ -1908,7 +1836,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Observability & Reliability",
     slug: "aiinfra-observability-and-reliability",
     track: AIINFRA,
-    locked: true,
     topics: [
       LT(1051, "OpenTelemetry", "aiinfra-opentelemetry"),
       LT(1052, "Distributed Tracing", "aiinfra-distributed-tracing"),
@@ -1923,7 +1850,7 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     ],
   },
   // ————— Multimodal AI —————
-  // First two subdomains are fully built; the rest are locked behind a subscription.
+  // First two subdomains are fully written; most lessons in the rest are still to come.
   {
     name: "Foundations",
     slug: "foundations",
@@ -1962,7 +1889,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Vision Models",
     slug: "mmai-vision-models",
     track: MMAI,
-    locked: true,
     topics: [
       LT(1281, "CLIP", "mmai-clip"),
       LT(1282, "OpenCLIP", "mmai-openclip"),
@@ -1980,7 +1906,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Multimodal LLMs",
     slug: "mmai-multimodal-llms",
     track: MMAI,
-    locked: true,
     topics: [
       LT(1291, "GPT-4V", "mmai-gpt-4v"),
       LT(1292, "GPT-4o", "mmai-gpt-4o"),
@@ -1998,7 +1923,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Document Intelligence",
     slug: "mmai-document-intelligence",
     track: MMAI,
-    locked: true,
     topics: [
       LT(1301, "OCR Systems", "mmai-ocr-systems"),
       LT(1302, "Layout Analysis", "mmai-layout-analysis"),
@@ -2016,7 +1940,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Video Understanding",
     slug: "mmai-video-understanding",
     track: MMAI,
-    locked: true,
     topics: [
       LT(1311, "Video Representation Learning", "mmai-video-representation-learning"),
       LT(1312, "Action Recognition", "mmai-action-recognition"),
@@ -2034,7 +1957,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Audio AI",
     slug: "mmai-audio-ai",
     track: MMAI,
-    locked: true,
     topics: [
       LT(1321, "Speech Recognition", "mmai-speech-recognition"),
       LT(1322, "Automatic Speech Recognition (ASR)", "mmai-automatic-speech-recognition-asr"),
@@ -2052,7 +1974,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Image Generation",
     slug: "mmai-image-generation",
     track: MMAI,
-    locked: true,
     topics: [
       LT(1331, "GANs", "mmai-gans"),
       LT(1332, "StyleGAN", "mmai-stylegan"),
@@ -2070,7 +1991,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Embodied AI",
     slug: "mmai-embodied-ai",
     track: MMAI,
-    locked: true,
     topics: [
       LT(1341, "Vision-Language-Action Models", "mmai-vision-language-action-models"),
       LT(1342, "Robotics Foundation Models", "mmai-robotics-foundation-models"),
@@ -2088,7 +2008,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Applications",
     slug: "mmai-applications",
     track: MMAI,
-    locked: true,
     topics: [
       LT(1351, "Medical Imaging AI", "mmai-medical-imaging-ai"),
       LT(1352, "Digital Pathology AI", "mmai-digital-pathology-ai"),
@@ -2103,7 +2022,7 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     ],
   },
   // ————— AI Research Frontier —————
-  // First two subdomains are fully built; the rest are locked behind a subscription.
+  // First two subdomains are fully written; most lessons in the rest are still to come.
   {
     name: "Scaling Laws",
     slug: "scaling-laws-2",
@@ -2142,7 +2061,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Reasoning",
     slug: "airf-reasoning",
     track: AIRF,
-    locked: true,
     topics: [
       LT(1481, "Reasoning Models", "airf-reasoning-models"),
       LT(1482, "Deliberative Reasoning", "airf-deliberative-reasoning"),
@@ -2160,7 +2078,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "World Models",
     slug: "airf-world-models",
     track: AIRF,
-    locked: true,
     topics: [
       LT(1491, "World Models", "airf-world-models-2"),
       LT(1492, "Latent World Models", "airf-latent-world-models"),
@@ -2178,7 +2095,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Memory Systems",
     slug: "airf-memory-systems",
     track: AIRF,
-    locked: true,
     topics: [
       LT(1501, "Episodic Memory", "airf-episodic-memory"),
       LT(1502, "Semantic Memory", "airf-semantic-memory"),
@@ -2196,7 +2112,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Embodied AI",
     slug: "airf-embodied-ai",
     track: AIRF,
-    locked: true,
     topics: [
       LT(1511, "Embodied Intelligence", "airf-embodied-intelligence"),
       LT(1512, "Vision-Language-Action Models", "airf-vision-language-action-models"),
@@ -2214,7 +2129,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Scientific Discovery",
     slug: "airf-scientific-discovery",
     track: AIRF,
-    locked: true,
     topics: [
       LT(1521, "AI Scientists", "airf-ai-scientists"),
       LT(1522, "Research Agents", "airf-research-agents"),
@@ -2232,7 +2146,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "AGI Research",
     slug: "airf-agi-research",
     track: AIRF,
-    locked: true,
     topics: [
       LT(1531, "General Intelligence", "airf-general-intelligence"),
       LT(1532, "AGI Definitions", "airf-agi-definitions"),
@@ -2250,7 +2163,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Alignment & Safety",
     slug: "airf-alignment-and-safety",
     track: AIRF,
-    locked: true,
     topics: [
       LT(1541, "AI Alignment", "airf-ai-alignment"),
       LT(1542, "Constitutional AI", "airf-constitutional-ai"),
@@ -2268,7 +2180,6 @@ const AI_ML_SUBDOMAINS: Subdomain[] = [
     name: "Future Directions",
     slug: "airf-future-directions",
     track: AIRF,
-    locked: true,
     topics: [
       LT(1551, "Neuro-Symbolic AI", "airf-neuro-symbolic-ai"),
       LT(1552, "Multimodal Reasoning", "airf-multimodal-reasoning"),
@@ -2289,6 +2200,11 @@ export const SUBDOMAINS: Subdomain[] = [...AI_ML_SUBDOMAINS, ...BIOTECH_SUBDOMAI
 
 /** The tracks that have activated subdomain structures (for the World map to switch on). */
 export const STRUCTURE_TRACKS = new Set(SUBDOMAINS.map((s) => s.track));
+
+/** Everything is free; a subdomain with no written lesson yet is shown as "coming soon". */
+export function isComingSoon(s: Subdomain): boolean {
+  return !s.topics.some((t) => t.hasLesson);
+}
 
 export function subdomainsForTrack(track: string): Subdomain[] {
   return SUBDOMAINS.filter((s) => s.track === track);

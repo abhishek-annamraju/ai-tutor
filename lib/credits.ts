@@ -4,8 +4,8 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 
 /**
- * The Discovery Credits economy. Credits reward genuine learning progress and redeem for up to 50% of a
- * future purchase (see lib/pricing.ts). The pure reducers below are React-free and unit-tested; the
+ * The Discovery Credits economy. Credits count genuine learning progress. Every lesson is free, so there
+ * is currently nothing to redeem them on (lib/pricing.ts keeps the redemption maths). The pure reducers below are React-free and unit-tested; the
  * Zustand store wraps them and persists to localStorage. Every earn is idempotent via a persisted
  * `awarded` key set, so refreshes, repeat submissions, and already-completed content never double-pay.
  */
