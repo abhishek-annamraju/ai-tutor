@@ -32,7 +32,7 @@ function shuffle<T>(items: T[], rand: () => number): T[] {
 const firstLine = (s: string) => s.split("\n")[0].trim();
 
 /** Up to `n` other topics with distinct titles — from the subdomain first, then the rest of the track. */
-function neighbours(topic: QuizTopic, pools: QuizTopic[][], n: number, rand: () => number, ok = (_: QuizTopic) => true) {
+function neighbours(topic: QuizTopic, pools: QuizTopic[][], n: number, rand: () => number, ok: (t: QuizTopic) => boolean = () => true) {
   const picked: QuizTopic[] = [];
   const titles = new Set([topic.title]);
   for (const pool of pools) {
