@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
-import { isLearned, nextInTrack } from "@/lib/programs";
+import { isLearned, lastVisitedIn, nextInTrack } from "@/lib/programs";
 import { BIOTECH_TRACKS, getBiotechTrack } from "@/lib/biotech/topics";
 
 /** One track: every subdomain and topic in order, with what's learned and what's next. */
@@ -13,8 +13,7 @@ export function BiotechTrackView({ slug }: { slug: string }) {
   const mounted = useHasMounted();
   const stored = useMasteryStore((s) => s.concepts);
   const concepts = mounted ? stored : {};
-  const last = useMasteryStore((s) => s.lastConceptSlug);
-  const next = nextInTrack(track.name, concepts, mounted ? last : undefined);
+  const next = nextInTrack(track.name, concepts, lastVisitedIn("biotech", concepts));
   const count = (topics: { slug: string }[]) => topics.filter((t) => isLearned(concepts, t.slug)).length;
   const learned = count(track.topics);
   const following = BIOTECH_TRACKS[track.number];

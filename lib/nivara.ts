@@ -1,23 +1,8 @@
-import { STRUCTURE_TRACKS, findSubTopic, type Subdomain } from "@/lib/topics";
+import type { Subdomain } from "@/lib/topics";
 
 /** The world's fiction: a planet the learner awakens by mastering AI/ML, guided by the colony AI. */
 export const WORLD_NAME = "Nivara";
 export const TUTOR_NAME = "Niv";
-
-/**
- * The colony scene shows a single "area" — the track the learner is currently building. Each subdomain
- * in that track is one building, and each of its topics is one part of that building (see the colony
- * scene in components/home/NivaraColony.tsx and docs/STRUCTURE_SCALING.md).
- */
-export function getActiveArea(lastSlug?: string): string {
-  const tracks = [...STRUCTURE_TRACKS];
-  const fallback = tracks[0];
-  if (lastSlug) {
-    const found = findSubTopic(lastSlug);
-    if (found && STRUCTURE_TRACKS.has(found.subdomain.track)) return found.subdomain.track;
-  }
-  return fallback;
-}
 
 /** A building's silhouette family and accent colour, so the subdomains in an area read as distinct. */
 export type BuildingKind = "habitat" | "observatory" | "civic" | "solar" | "reactor" | "skyscraper";

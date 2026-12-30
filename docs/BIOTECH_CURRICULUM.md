@@ -22,3 +22,10 @@ above a `--- Simple version ---` line is shown as "Original study notes".
 - Labs (`lib/biotech/labs.ts`, `components/biotech/Labs.tsx`) are attached by topic id in `LAB_BY_TOPIC`.
 - Only ids and titles ship to the browser (`data/biotech-index.json`). Lesson text stays on the server.
 - Progress, colony, credits and cloud sync use the same stores as every other lesson.
+
+## Choosing a program
+
+After picking a planet, learners are asked what they want to learn (`components/onboarding/ProgramGate.tsx`),
+and the nav, home page, colony areas and tour then show only that program. The nav switch reopens the question.
+Opening a page that belongs to a program selects it (`programForPath` in `lib/programs.ts`), so add new
+top-level routes there. The choice is stored on the device (`lib/program-store.ts`); progress in both is kept.

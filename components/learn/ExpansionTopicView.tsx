@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Card, Pill } from "@/components/ui/Card";
@@ -27,6 +28,7 @@ import { AnalogyCard } from "@/components/analogy/AnalogyCard";
 export function ExpansionTopicView({ lesson }: { lesson: TopicLesson }) {
   const mounted = useHasMounted();
   const bump = useMasteryStore((s) => s.bump);
+  const visit = useMasteryStore((s) => s.visit);
   const mastery = useMasteryStore((s) => s.concepts[lesson.slug]);
   const completeSubdomain = useCreditsStore((s) => s.completeSubdomain);
   const completeTrack = useCreditsStore((s) => s.completeTrack);
@@ -40,6 +42,9 @@ export function ExpansionTopicView({ lesson }: { lesson: TopicLesson }) {
   const idx = siblings.findIndex((t) => t.slug === lesson.slug);
   const prev = idx > 0 ? siblings[idx - 1] : undefined;
   const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : undefined;
+
+  // Remember where the learner is, so Home and the colony resume here.
+  useEffect(() => visit(lesson.slug), [lesson.slug, visit]);
 
   const visualization = <TopicViz kind={lesson.viz} focus={lesson.focus} />;
 

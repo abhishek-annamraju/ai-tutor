@@ -3,6 +3,9 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { NivEmotion } from "@/components/ui/Niv";
+import { BIOTECH_TRACKS } from "@/lib/biotech/topics";
+import { useProgramStore } from "@/lib/program-store";
+import type { ProgramId } from "@/lib/programs";
 
 /**
  * A Niv-guided product tour. Steps span pages: each names the route it lives on (the guide navigates
@@ -18,7 +21,15 @@ export type TourStep = {
   anchor?: string;
 };
 
-export const TOUR_STEPS: TourStep[] = [
+const SWITCH_STEP: TourStep = {
+  path: "/",
+  emotion: "curious",
+  title: "Learn something else?",
+  text: "This shows what you're learning. Tap it to switch between AI & ML and Biotech anytime. Your progress in both is kept.",
+  anchor: '[data-tour="program"]',
+};
+
+const AI_ML_STEPS: TourStep[] = [
   {
     path: "/",
     emotion: "greeting",
@@ -82,6 +93,7 @@ export const TOUR_STEPS: TourStep[] = [
     text: "Every lesson here is free. You earn Discovery Credits (up here) as you learn: topics, challenges and checkpoints all add up, so you can see how far you've come.",
     anchor: '[data-tour="credits"]',
   },
+  SWITCH_STEP,
   {
     path: "/",
     emotion: "celebrate",
@@ -89,6 +101,37 @@ export const TOUR_STEPS: TourStep[] = [
     text: "That's the tour. Learn, earn credits, and bring {world} to life. Go build something, Explorer!",
   },
 ];
+
+/** The same tour for biotech, using its own pages. */
+const BIOTECH_STEPS: TourStep[] = [
+  AI_ML_STEPS[0],
+  AI_ML_STEPS[1],
+  {
+    path: "/",
+    emotion: "idea",
+    title: "Your progress",
+    text: "How far you've come in the whole program and in the track you're on. These fill as you learn.",
+    anchor: '[data-tour="stats"]',
+  },
+  AI_ML_STEPS[3],
+  {
+    path: `/learn/${BIOTECH_TRACKS[0].topics[0].slug}`,
+    emotion: "teaching",
+    title: "How a lesson works",
+    text: "Take a guess first, then uncover the topic one step at a time. Some lessons have a lab to play with. Two quick questions at the end help it stick.",
+    anchor: '[data-tour="lesson"]',
+  },
+  {
+    path: "/biotech",
+    emotion: "explore",
+    title: "All the tracks",
+    text: "Every biotech track lives here, from genes to running a biotech company. Search for any topic, or go in order.",
+    anchor: '[data-tour="nav-biotech"]',
+  },
+  ...AI_ML_STEPS.slice(-3), // credits, switching, finish
+];
+
+export const TOUR_STEPS: Record<ProgramId, TourStep[]> = { "ai-ml": AI_ML_STEPS, biotech: BIOTECH_STEPS };
 
 type TourState = {
   active: boolean;
@@ -112,7 +155,7 @@ export const useTour = create<TourState>()(
       start: () => set({ active: true, step: 0, seen: true }),
       next: () => {
         const { step } = get();
-        if (step >= TOUR_STEPS.length - 1) set({ active: false, step: 0 });
+        if (step >= TOUR_STEPS[useProgramStore.getState().program ?? "ai-ml"].length - 1) set({ active: false, step: 0 });
         else set({ step: step + 1 });
       },
       prev: () => set((s) => ({ step: Math.max(0, s.step - 1) })),

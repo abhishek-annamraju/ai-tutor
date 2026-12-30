@@ -6,15 +6,24 @@ import { clsx } from "clsx";
 import { PlanetToggle } from "@/components/ui/PlanetToggle";
 import { CreditsIndicator } from "@/components/credits/CreditsIndicator";
 import { AuthMenu } from "@/components/auth/AuthMenu";
+import { ProgramSwitch } from "@/components/ui/ProgramSwitch";
 import { useTour } from "@/lib/tour";
+import { useProgram } from "@/lib/program-store";
+import type { ProgramId } from "@/lib/programs";
 import { useHasMounted } from "@/lib/useHasMounted";
 
-const LINKS = [
-  { href: "/", label: "Home", tour: "nav-home" },
-  { href: "/biotech", label: "Biotech", tour: "nav-biotech" },
-  { href: "/challenge", label: "Challenges", tour: "nav-challenge" },
-  { href: "/interview", label: "Interview-Prep", tour: "nav-interview" },
-];
+// Each program only links to its own pages.
+const LINKS: Record<ProgramId, { href: string; label: string; tour: string }[]> = {
+  "ai-ml": [
+    { href: "/", label: "Home", tour: "nav-home" },
+    { href: "/challenge", label: "Challenges", tour: "nav-challenge" },
+    { href: "/interview", label: "Interview-Prep", tour: "nav-interview" },
+  ],
+  biotech: [
+    { href: "/", label: "Home", tour: "nav-home" },
+    { href: "/biotech", label: "All tracks", tour: "nav-biotech" },
+  ],
+};
 
 export default function NavBar() {
   const pathname = usePathname();
@@ -24,7 +33,8 @@ export default function NavBar() {
   const mounted = useHasMounted();
   const highlight = mounted && !seen; // first-run: draw attention to the tour
 
-  const links = LINKS.map((link) => {
+  const program = useProgram();
+  const links = LINKS[program].map((link) => {
     const active =
       link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
     return (
@@ -48,12 +58,15 @@ export default function NavBar() {
     <>
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 shrink-0">
-          <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 text-xs font-bold text-[#062430]">
-            LL
-          </span>
-          <span className="font-semibold tracking-tight max-sm:sr-only">Learning Lab</span>
-        </Link>
+        <div className="flex shrink-0 items-center gap-4">
+          <Link href="/" className="flex shrink-0 items-center gap-2 max-sm:hidden">
+            <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 text-xs font-bold text-[#062430]">
+              LL
+            </span>
+            <span className="font-semibold tracking-tight">Learning Lab</span>
+          </Link>
+          <ProgramSwitch className="flex" />
+        </div>
 
         <div className="flex min-w-0 items-center gap-2">
           <nav aria-label="Main" className="hidden items-center gap-1 text-sm lg:flex">{links}</nav>
@@ -98,13 +111,13 @@ export default function NavBar() {
             )}
           </div>
           <CreditsIndicator />
-          <PlanetToggle />
+          <div className="hidden lg:block"><PlanetToggle /></div>
           <AuthMenu />
         </div>
       </div>
     </header>
     {/* Phones and tablets: the links get their own row, which scrolls away with the page. */}
-    <nav aria-label="Main" className="flex items-center gap-1 overflow-x-auto border-b border-border/60 px-2 py-1.5 text-sm lg:hidden">{links}</nav>
+    <nav aria-label="Main" className="flex items-center gap-1 overflow-x-auto border-b border-border/60 px-2 py-1.5 text-sm lg:hidden">{links}<div className="ml-auto pl-2"><PlanetToggle /></div></nav>
     </>
   );
 }

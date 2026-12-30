@@ -118,7 +118,7 @@ export function BiotechLessonView({ lesson }: { lesson: BiotechLesson }) {
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="min-w-0 space-y-8">
+        <div data-tour="lesson" className="min-w-0 scroll-mt-32 space-y-8">
           {(!finishedReading || guess !== undefined) && (
             <section aria-label="Take a guess">
               {!started && <NivCoach emotion="thinking" text="Take your best guess. No wrong tries here." size={76} className="mb-5" />}

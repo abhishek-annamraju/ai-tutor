@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrowseLink } from "@/components/ui/BrowseLink";
 
 /** Themed 404 so a missing route reads as "not found" instead of a blank screen. */
 export default function NotFound() {
@@ -12,9 +13,9 @@ export default function NotFound() {
           <Link href="/" className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-[#062430] transition-transform hover:scale-[1.03]">
             Go home
           </Link>
-          <Link href="/library" className="rounded-full px-4 py-2 text-sm text-muted transition-colors hover:text-foreground">
+          <BrowseLink className="rounded-full px-4 py-2 text-sm text-muted transition-colors hover:text-foreground">
             Browse all topics
-          </Link>
+          </BrowseLink>
         </div>
       </div>
     </div>

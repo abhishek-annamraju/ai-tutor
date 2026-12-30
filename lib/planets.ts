@@ -1,3 +1,5 @@
+import type { ProgramId } from "@/lib/programs";
+
 /**
  * The learner picks a world to land on. Each planet is a full theme: its palette lives in
  * globals.css under `:root[data-planet="<id>"]`, and its fiction + backdrop assets live here.
@@ -14,8 +16,8 @@ export type PlanetDef = {
   tutor: string;
   /** One-line mood for the chooser card. */
   tagline: string;
-  /** Hero paragraph under "You've crash-landed on <name>." */
-  blurb: string;
+  /** Hero paragraph under "You've crash-landed on <name>.", per program. */
+  blurb: Record<ProgramId, string>;
   /** Fallback gradient painted behind every backdrop (and shown if a photo is missing). */
   gradient: string;
   hero: { image?: string };
@@ -34,8 +36,12 @@ export const PLANETS: Record<PlanetId, PlanetDef> = {
     emoji: "❄️",
     tutor: "Niv",
     tagline: "Frozen, silent, and waiting to be woken.",
-    blurb:
-      "A frozen, lifeless world — and the only way home is a working colony, every system of it running on AI & Machine Learning. Master 12 concepts, raise 12 structures, and bring Nivara to life.",
+    blurb: {
+      "ai-ml":
+        "A frozen, lifeless world — and the only way home is a working colony, every system of it running on AI & Machine Learning. Master 12 concepts, raise 12 structures, and bring Nivara to life.",
+      biotech:
+        "A frozen, lifeless world, and the only way home is a working colony, kept alive by what you learn about cells, genes and medicines. Every lesson raises one more part of it.",
+    },
     gradient: "linear-gradient(150deg, #071522 0%, #0e3348 46%, #285b70 78%, #3d91a8 100%)",
     hero: { image: "/nivara/hero.webp" },
     colony: { image: "/nivara/colony.webp" },
@@ -49,8 +55,12 @@ export const PLANETS: Record<PlanetId, PlanetDef> = {
     emoji: "🔴",
     tutor: "Niv",
     tagline: "Dust-red, sun-scorched, and yours to reclaim.",
-    blurb:
-      "A rust-red desert world under a pale sun — and the only way home is a working colony, every system of it running on AI & Machine Learning. Master 12 concepts, raise 12 structures, and bring Aeris to life.",
+    blurb: {
+      "ai-ml":
+        "A rust-red desert world under a pale sun — and the only way home is a working colony, every system of it running on AI & Machine Learning. Master 12 concepts, raise 12 structures, and bring Aeris to life.",
+      biotech:
+        "A rust-red desert world under a pale sun, and the only way home is a working colony, kept alive by what you learn about cells, genes and medicines. Every lesson raises one more part of it.",
+    },
     gradient: "linear-gradient(150deg, #0d0706 0%, #2a130c 44%, #7a2e1e 76%, #c5522d 100%)",
     hero: { image: "/aeris/hero.webp" },
     colony: { image: "/aeris/colony.webp" },

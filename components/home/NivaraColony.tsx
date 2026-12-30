@@ -2,16 +2,16 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { STRUCTURE_TRACKS, isComingSoon, subdomainsForTrack, type Subdomain } from "@/lib/topics";
-import { buildingLayout, buildingStyle, getActiveArea, type BuildingKind } from "@/lib/nivara";
+import { isComingSoon, subdomainsForTrack, type Subdomain } from "@/lib/topics";
+import { buildingLayout, buildingStyle, type BuildingKind } from "@/lib/nivara";
 import { masteryBuckets, useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useActivePlanet } from "@/lib/planet-store";
 import { PlanetBackdrop } from "@/components/ui/PlanetBackdrop";
 import { Niv } from "@/components/ui/Niv";
 import { TUTOR_NAME } from "@/lib/nivara";
-import { PROGRAMS, tracksInProgram } from "@/lib/programs";
-import { isBiotechTrack } from "@/lib/biotech/topics";
+import { PROGRAMS, activeTrack, tracksInProgram } from "@/lib/programs";
+import { useProgram } from "@/lib/program-store";
 
 // The scene composites over a photoreal panorama (2000×667) as its base layer; the SVG viewBox matches
 // the image so building and path coordinates map 1:1.
@@ -535,8 +535,7 @@ type BuildingData = {
  * The "Current area" control in the colony's top-left. Shows the active track and, when more than one
  * track is activated, lets the learner switch which area the colony scene renders — a dropdown listbox.
  */
-function AreaSwitcher({ area, onPick }: { area: string; onPick: (track: string) => void }) {
-  const tracks = [...STRUCTURE_TRACKS];
+function AreaSwitcher({ tracks, area, onPick }: { tracks: string[]; area: string; onPick: (track: string) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -603,34 +602,29 @@ function AreaSwitcher({ area, onPick }: { area: string; onPick: (track: string) 
           }}
           className={`absolute left-0 top-[calc(100%+6px)] max-h-[150px] lg:max-h-[250px] w-[min(78vw,300px)] overflow-y-auto overscroll-contain ${glass} py-1 shadow-lg`}
         >
-          {PROGRAMS.map((program) => (
-            <div key={program.id} role="group" aria-label={program.name}>
-              <p aria-hidden="true" className="sticky top-0 bg-[#091826] px-2.5 py-1.5 text-[11px] font-semibold text-[#7adcf2]">{program.name}</p>
-              {tracksInProgram(program.id).map((track) => {
-                const on = track === area;
-                return (
-                  <button
-                    key={track}
-                    type="button"
-                    role="option"
-                    aria-selected={on}
-                    onClick={() => {
-                      onPick(track);
-                      setOpen(false);
-                    }}
-                    className={`flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors focus:outline-none focus-visible:bg-[#7adcf2]/15 ${
-                      on ? "text-frost" : "text-[#b9d4de] hover:bg-[#7adcf2]/10 hover:text-frost"
-                    }`}
-                  >
-                    <svg viewBox="0 0 12 12" aria-hidden="true" className={`size-3 shrink-0 ${on ? "text-[#7adcf2]" : "text-transparent"}`}>
-                      <path d="M2.5 6.5 5 9l4.5-5.5" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    <span className="font-semibold">{track}</span>
-                  </button>
-                );
-              })}
-            </div>
-          ))}
+          {tracks.map((track) => {
+            const on = track === area;
+            return (
+              <button
+                key={track}
+                type="button"
+                role="option"
+                aria-selected={on}
+                onClick={() => {
+                  onPick(track);
+                  setOpen(false);
+                }}
+                className={`flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors focus:outline-none focus-visible:bg-[#7adcf2]/15 ${
+                  on ? "text-frost" : "text-[#b9d4de] hover:bg-[#7adcf2]/10 hover:text-frost"
+                }`}
+              >
+                <svg viewBox="0 0 12 12" aria-hidden="true" className={`size-3 shrink-0 ${on ? "text-[#7adcf2]" : "text-transparent"}`}>
+                  <path d="M2.5 6.5 5 9l4.5-5.5" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span className="font-semibold">{track}</span>
+              </button>
+            );
+          })}
         </div>
       )}
     </div>
@@ -640,14 +634,14 @@ function AreaSwitcher({ area, onPick }: { area: string; onPick: (track: string) 
 export function NivaraColony({ justBuilt }: { justBuilt?: string } = {}) {
   const mounted = useHasMounted();
   const concepts = useMasteryStore((s) => s.concepts);
-  const lastSlug = useMasteryStore((s) => s.lastConceptSlug);
+  const program = useProgram();
   const planet = useActivePlanet();
 
-  // The area follows the last-visited topic by default; a manual pick (via the switcher) overrides it
+  // The area follows the last lesson opened in the current program; a manual pick (via the switcher) overrides it
   // for this Home visit. Navigating to a /learn page remounts the panel and clears the pick, so opening
   // a topic still sets the persistent last-visited area.
   const [picked, setPicked] = useState<string | null>(null);
-  const area = picked ?? getActiveArea(mounted ? lastSlug : undefined);
+  const area = picked ?? activeTrack(program, mounted ? concepts : {});
   const subs = subdomainsForTrack(area);
   const layout = buildingLayout(subs.length);
 
@@ -765,12 +759,13 @@ export function NivaraColony({ justBuilt }: { justBuilt?: string } = {}) {
           {buildings.map((b) => {
             const isNext = nextBuilding?.sub.slug === b.sub.slug;
             const done = b.built >= b.total;
-            const href = b.nextSlug ? `/learn/${b.nextSlug}` : isBiotechTrack(area) ? "/biotech" : "/library";
+            const href = b.nextSlug ? `/learn/${b.nextSlug}` : PROGRAMS[program].browse;
             const place = {
               left: `${(b.pos.x / VIEW_W) * 100}%`,
               // Anchor above the structure's own apex (not its ground point) so the label clears the
               // building whatever its archetype/height. +6 scene units of breathing room.
-              top: `${((b.pos.y - (apexZ(b.kind, b.total) * b.pos.scale + 6)) / VIEW_H) * 100}%`,
+              // Never above the scene's top edge: the label itself is about 64px tall.
+              top: `max(66px, ${((b.pos.y - (apexZ(b.kind, b.total) * b.pos.scale + 6)) / VIEW_H) * 100}%)`,
             };
             const marker = (
               <>
@@ -810,7 +805,7 @@ export function NivaraColony({ justBuilt }: { justBuilt?: string } = {}) {
           })}
 
           {/* area switcher */}
-          <AreaSwitcher area={area} onPick={setPicked} />
+          <AreaSwitcher tracks={tracksInProgram(program)} area={area} onPick={setPicked} />
 
           {/* parts readout */}
           <div className="absolute right-3 top-3 z-10 hidden items-center gap-2.5 rounded-xl border border-[#7adcf2]/25 bg-[#091826]/60 px-3 py-2 backdrop-blur sm:flex">

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Niv } from "@/components/ui/Niv";
 import { TOUR_STEPS, useTour } from "@/lib/tour";
+import { useProgram } from "@/lib/program-store";
 import { useActivePlanet } from "@/lib/planet-store";
 
 type Rect = { top: number; left: number; width: number; height: number };
@@ -41,7 +42,8 @@ export function TutorGuide() {
   const [rect, setRect] = useState<Rect | null>(null);
   const elRef = useRef<Element | null>(null);
 
-  const current = TOUR_STEPS[step];
+  const steps = TOUR_STEPS[useProgram()];
+  const current = steps[step];
   const onStepPage = active && current && pathname === current.path;
 
   // Navigate to the step's page when needed.
@@ -115,7 +117,7 @@ export function TutorGuide() {
 
   if (!active || !current) return null;
 
-  const isLast = step === TOUR_STEPS.length - 1;
+  const isLast = step === steps.length - 1;
   const pad = 8;
   // Place the card opposite the anchor's vertical half so it never covers the highlight.
   const cardAtTop = rect ? rect.top > (typeof window !== "undefined" ? window.innerHeight : 800) * 0.55 : false;
@@ -157,7 +159,7 @@ export function TutorGuide() {
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-semibold text-foreground">{current.title}</p>
-                <span className="shrink-0 text-[11px] text-muted">{step + 1}/{TOUR_STEPS.length}</span>
+                <span className="shrink-0 text-[11px] text-muted">{step + 1}/{steps.length}</span>
               </div>
               <p className="mt-1 text-sm leading-snug text-muted">{current.text.replace(/\{world\}/g, planet.name)}</p>
               <div className="mt-3 flex items-center justify-between gap-2">

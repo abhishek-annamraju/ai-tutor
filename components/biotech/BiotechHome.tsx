@@ -6,9 +6,8 @@ import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
-import { isLearned, nextInTrack } from "@/lib/programs";
-import { BIOTECH_TOPIC_COUNT, BIOTECH_TRACKS, isBiotechSlug } from "@/lib/biotech/topics";
-import { findSubTopic } from "@/lib/topics";
+import { activeTrack, isLearned, lastVisitedIn, nextInProgram } from "@/lib/programs";
+import { BIOTECH_TOPIC_COUNT, BIOTECH_TRACKS } from "@/lib/biotech/topics";
 
 const MAX_RESULTS = 30;
 
@@ -16,17 +15,14 @@ const MAX_RESULTS = 30;
 export function BiotechHome() {
   const mounted = useHasMounted();
   const stored = useMasteryStore((s) => s.concepts);
-  const last = useMasteryStore((s) => s.lastConceptSlug);
   const [query, setQuery] = useState("");
 
   const concepts = useMemo(() => (mounted ? stored : {}), [mounted, stored]);
   const learned = (slugs: { slug: string }[]) => slugs.filter((t) => isLearned(concepts, t.slug)).length;
   const total = BIOTECH_TRACKS.reduce((n, t) => n + learned(t.topics), 0);
 
-  const lastTrack = mounted && last && isBiotechSlug(last) ? findSubTopic(last)?.subdomain.track : undefined;
-  const next =
-    (lastTrack && nextInTrack(lastTrack, concepts, last)) ||
-    BIOTECH_TRACKS.map((t) => nextInTrack(t.name, concepts)).find(Boolean);
+  const lastTrack = lastVisitedIn("biotech", concepts) && activeTrack("biotech", concepts);
+  const next = nextInProgram("biotech", concepts)?.topic;
 
   const q = query.trim().toLowerCase();
   const results = useMemo(

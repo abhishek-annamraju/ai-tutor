@@ -6,6 +6,7 @@ import { CelebrationToast } from "@/components/ui/CelebrationToast";
 import { CreditToast } from "@/components/credits/CreditToast";
 import { PlanetSync } from "@/components/ui/PlanetSync";
 import { PlanetGate } from "@/components/onboarding/PlanetGate";
+import { ProgramGate } from "@/components/onboarding/ProgramGate";
 import { TutorGuide } from "@/components/ui/TutorGuide";
 import { SyncProvider } from "@/components/sync/SyncProvider";
 import "./globals.css";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CelebrationToast />
         <CreditToast />
         <PlanetGate />
+        <ProgramGate />
         <TutorGuide />
       </body>
     </html>

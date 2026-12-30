@@ -40,9 +40,8 @@ export function PlanetGate() {
             Where do you want to land?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-muted">
-            Hi, I&apos;m <span className="font-semibold text-foreground">Niv</span> — your guide. Every path teaches the
-            same 12 AI &amp; ML concepts, so just pick the world you&apos;ll wake and rebuild. You can switch anytime
-            from the top bar.
+            Hi, I&apos;m <span className="font-semibold text-foreground">Niv</span>, your guide. Both worlds teach the
+            same lessons, so pick the one you&apos;d like to wake and rebuild. Next I&apos;ll ask what you want to learn.
           </p>
         </div>
 
