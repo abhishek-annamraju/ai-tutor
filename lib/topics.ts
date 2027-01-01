@@ -25,8 +25,6 @@ export type Subdomain = {
 };
 
 const T = (id: number, title: string, slug: string): SubTopic => ({ id, title, slug, hasLesson: true });
-/** A topic whose lesson isn't written yet: shown in the structure, but there's nothing to open. */
-const LT = (id: number, title: string, slug: string): SubTopic => ({ id, title, slug, hasLesson: false });
 
 const TRACK = "Mathematics for ML & DL";
 const CML = "Classical Machine Learning";

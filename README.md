@@ -21,8 +21,10 @@ checkpoint quiz. The rest of the curriculum is browsable in the **Library**.
   too high a learning rate) in the visualization, then diagnose the cause.
 - **`/interview/[id]`** — free-text interview practice, graded by Claude against a rubric across
   conceptual understanding, technical accuracy, reasoning, and communication.
-- **`/library`** — all 1,760 source topics, searchable and filterable by track. Reference-only for
-  now; each entry is a candidate for full interactive treatment as the product grows past V0.
+- **`/tracks`** — every AI & ML lesson by track. Most are written as short notes in `data/ai-lessons/`
+  (see [docs/AI_LESSONS.md](docs/AI_LESSONS.md)).
+- **`/library`** — all 1,760 source topics, searchable and filterable by track, with a link to the
+  lesson where there is one.
 - **Mastery model** — per-concept mastery across 5 dimensions (understanding, visual intuition,
   application, checkpoint score, interview score), stored client-side in `localStorage` (no
   backend/auth in V0), surfaced as progress rings and per-cluster progress bars on the home

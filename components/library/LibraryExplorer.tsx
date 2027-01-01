@@ -1,12 +1,22 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { Pill } from "@/components/ui/Card";
 import type { CurriculumRow } from "@/lib/curriculum";
 
 const PAGE_SIZE = 40;
 
-export function LibraryExplorer({ rows, tracks }: { rows: CurriculumRow[]; tracks: string[] }) {
+export function LibraryExplorer({
+  rows,
+  tracks,
+  lessons,
+}: {
+  rows: CurriculumRow[];
+  tracks: string[];
+  /** Lesson slug by row id, for the rows that have a lesson. */
+  lessons: Record<number, string>;
+}) {
   const [query, setQuery] = useState("");
   const [track, setTrack] = useState<string>("all");
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -36,7 +46,7 @@ export function LibraryExplorer({ rows, tracks }: { rows: CurriculumRow[]; track
             setQuery(e.target.value);
             setVisible(PAGE_SIZE);
           }}
-          placeholder="Search all 1,760 topics…"
+          placeholder={`Search all ${rows.length.toLocaleString("en-US")} topics…`}
           className="card-shadow flex-1 rounded-full border border-border bg-surface px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-accent"
         />
         <select
@@ -65,6 +75,7 @@ export function LibraryExplorer({ rows, tracks }: { rows: CurriculumRow[]; track
             <div key={row.id} className="card-shadow h-fit rounded-xl border border-border bg-surface">
               <button
                 onClick={() => setExpanded(isOpen ? null : row.id)}
+                aria-expanded={isOpen}
                 className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
               >
                 <div className="min-w-0">
@@ -76,9 +87,14 @@ export function LibraryExplorer({ rows, tracks }: { rows: CurriculumRow[]; track
                 <Pill className="shrink-0">#{row.id}</Pill>
               </button>
               {isOpen && (
-                <p className="whitespace-pre-line border-t border-border px-4 py-3 text-sm text-muted">
-                  {row.details || "No notes yet for this topic."}
-                </p>
+                <div className="border-t border-border px-4 py-3 text-sm">
+                  {lessons[row.id] && (
+                    <Link href={`/learn/${lessons[row.id]}`} className="mb-2 inline-block py-1 font-medium text-accent hover:underline">
+                      Open the lesson →
+                    </Link>
+                  )}
+                  <p className="whitespace-pre-line text-muted">{row.details || "No notes yet for this topic."}</p>
+                </div>
               )}
             </div>
           );
