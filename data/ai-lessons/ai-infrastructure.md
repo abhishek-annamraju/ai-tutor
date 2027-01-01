@@ -19,7 +19,7 @@ First check: is the model really too big, or only the optimizer? Then FSDP is ea
 Think of it like: moving a huge wardrobe. Carry it in parts by floor, or several people lift each part.
 Remember: Cut inside machines by tensor, between them by layer.
 
-## aiinfra-tensor-parallelism | linalg/factorization
+## aiinfra-tensor-parallelism
 Idea: One single large matrix is split over several GPUs. Each calculates its part, and then they are put together.
 Simple math: a matrix of 4,096 x 16,384 on 4 GPUs: each keeps 4,096 x 4,096. A quarter of the memory, a quarter of the work.
 Two cuts that fit together: the first matrix by columns, the next by rows. So only ONE exchange is needed at the end instead of two.
