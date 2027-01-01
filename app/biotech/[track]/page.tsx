@@ -1,18 +1,20 @@
 import { notFound } from "next/navigation";
-import { BiotechTrackView } from "@/components/biotech/BiotechTrackView";
-import { BIOTECH_TRACKS, getBiotechTrack } from "@/lib/biotech/topics";
+import { ProgramTrackView } from "@/components/program/ProgramTrackView";
+import { TRACKS } from "@/lib/programs";
+
+const tracks = TRACKS["biotech"];
 
 export function generateStaticParams() {
-  return BIOTECH_TRACKS.map((t) => ({ track: t.slug }));
+  return tracks.map((t) => ({ track: t.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/biotech/[track]">) {
-  const track = getBiotechTrack((await params).track);
-  return { title: `${track?.name ?? "Biotech"} — Learning Lab` };
+  const { track } = await params;
+  return { title: `${tracks.find((t) => t.slug === track)?.name ?? "Track"} — Learning Lab` };
 }
 
 export default async function BiotechTrackPage({ params }: PageProps<"/biotech/[track]">) {
   const { track } = await params;
-  if (!getBiotechTrack(track)) notFound();
-  return <BiotechTrackView slug={track} />;
+  if (!tracks.some((t) => t.slug === track)) notFound();
+  return <ProgramTrackView program="biotech" slug={track} />;
 }

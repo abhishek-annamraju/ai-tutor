@@ -3,11 +3,12 @@ import path from "node:path";
 import Papa from "papaparse";
 import { describe, expect, it } from "vitest";
 import { getBiotechContent, getBiotechLesson } from "./lesson";
-import { parseDetails, type ParsedDetails } from "./parse";
+import { parseDetails, type ParsedDetails } from "@/lib/notes/parse";
 import { BIOTECH_SUBDOMAINS, BIOTECH_TOPIC_COUNT, BIOTECH_TRACKS, isBiotechSlug } from "./topics";
 import * as labs from "./labs";
 import { SUBDOMAINS, findSubTopic } from "@/lib/topics";
 import { CONCEPT_ORDER } from "@/lib/concepts";
+import { getAiNotes } from "@/lib/ai-notes";
 import { TOPIC_LESSONS } from "@/lib/topicLessons";
 import { getTutorTopic } from "@/lib/tutor-context";
 import { isLearned, nextInTrack } from "@/lib/programs";
@@ -32,7 +33,7 @@ describe("every CSV row becomes a lesson", () => {
   it("builds a complete lesson for each one", () => {
     for (const t of topics) {
       const l = getBiotechLesson(t.slug)!;
-      expect(l.id).toBe(t.id);
+      expect(l.title).toBe(t.title);
       expect(l.content.idea.blocks.length).toBeGreaterThan(0);
       expect(l.content.remember).not.toBe("");
       for (const q of [l.predict, ...l.check]) {
@@ -99,7 +100,7 @@ describe("fits alongside the AI & ML program", () => {
   });
 
   it("grounds the tutor on every lesson in the app", () => {
-    for (const slug of [...CONCEPT_ORDER, ...Object.keys(TOPIC_LESSONS), ...topics.map((t) => t.slug)]) {
+    for (const slug of [...CONCEPT_ORDER, ...Object.keys(TOPIC_LESSONS), ...getAiNotes().keys(), ...topics.map((t) => t.slug)]) {
       expect(getTutorTopic(slug)?.context.length ?? 0, slug).toBeGreaterThan(80);
     }
     expect(getTutorTopic("not-a-topic")).toBeUndefined();
@@ -180,7 +181,7 @@ describe("labs agree with the lessons they sit in", () => {
 
 describe("everything is free", () => {
   it("opens every topic that has a lesson, and marks the rest as not written", () => {
-    const written = new Set<string>([...CONCEPT_ORDER, ...Object.keys(TOPIC_LESSONS), ...topics.map((t) => t.slug)]);
+    const written = new Set<string>([...CONCEPT_ORDER, ...Object.keys(TOPIC_LESSONS), ...getAiNotes().keys(), ...topics.map((t) => t.slug)]);
     const wrong = SUBDOMAINS.flatMap((s) => s.topics).filter((t) => t.hasLesson !== written.has(t.slug));
     expect(wrong.map((t) => t.slug)).toEqual([]);
   });

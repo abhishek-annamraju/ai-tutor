@@ -29,7 +29,7 @@ export function PlanetToggle() {
               onClick={() => setPlanet(id)}
               aria-pressed={on}
               title={`${p.name} — ${p.kind}`}
-              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${
+              className={`flex items-center gap-1.5 rounded-full px-2 py-1.5 text-sm font-semibold sm:px-3 transition-colors ${
                 on
                   ? "bg-accent text-[#0a0f14] shadow-[0_0_14px_-2px_var(--accent)]"
                   : "text-muted hover:bg-surface-2 hover:text-foreground"

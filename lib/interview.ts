@@ -1,3 +1,4 @@
+import { mixOptions } from "@/lib/shuffle";
 import { CONCEPT_ORDER, type ConceptSlug } from "@/lib/concepts";
 
 export type InterviewMCQQuestion = {
@@ -524,7 +525,8 @@ const QUIZ_CONTENT: Record<ConceptSlug, Omit<InterviewMCQQuestion, "id">[]> = {
 
 export const INTERVIEW_QUIZZES: InterviewQuiz[] = CONCEPT_ORDER.map((conceptSlug) => ({
   conceptSlug,
-  questions: QUIZ_CONTENT[conceptSlug].map((q, i) => ({ id: `${conceptSlug}-${i + 1}`, ...q })),
+  // Written with the right answer first; shown in a stable mixed order.
+  questions: QUIZ_CONTENT[conceptSlug].map((q, i) => ({ id: `${conceptSlug}-${i + 1}`, ...mixOptions(q, `${conceptSlug}-${i + 1}`) })),
 }));
 
 export function getInterviewQuiz(slug: string): InterviewQuiz | undefined {

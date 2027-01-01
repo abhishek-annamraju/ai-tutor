@@ -13,11 +13,12 @@ import type { ProgramId } from "@/lib/programs";
 import { useHasMounted } from "@/lib/useHasMounted";
 
 // Each program only links to its own pages.
-const LINKS: Record<ProgramId, { href: string; label: string; tour: string }[]> = {
+const LINKS: Record<ProgramId, { href: string; label: string; /** for phones */ short?: string; tour: string }[]> = {
   "ai-ml": [
     { href: "/", label: "Home", tour: "nav-home" },
+    { href: "/tracks", label: "All tracks", short: "Tracks", tour: "nav-tracks" },
     { href: "/challenge", label: "Challenges", tour: "nav-challenge" },
-    { href: "/interview", label: "Interview-Prep", tour: "nav-interview" },
+    { href: "/interview", label: "Interview-Prep", short: "Interview", tour: "nav-interview" },
   ],
   biotech: [
     { href: "/", label: "Home", tour: "nav-home" },
@@ -43,13 +44,13 @@ export default function NavBar() {
         href={link.href}
         data-tour={link.tour}
         className={clsx(
-          "shrink-0 rounded-full px-3 py-1.5 transition-colors",
+          "shrink-0 rounded-full px-2 py-1.5 transition-colors sm:px-3",
           active
             ? "bg-surface-2 text-foreground"
             : "text-muted hover:text-foreground hover:bg-surface"
         )}
       >
-        {link.label}
+        {link.short ? <><span className="sm:hidden">{link.short}</span><span className="max-sm:hidden">{link.label}</span></> : link.label}
       </Link>
     );
   });
@@ -117,7 +118,7 @@ export default function NavBar() {
       </div>
     </header>
     {/* Phones and tablets: the links get their own row, which scrolls away with the page. */}
-    <nav aria-label="Main" className="flex items-center gap-1 overflow-x-auto border-b border-border/60 px-2 py-1.5 text-sm lg:hidden">{links}<div className="ml-auto pl-2"><PlanetToggle /></div></nav>
+    <nav aria-label="Main" className="relative flex items-center gap-1 overflow-x-auto border-b border-border/60 px-2 py-1.5 text-sm lg:hidden">{links}<div className="ml-auto pl-2"><PlanetToggle /></div></nav>
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { mixOptions } from "@/lib/shuffle";
 import type { ClusterId } from "@/lib/concepts";
 
 export type CheckpointQuestion = {
@@ -15,7 +16,7 @@ export type Checkpoint = {
   questions: CheckpointQuestion[];
 };
 
-export const CHECKPOINTS: Checkpoint[] = [
+const WRITTEN: Checkpoint[] = [
   {
     id: "foundations-math",
     title: "Checkpoint: Math Foundations",
@@ -139,6 +140,9 @@ export const CHECKPOINTS: Checkpoint[] = [
     ],
   },
 ];
+
+// Written with the right answer first; shown in a stable mixed order.
+export const CHECKPOINTS: Checkpoint[] = WRITTEN.map((c) => ({ ...c, questions: c.questions.map((q) => mixOptions(q, q.id)) }));
 
 export function getCheckpoint(id: string): Checkpoint | undefined {
   return CHECKPOINTS.find((c) => c.id === id);

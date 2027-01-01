@@ -1,5 +1,5 @@
-import { isBiotechSlug, isBiotechTrack } from "@/lib/biotech/topics";
-import { STRUCTURE_TRACKS, findSubTopic, subdomainsForTrack, type SubTopic } from "@/lib/topics";
+import { BIOTECH_TRACKS, isBiotechSlug, isBiotechTrack, kebab } from "@/lib/biotech/topics";
+import { STRUCTURE_TRACKS, findSubTopic, subdomainsForTrack, type SubTopic, type Subdomain } from "@/lib/topics";
 import { masteryBuckets, type ConceptMastery } from "@/lib/mastery";
 
 /** Top level of the curriculum: a program is a family of tracks. The learner works in one at a time. */
@@ -22,7 +22,7 @@ export const PROGRAMS: Record<ProgramId, Program> = {
     short: "AI & ML",
     emoji: "🤖",
     blurb: "From vectors and gradients to neural networks, language models and agents.",
-    browse: "/learn",
+    browse: "/tracks",
   },
   biotech: {
     id: "biotech",
@@ -48,12 +48,28 @@ export function programForPath(pathname: string): ProgramId | undefined {
   const [root, slug] = pathname.split("/").filter(Boolean);
   if (root === "biotech") return "biotech";
   if (root === "learn") return slug ? programOfSlug(slug) : "ai-ml";
-  if (["challenge", "checkpoint", "interview", "library"].includes(root)) return "ai-ml";
+  if (["tracks", "challenge", "checkpoint", "interview", "library"].includes(root)) return "ai-ml";
   return undefined;
 }
 
 export function tracksInProgram(id: ProgramId): string[] {
   return [...STRUCTURE_TRACKS].filter((t) => programOf(t) === id);
+}
+
+export type Track = { program: ProgramId; name: string; slug: string; number: number; subdomains: Subdomain[]; topics: SubTopic[] };
+
+export const TRACKS: Record<ProgramId, Track[]> = {
+  "ai-ml": tracksInProgram("ai-ml").map((name, i) => {
+    const subdomains = subdomainsForTrack(name);
+    return { program: "ai-ml", name, slug: kebab(name), number: i + 1, subdomains, topics: subdomains.flatMap((s) => s.topics) };
+  }),
+  biotech: BIOTECH_TRACKS.map((t) => ({ ...t, program: "biotech" })),
+};
+
+/** The track a lesson belongs to (its first, for the few AI topics that sit in two). */
+export function trackOfSlug(slug: string): Track | undefined {
+  const name = findSubTopic(slug)?.subdomain.track;
+  return name ? TRACKS[programOf(name)].find((t) => t.name === name) : undefined;
 }
 
 /** Slugs of every written lesson in a program. A few AI topics sit in two tracks; each counts once. */

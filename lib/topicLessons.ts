@@ -3,6 +3,7 @@
  * curriculum Details. Rendered by ExpansionTopicView with a real interactive visualization chosen by
  * `viz` and foregrounded by `focus`. Flagship concepts keep their richer content in lib/concepts.ts.
  */
+import { mixOptions, rng, seedFrom, shuffle } from "@/lib/shuffle";
 import type { TopicVizKind } from "@/components/visualizations/TopicViz";
 import type { ApplyScenario, MissionChallenge, PredictionQuestion } from "@/lib/concepts";
 
@@ -11318,7 +11319,17 @@ const LESSONS: TopicLesson[] = [
   }),
 ];
 
-export const TOPIC_LESSONS: Record<string, TopicLesson> = Object.fromEntries(LESSONS.map((l) => [l.slug, l]));
+/** Questions are written with the right answer first; show their options in a stable mixed order instead. */
+const mixed = (l: TopicLesson): TopicLesson => ({
+  ...l,
+  predict: l.predict && mixOptions(l.predict, l.slug),
+  missionChallenge: l.missionChallenge && {
+    ...l.missionChallenge,
+    options: shuffle(l.missionChallenge.options, rng(seedFrom(`${l.slug}:mission`))),
+  },
+});
+
+export const TOPIC_LESSONS: Record<string, TopicLesson> = Object.fromEntries(LESSONS.map((l) => [l.slug, mixed(l)]));
 
 export function getTopicLesson(slug: string): TopicLesson | undefined {
   return TOPIC_LESSONS[slug];

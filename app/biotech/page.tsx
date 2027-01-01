@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BiotechHome } from "@/components/biotech/BiotechHome";
+import { ProgramHome } from "@/components/program/ProgramHome";
 
 export const metadata: Metadata = {
   title: "Biotech & Drug Discovery — Learning Lab",
@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function BiotechPage() {
-  return <BiotechHome />;
+  return <ProgramHome program="biotech" />;
 }

@@ -30,6 +30,7 @@ export function ExpansionTopicView({ lesson }: { lesson: TopicLesson }) {
   const bump = useMasteryStore((s) => s.bump);
   const visit = useMasteryStore((s) => s.visit);
   const mastery = useMasteryStore((s) => s.concepts[lesson.slug]);
+  const award = useCreditsStore((s) => s.award);
   const completeSubdomain = useCreditsStore((s) => s.completeSubdomain);
   const completeTrack = useCreditsStore((s) => s.completeTrack);
   const celebrate = useCelebration((s) => s.trigger);
@@ -48,10 +49,11 @@ export function ExpansionTopicView({ lesson }: { lesson: TopicLesson }) {
 
   const visualization = <TopicViz kind={lesson.viz} focus={lesson.focus} />;
 
-  // After a topic is learned, award sub-domain (+2) / track (+25) completion credits if this was the
+  // After a topic is learned, award the topic's own credits, and sub-domain (+2) / track (+25) completion credits if this was the
   // last remaining topic. Reads the live mastery map and treats the just-learned slug as done. All
   // awards are idempotent in the credits store, so calling this repeatedly is safe.
   function checkCompletionCredits() {
+    award("lesson", `lesson:${lesson.slug}`, `Understood ${lesson.title}`);
     if (!found) return;
     const concepts = useMasteryStore.getState().concepts;
     const isDone = (slug: string) => slug === lesson.slug || masteryBuckets(concepts[slug]).learn >= 100;

@@ -9,27 +9,27 @@ import { Card, Pill } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { ChatPanel } from "@/components/ui/ChatPanel";
 import { NivCoach } from "@/components/ui/Niv";
-import { LessonText } from "@/components/biotech/LessonText";
-import { Question } from "@/components/biotech/Question";
+import { LessonText } from "@/components/notes/LessonText";
+import { Question } from "@/components/notes/Question";
 import { masteryBuckets, useMasteryStore } from "@/lib/mastery";
 import { CREDIT_AMOUNTS, useCreditsStore } from "@/lib/credits";
 import { useCelebration } from "@/lib/celebration";
 import { useHasMounted } from "@/lib/useHasMounted";
-import { ANALOGY_LABEL, type Section } from "@/lib/biotech/parse";
-import { LAB_BY_TOPIC } from "@/lib/biotech/labs";
-import { isLearned } from "@/lib/programs";
+import { ANALOGY_LABEL, type Section } from "@/lib/notes/parse";
+import { PROGRAMS, isLearned } from "@/lib/programs";
 import { subdomainsForTrack } from "@/lib/topics";
-import type { BiotechLesson } from "@/lib/biotech/lesson";
+import type { NotesLesson } from "@/lib/notes/lesson";
 
-const Lab = dynamic(() => import("@/components/biotech/Labs"), {
-  loading: () => <div className="h-72 rounded-2xl border border-border bg-surface" />,
-});
+const loading = () => <div className="h-72 rounded-2xl border border-border bg-surface" />;
+const Lab = dynamic(() => import("@/components/biotech/Labs"), { loading });
+const Viz = dynamic(() => import("@/components/visualizations/TopicViz").then((m) => m.TopicViz), { loading });
 
 /**
- * A biotech lesson: guess first, then uncover the topic one step at a time, try the lab where the topic
- * has one, and finish with two recall questions. All text comes from data/biotech-curriculum.csv.
+ * A lesson written as notes: guess first, then uncover the topic one step at a time, play with the lab or
+ * visualization where the topic has one, and finish with two recall questions. Text comes from
+ * data/biotech-curriculum.csv and data/ai-lessons/.
  */
-export function BiotechLessonView({ lesson }: { lesson: BiotechLesson }) {
+export function NotesLessonView({ lesson }: { lesson: NotesLesson }) {
   const router = useRouter();
   const mounted = useHasMounted();
   const reduce = useReducedMotion();
@@ -42,7 +42,7 @@ export function BiotechLessonView({ lesson }: { lesson: BiotechLesson }) {
   const celebrate = useCelebration((s) => s.trigger);
 
   const { idea, sections, remember, notes } = lesson.content;
-  const lab = LAB_BY_TOPIC[lesson.id];
+  const program = PROGRAMS[lesson.program];
   const learn = masteryBuckets(mounted ? mastery : undefined).learn;
   const done = learn >= 100;
   const finishedReading = mounted && (mastery?.understanding ?? 0) >= 40;
@@ -91,16 +91,16 @@ export function BiotechLessonView({ lesson }: { lesson: BiotechLesson }) {
       completeSubdomain(sub.slug, sub.name);
       if (complete(inTrack.flatMap((s) => s.topics))) completeTrack(lesson.track.name);
     }
-    celebrate(`🧬 ${lesson.title}: a new part of your ${lesson.subdomain} structure is up.`, "concept");
+    celebrate(`${program.emoji} ${lesson.title}: a new part of your ${lesson.subdomain} structure is up.`, "concept");
     router.push(`/?built=${lesson.slug}`);
   }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
-        <Link href="/biotech" className="hover:text-foreground">Biotech</Link>
+        <Link href={program.browse} className="hover:text-foreground">{program.short}</Link>
         <span aria-hidden="true">/</span>
-        <Link href={`/biotech/${lesson.track.slug}`} className="hover:text-foreground">{lesson.track.name}</Link>
+        <Link href={`${program.browse}/${lesson.track.slug}`} className="hover:text-foreground">{lesson.track.name}</Link>
         <span aria-hidden="true">/</span>
         <span>{lesson.subdomain}</span>
       </nav>
@@ -138,7 +138,13 @@ export function BiotechLessonView({ lesson }: { lesson: BiotechLesson }) {
                 <LessonText blocks={idea.blocks} className="mt-2 text-xl font-medium" />
               </Step>
 
-              {lab && <Lab kind={lab} />}
+              {lesson.visual?.type === "lab" && <Lab kind={lesson.visual.kind} />}
+              {lesson.visual?.type === "viz" && (
+                <section>
+                  <h2 className="mb-3 text-sm font-semibold text-accent">Try it yourself</h2>
+                  <Viz kind={lesson.visual.kind} focus={lesson.visual.focus} />
+                </section>
+              )}
 
               {sections.slice(0, open).map((s, i) => (
                 <div key={i} ref={i === shown - 1 ? latest : undefined}>
@@ -195,7 +201,7 @@ export function BiotechLessonView({ lesson }: { lesson: BiotechLesson }) {
             {lesson.next ? (
               <Link href={`/learn/${lesson.next.slug}`} className="max-w-full text-sm text-muted hover:text-foreground">{lesson.next.title} →</Link>
             ) : (
-              <Link href="/biotech" className="text-sm text-muted hover:text-foreground">All biotech tracks →</Link>
+              <Link href={program.browse} className="text-sm text-muted hover:text-foreground">All tracks →</Link>
             )}
           </nav>
         </div>
@@ -216,7 +222,7 @@ export function BiotechLessonView({ lesson }: { lesson: BiotechLesson }) {
                 <ChatPanel conceptSlug={lesson.slug} suggestedQuestion="Can you give me another everyday example of this?" />
               </Card>
             </section>
-            <p className="px-1 text-xs text-muted">For learning only, not medical advice.</p>
+            {lesson.program === "biotech" && <p className="px-1 text-xs text-muted">For learning only, not medical advice.</p>}
           </div>
         </aside>
       </div>

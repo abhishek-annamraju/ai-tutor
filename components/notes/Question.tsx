@@ -2,7 +2,7 @@
 
 import { clsx } from "clsx";
 import { CorrectBurst } from "@/components/ui/CorrectBurst";
-import type { QuizQuestion } from "@/lib/biotech/quiz";
+import type { QuizQuestion } from "@/lib/notes/quiz";
 
 /** One multiple-choice question. Once answered it locks, and a wrong pick says what it really described. */
 export function Question({ q, chosen, onChoose }: { q: QuizQuestion; chosen?: number; onChoose: (i: number) => void }) {

@@ -16,7 +16,7 @@ import { MASTERY_THRESHOLD, useMasteryStore, type ConceptMastery } from "@/lib/m
 import { useHasMounted } from "@/lib/useHasMounted";
 import { CLUSTERS, CONCEPT_ORDER, getConcept } from "@/lib/concepts";
 import { CHALLENGES } from "@/lib/challenges";
-import { BIOTECH_SUBDOMAINS, BIOTECH_TOPIC_COUNT, BIOTECH_TRACKS } from "@/lib/biotech/topics";
+import { BIOTECH_SUBDOMAINS, BIOTECH_TRACKS } from "@/lib/biotech/topics";
 import { PROGRAMS, activeTrack, isLearned, lastVisitedIn, nextInProgram, programOfSlug, type ProgramId } from "@/lib/programs";
 import { useProgram } from "@/lib/program-store";
 
@@ -156,8 +156,8 @@ export default function HomePage() {
                   {returning ? `Continue building: ${cta.label}` : `Start building: ${cta.label}`} →
                 </Button>
               </Link>
-              <Link href={program === "biotech" ? "/biotech" : "/library"} className="text-sm text-white/80 underline-offset-4 hover:underline">
-                or browse all {(program === "biotech" ? BIOTECH_TOPIC_COUNT : 1760).toLocaleString("en-US")} topics
+              <Link href={PROGRAMS[program].browse} className="text-sm text-white/80 underline-offset-4 hover:underline">
+                or browse all tracks
               </Link>
             </div>
           </div>
@@ -205,7 +205,7 @@ export default function HomePage() {
         <div className="mb-2 flex items-baseline justify-between">
           <h2 className="text-lg font-semibold">Your colony</h2>
           <Link href={PROGRAMS[program].browse} className="text-sm text-accent hover:underline">
-            {program === "biotech" ? "View all tracks" : "View all concepts"} →
+            View all tracks →
           </Link>
         </div>
         {/* Keyed so switching program drops any area picked in the other one. */}

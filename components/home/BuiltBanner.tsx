@@ -10,8 +10,7 @@ import { useMasteryStore } from "@/lib/mastery";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { CONCEPT_ORDER, getConcept } from "@/lib/concepts";
 import { findSubTopic } from "@/lib/topics";
-import { isBiotechSlug } from "@/lib/biotech/topics";
-import { nextInTrack } from "@/lib/programs";
+import { PROGRAMS, nextInTrack, programOfSlug } from "@/lib/programs";
 
 /** A concept's lesson counts as done once its understanding dimension is marked (Mark as understood). */
 const LESSON_DONE = 70;
@@ -27,8 +26,8 @@ export function BuiltBanner() {
   const concepts = useMasteryStore((s) => s.concepts);
   const built = params.get("built");
   const concept = built ? getConcept(built) : undefined;
-  const biotech = built && isBiotechSlug(built) ? findSubTopic(built) : undefined;
-  const found = !!concept || !!biotech;
+  const other = built && !concept ? findSubTopic(built) : undefined; // any lesson beyond the 12 flagship concepts
+  const found = !!concept || !!other;
 
   useEffect(() => {
     if (!found) return;
@@ -41,15 +40,15 @@ export function BuiltBanner() {
 
   if (!found) return null;
 
-  const title = concept?.title ?? biotech!.topic.title;
-  const structure = concept ? concept.cluster.replace(/-/g, " ") : biotech!.subdomain.name;
+  const title = concept?.title ?? other!.topic.title;
+  const structure = concept ? concept.cluster.replace(/-/g, " ") : other!.subdomain.name;
 
-  // The next lesson still to complete (skip the one just built) — in the same track for biotech.
+  // The next lesson still to complete (skip the one just built) — in the same track, outside the flagship concepts.
   const nextConcept = CONCEPT_ORDER.find((slug) => slug !== built && (concepts[slug]?.understanding ?? 0) < LESSON_DONE);
-  const nextTopic = biotech && nextInTrack(biotech.subdomain.track, concepts, built!);
+  const nextTopic = other && nextInTrack(other.subdomain.track, concepts, built!);
   const next = !mounted
     ? undefined
-    : biotech
+    : other
       ? nextTopic && { slug: nextTopic.slug, label: nextTopic.title }
       : nextConcept && { slug: nextConcept, label: getConcept(nextConcept)!.shortLabel };
 
@@ -63,7 +62,7 @@ export function BuiltBanner() {
         <Niv emotion="celebrate" size={64} className="shrink-0" />
         <div>
           <p className="text-sm font-semibold text-foreground">
-            <span aria-hidden="true">{concept?.emoji ?? "🧬"}</span> {title} is online!
+            <span aria-hidden="true">{concept?.emoji ?? PROGRAMS[programOfSlug(built!)].emoji}</span> {title} is online!
           </p>
           <p className="mt-0.5 text-sm text-muted">
             A new part of your <strong>{structure}</strong> structure just rose in the
@@ -77,8 +76,8 @@ export function BuiltBanner() {
             <Button>Next: {next.label} →</Button>
           </Link>
         ) : (
-          <Link href={biotech ? "/biotech" : "/learn"}>
-            <Button>Browse concepts →</Button>
+          <Link href={PROGRAMS[programOfSlug(built!)].browse}>
+            <Button>All tracks →</Button>
           </Link>
         )}
         <Link href="/" className="text-xs text-muted underline-offset-2 hover:text-foreground hover:underline">

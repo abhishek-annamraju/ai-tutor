@@ -1,4 +1,4 @@
-import type { Block } from "@/lib/biotech/parse";
+import type { Block } from "@/lib/notes/parse";
 
 /**
  * Section text follows its "Label:" in the source, so it often starts in lower case; as a paragraph
